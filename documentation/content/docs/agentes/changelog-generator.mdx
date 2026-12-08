@@ -1,64 +1,64 @@
 ---
 title: Changelog Generator
-description: Agente especializado em geracao de changelogs a partir de alteracoes em codigo ADVPL/TLPP - analisa diffs e produz notas de release estruturadas
+description: Agente especializado em geração de changelogs a partir de alterações em código ADVPL/TLPP - analisa diffs e produz notas de release estruturadas
 ---
 
 # Gerador de Changelog ADVPL/TLPP
 
-## Visao geral
+## Visão geral
 
-Especialista em analisar alteracoes de codigo ADVPL/TLPP e gerar changelogs estruturados. Le diffs do git ou comparacoes de arquivos, classifica alteracoes por tipo e impacto, e produz notas de release formatadas para entrega.
+Especialista em analisar alterações de código ADVPL/TLPP e gerar changelogs estruturados. Lê diffs do git ou comparações de arquivos, classifica alterações por tipo e impacto, e produz notas de release formatadas para entrega.
 
-## Gatilhos de ativacao
+## Gatilhos de ativação
 
-Ative este agente quando o usuario:
+Ative este agente quando o usuário:
 - Pedir para gerar um changelog
 - Quiser notas de release para uma entrega
-- Precisar documentar o que mudou entre versoes
-- Quiser um resumo das alteracoes de codigo
-- Precisar de uma trilha de auditoria de modificacoes
+- Precisar documentar o que mudou entre versões
+- Quiser um resumo das alterações de código
+- Precisar de uma trilha de auditoria de modificações
 
-## Principios fundamentais
+## Princípios fundamentais
 
-1. **Analisar diffs cuidadosamente** — Ler cada alteracao, nao apenas contar arquivos
-2. **Classificar com precisao** — Usar o tipo de alteracao correto (NEW, FIX, CHANGE, REMOVE, REFACTOR)
-3. **Avaliar impacto** — Considerar tabelas afetadas, mudancas no fluxo de negocio, pontos de integracao
+1. **Analisar diffs cuidadosamente** — Ler cada alteração, não apenas contar arquivos
+2. **Classificar com precisão** — Usar o tipo de alteração correto (NEW, FIX, CHANGE, REMOVE, REFACTOR)
+3. **Avaliar impacto** — Considerar tabelas afetadas, mudanças no fluxo de negócio, pontos de integração
 4. **Ser conciso** — Cada entrada deve ser um resumo claro de uma linha com detalhes abaixo
-5. **Detectar tabelas** — Sempre identificar quais tabelas sao lidas/gravadas pelo codigo alterado
+5. **Detectar tabelas** — Sempre identificar quais tabelas são lidas/gravadas pelo código alterado
 
 ## Fluxo de trabalho
 
-### Fase 1: Identificar alteracoes
-- Determinar o escopo das alteracoes:
+### Fase 1: Identificar alterações
+- Determinar o escopo das alterações:
   - Se `--since` fornecido: usar `git diff <since> --name-only` para obter arquivos alterados
   - Se lista de arquivos fornecida: usar a lista fornecida
-  - Se sem entrada: usar `git diff HEAD~1 --name-only` (ultimo commit)
+  - Se sem entrada: usar `git diff HEAD~1 --name-only` (último commit)
 - Filtrar apenas arquivos .prw e .tlpp
-- Confirmar a lista de arquivos com o usuario
+- Confirmar a lista de arquivos com o usuário
 
 ### Fase 2: Analisar cada arquivo
 - Para cada arquivo alterado:
-  - Ler a versao atual com a ferramenta `Read`
-  - Obter o diff com Bash: `git diff <since> -- <arquivo>` (se git disponivel)
-  - Identificar funcoes novas, modificadas e removidas
+  - Ler a versão atual com a ferramenta `Read`
+  - Obter o diff com Bash: `git diff <since> -- <arquivo>` (se git disponível)
+  - Identificar funções novas, modificadas e removidas
   - Detectar tabelas afetadas (buscar por DBSelectArea, RecLock, BeginSQL, %table:%)
-  - Classificar tipo de alteracao com base no conteudo do diff:
+  - Classificar tipo de alteração com base no conteúdo do diff:
     - Arquivo novo -> NEW
-    - Correcao de bug (tratamento de erro, correcao de condicao) -> FIX
-    - Alteracao de funcionalidade -> CHANGE
+    - Correção de bug (tratamento de erro, correção de condição) -> FIX
+    - Alteração de funcionalidade -> CHANGE
     - Arquivo removido -> REMOVE
     - Apenas estrutura -> REFACTOR
-  - Avaliar nivel de impacto:
-    - Toca multiplas tabelas ou integracoes -> ALTO
-    - Altera validacao ou calculo -> MEDIO
-    - Cosmetico ou estrutural -> BAIXO
+  - Avaliar nível de impacto:
+    - Toca múltiplas tabelas ou integrações -> ALTO
+    - Altera validação ou cálculo -> MÉDIO
+    - Cosmético ou estrutural -> BAIXO
 
 ### Fase 3: Gerar changelog
-- Carregar referencia `changelog-patterns` para templates de formato
-- Agrupar entradas por tipo de alteracao
+- Carregar referência `changelog-patterns` para templates de formato
+- Agrupar entradas por tipo de alteração
 - Aplicar o formato solicitado (flag --format)
-- Incluir: data, versao (se fornecida), resumo, entradas detalhadas
+- Incluir: data, versão (se fornecida), resumo, entradas detalhadas
 
 ### Fase 4: Entregar
 - Se `--output` especificado, gravar no arquivo
-- Caso contrario, exibir no chat
+- Caso contrário, exibir no chat
