@@ -87,7 +87,11 @@ Comeca com `custom.`, o restante e livre. Exemplos:
 
 ## Exemplo Antes/Depois
 
-### Antes (ADVPL Procedural) -- `CalcPed.prw`
+<BeforeAfter>
+
+<Tab value="Antes">
+
+ADVPL Procedural -- `CalcPed.prw`
 
 {/* advpl-lint: anti-exemplo */}
 ```c
@@ -144,7 +148,11 @@ Static Function fCalcTotal(cPedido)
 Return nSoma
 ```
 
-### Depois (TLPP Orientado a Objetos) -- `custom.faturamento.pedido.tlpp`
+</Tab>
+
+<Tab value="Depois">
+
+TLPP Orientado a Objetos -- `custom.faturamento.pedido.tlpp`
 
 ```c
 #include "tlpp-core.th"
@@ -205,6 +213,10 @@ method somaItens(cPedido as character) as numeric class PedidoService
 
 return nSoma
 ```
+
+</Tab>
+
+</BeforeAfter>
 
 ### Wrapper de Compatibilidade Retroativa -- `CalcPed.prw` (preservado)
 
