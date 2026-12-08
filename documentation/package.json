@@ -8,7 +8,9 @@
     "build": "next build",
     "start": "next start",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "check:code": "node scripts/code-integrity.mjs",
+    "check:links": "node scripts/check-links.mjs out /advpl-specialist"
   },
   "keywords": [],
   "author": "",
