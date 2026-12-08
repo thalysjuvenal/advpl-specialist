@@ -96,3 +96,10 @@ test('todas as 16 páginas de comando têm o cartão', async ({ page }) => {
     await expect(page.locator('[data-command]'), c).toHaveCount(1);
   }
 });
+
+test('aviso de compilação pendente nas páginas generate e refactor', async ({ page }) => {
+  for (const c of ['generate', 'refactor']) {
+    await page.goto(`docs/comandos/${c}`);
+    await expect(page.locator('[data-compile-pending]'), c).toHaveCount(1);
+  }
+});
