@@ -1,11 +1,11 @@
 ---
 title: /docs
-description: Consulta documentacao do Protheus - funcoes nativas, dicionario de dados SX, APIs REST, parametros MV e referencia do framework
+description: Consulta documentação do Protheus - funções nativas, dicionário de dados SX, APIs REST, parâmetros MV e referência do framework
 ---
 
 # /advpl-specialist:docs
 
-Consulta documentacao para funcoes, APIs, tabelas e parametros do Protheus.
+Consulta documentação para funções, APIs, tabelas e parâmetros do Protheus.
 
 ## Uso
 
@@ -17,24 +17,24 @@ Consulta documentacao para funcoes, APIs, tabelas e parametros do Protheus.
 
 </Command>
 
-## Opcoes
+## Opções
 
-| Flag | Descricao | Padrao |
+| Flag | Descrição | Padrão |
 |------|-----------|--------|
 | `--source` | Fonte de pesquisa: `local`, `tdn` ou `both` | both (local primeiro) |
 | `--type` | Filtrar por tipo: `function`, `sx`, `api`, `param` | auto-detectar |
 
 ## Processo
 
-1. **Analisar consulta** - Extrair termo de busca e opcoes
-2. **Auto-detectar tipo** - Se nao especificado:
-   - Comeca com SX/SI -> sx
-   - Comeca com MV_ -> param
-   - Contem API/REST -> api
-   - Caso contrario -> function
-3. **Pesquisar local** - Verificar arquivos de suporte da referencia protheus-reference
-4. **Pesquisar TDN** - Se nao encontrado localmente ou --source tdn, pesquisar online
-5. **Apresentar resultados** - Sintaxe, parametros, tipo de retorno, exemplo
+1. **Analisar consulta** - Extrair termo de busca e opções
+2. **Auto-detectar tipo** - Se não especificado:
+   - Começa com SX/SI -> sx
+   - Começa com MV_ -> param
+   - Contém API/REST -> api
+   - Caso contrário -> function
+3. **Pesquisar local** - Verificar arquivos de suporte da referência protheus-reference
+4. **Pesquisar TDN** - Se não encontrado localmente ou --source tdn, pesquisar online
+5. **Apresentar resultados** - Sintaxe, parâmetros, tipo de retorno, exemplo
 
 ## Exemplos
 
@@ -55,28 +55,28 @@ Consulta documentacao para funcoes, APIs, tabelas e parametros do Protheus.
 /advpl-specialist:docs FWRest --type api
 ```
 
-## Saida
+## Saída
 
-Para funcoes:
-- Sintaxe com tipos de parametros
-- Tabela de parametros (nome, tipo, descricao, obrigatorio)
-- Tipo de retorno e descricao
-- Exemplo de codigo
-- Funcoes relacionadas
+Para funções:
+- Sintaxe com tipos de parâmetros
+- Tabela de parâmetros (nome, tipo, descrição, obrigatório)
+- Tipo de retorno e descrição
+- Exemplo de código
+- Funções relacionadas
 
 Para tabelas SX:
-- Proposito da tabela
-- Campos-chave com tipos e descricoes
+- Propósito da tabela
+- Campos-chave com tipos e descrições
 - Como acessar programaticamente
 
-Para parametros MV:
-- Proposito do parametro
-- Valor padrao
+Para parâmetros MV:
+- Propósito do parâmetro
+- Valor padrão
 - Como ler (GetMV/SuperGetMV)
-- Modulo que o utiliza
+- Módulo que o utiliza
 
 Para APIs REST:
-- Padrao do endpoint
-- Metodos HTTP
+- Padrão do endpoint
+- Métodos HTTP
 - Formato de request/response
-- Requisitos de autenticacao
+- Requisitos de autenticação

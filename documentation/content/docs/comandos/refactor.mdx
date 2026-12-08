@@ -1,11 +1,11 @@
 ---
 title: /refactor
-description: Refatora codigo ADVPL/TLPP - extrai funcoes, simplifica logica, remove codigo morto, melhora nomenclatura
+description: Refatora código ADVPL/TLPP - extrai funções, simplifica lógica, remove código morto, melhora nomenclatura
 ---
 
 # /advpl-specialist:refactor
 
-Analisa e refatora codigo ADVPL/TLPP para melhorar a estrutura sem alterar o comportamento.
+Analisa e refatora código ADVPL/TLPP para melhorar a estrutura sem alterar o comportamento.
 
 ## Uso
 
@@ -19,53 +19,53 @@ Analisa e refatora codigo ADVPL/TLPP para melhorar a estrutura sem alterar o com
 
 <CompilePending />
 
-## Opcoes
+## Opções
 
-| Flag | Descricao | Padrao |
+| Flag | Descrição | Padrão |
 |------|-----------|--------|
-| `--dry-run` | Mostrar sugestoes sem aplicar alteracoes | false |
-| `--focus modernize` | Somente os padroes de modernizacao RF-007 a RF-012, com candidatos encontrados pelo motor de lint | Padroes estruturais RF-001 a RF-006 |
+| `--dry-run` | Mostrar sugestões sem aplicar alterações | false |
+| `--focus modernize` | Somente os padrões de modernização RF-007 a RF-012, com candidatos encontrados pelo motor de lint | Padrões estruturais RF-001 a RF-006 |
 
-## Padroes de Refatoracao
+## Padrões de Refatoração
 
-| ID | Padrao | Risco |
+| ID | Padrão | Risco |
 |----|--------|-------|
-| RF-001 | Extrair Funcao (>100 linhas) | Baixo |
-| RF-002 | Simplificar Condicionais (>3 niveis) | Baixo |
-| RF-003 | Remover Codigo Morto | Baixo |
-| RF-004 | Melhorar Nomenclatura (notacao hungara) | Baixo |
-| RF-005 | Eliminar Duplicacao | Medio |
-| RF-006 | Reduzir Parametros (>5 params) | Medio |
-| RF-007 | `TCQuery` concatenada para `FWPreparedStatement` / `BeginSQL` (lint ADV015) | Medio |
-| RF-008 | `ErrorBlock` + `Begin Sequence` para `Try`/`Catch`, somente `.tlpp` (sem regra de lint) | Medio |
+| RF-001 | Extrair Função (>100 linhas) | Baixo |
+| RF-002 | Simplificar Condicionais (>3 níveis) | Baixo |
+| RF-003 | Remover Código Morto | Baixo |
+| RF-004 | Melhorar Nomenclatura (notação húngara) | Baixo |
+| RF-005 | Eliminar Duplicação | Médio |
+| RF-006 | Reduzir Parâmetros (>5 params) | Médio |
+| RF-007 | `TCQuery` concatenada para `FWPreparedStatement` / `BeginSQL` (lint ADV015) | Médio |
+| RF-008 | `ErrorBlock` + `Begin Sequence` para `Try`/`Catch`, somente `.tlpp` (sem regra de lint) | Médio |
 | RF-009 | `ConOut` para `FWLogMsg` (lint ADV003) | Baixo |
-| RF-010 | `CriaTrab`/`DbCreate` para `FWTemporaryTable` (lint ADV010, ADV011) | Medio |
+| RF-010 | `CriaTrab`/`DbCreate` para `FWTemporaryTable` (lint ADV010, ADV011) | Médio |
 | RF-011 | `IIf` para `If`/`Else`/`EndIf` fora de code blocks (lint ADV009) | Baixo |
-| RF-012 | Acesso direto ao SX para API do framework (lint ADV008) | Medio |
+| RF-012 | Acesso direto ao SX para API do framework (lint ADV008) | Médio |
 
-RF-007 a RF-012 rodam somente com `--focus modernize`. Cada padrao de modernizacao tem antes/depois, risco, verificacoes de "mesmo comportamento" e a lista de quando NAO aplicar, na skill [advpl-refactoring](/docs/skills/advpl-refactoring).
+RF-007 a RF-012 rodam somente com `--focus modernize`. Cada padrão de modernização tem antes/depois, risco, verificações de "mesmo comportamento" e a lista de quando NÃO aplicar, na skill [advpl-refactoring](/docs/skills/advpl-refactoring).
 
 ## Processo
 
-**OBRIGATORIO: Sempre entra em modo de planejamento antes de aplicar alteracoes. Nunca refatora sem aprovacao.**
+**OBRIGATÓRIO: Sempre entra em modo de planejamento antes de aplicar alterações. Nunca refatora sem aprovação.**
 
 1. **Analisar argumentos** - Identificar arquivo(s) alvo e flags
-2. **Carregar referencia de refatoracao** - Carregar referencia `advpl-refactoring`
-3. **Delegar ao agente refactorer** - Passar alvo e opcoes para o agente refactorer
-4. **Apresentar plano** - Lista estruturada de refatoracoes com antes/depois para cada uma
-5. **Aguardar aprovacao** - O usuario deve aprovar antes das alteracoes serem aplicadas
-6. **Aplicar alteracoes** - Uma refatoracao por vez (a menos que --dry-run)
-7. **Relatar** - Resumo das alteracoes aplicadas
+2. **Carregar referência de refatoração** - Carregar referência `advpl-refactoring`
+3. **Delegar ao agente refactorer** - Passar alvo e opções para o agente refactorer
+4. **Apresentar plano** - Lista estruturada de refatorações com antes/depois para cada uma
+5. **Aguardar aprovação** - O usuário deve aprovar antes das alterações serem aplicadas
+6. **Aplicar alterações** - Uma refatoração por vez (a menos que --dry-run)
+7. **Relatar** - Resumo das alterações aplicadas
 
 ### Com `--focus modernize`
 
-1. **Carregar os padroes** - Referencia `advpl-refactoring` com `patterns-modernization.md`
+1. **Carregar os padrões** - Referência `advpl-refactoring` com `patterns-modernization.md`
 2. **Rodar o motor de lint** - `advpl-lint.sh --scope all` sobre os arquivos `.prw`, `.prx`, `.tlpp` ou `.th` do alvo, a partir da raiz do projeto
-3. **Mapear achados para padroes** - ADV015 vira RF-007, ADV003 vira RF-009, ADV010/ADV011 viram RF-010, ADV009 vira RF-011 e ADV008 vira RF-012. RF-008 nao tem regra de lint: e encontrado com Grep por `ErrorBlock(` e vale somente para `.tlpp`. Achados com outros IDs sao correcoes, listados a parte
-4. **Filtrar** - Candidatos que caem em "quando NAO aplicar" (por exemplo `IIf` dentro de code block) sao reportados com o motivo e nao alterados
-5. **Planejar** - O agente refactorer recebe o alvo e as linhas do lint; o plano mostra `ARQUIVO:LINHA`, o ID RF, antes/depois, risco e as verificacoes de mesmo comportamento. Aguarda aprovacao
-6. **Aplicar** - Um padrao em uma funcao por vez; apos cada mudanca o lint e executado de novo no arquivo: o achado deve sumir e nenhum erro novo pode aparecer
-7. **Relatar** - Linha-resumo do lint antes e depois, avisos mantidos, testes de mesmo comportamento a executar e a pendencia de compilacao e validacao no TDS
+3. **Mapear achados para padrões** - ADV015 vira RF-007, ADV003 vira RF-009, ADV010/ADV011 viram RF-010, ADV009 vira RF-011 e ADV008 vira RF-012. RF-008 não tem regra de lint: é encontrado com Grep por `ErrorBlock(` e vale somente para `.tlpp`. Achados com outros IDs são correções, listados a parte
+4. **Filtrar** - Candidatos que caem em "quando NÃO aplicar" (por exemplo `IIf` dentro de code block) são reportados com o motivo e não alterados
+5. **Planejar** - O agente refactorer recebe o alvo e as linhas do lint; o plano mostra `ARQUIVO:LINHA`, o ID RF, antes/depois, risco e as verificações de mesmo comportamento. Aguarda aprovação
+6. **Aplicar** - Um padrão em uma função por vez; após cada mudança o lint é executado de novo no arquivo: o achado deve sumir e nenhum erro novo pode aparecer
+7. **Relatar** - Linha-resumo do lint antes e depois, avisos mantidos, testes de mesmo comportamento a executar e a pendência de compilação e validação no TDS
 
 ## Exemplos
 
@@ -83,9 +83,9 @@ RF-007 a RF-012 rodam somente com `--focus modernize`. Cada padrao de modernizac
 /advpl-specialist:refactor src/FATA001.prw --focus modernize --dry-run
 ```
 
-## Saida
+## Saída
 
-- Lista de oportunidades de refatoracao encontradas, ordenadas por prioridade
-- Codigo antes/depois para cada sugestao
-- Resumo de melhorias (contagem de funcoes, tamanho maximo, conformidade de nomenclatura)
+- Lista de oportunidades de refatoração encontradas, ordenadas por prioridade
+- Código antes/depois para cada sugestão
+- Resumo de melhorias (contagem de funções, tamanho máximo, conformidade de nomenclatura)
 - Com `--focus modernize`: resumo do lint antes e depois, cada candidato com sua linha do lint e ID RF, e os candidatos mantidos com o motivo

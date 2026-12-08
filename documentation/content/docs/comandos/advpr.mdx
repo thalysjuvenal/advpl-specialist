@@ -1,11 +1,11 @@
 ---
 title: /advpr
-description: Gera scripts de automacao de testes ADVPR (Advanced Protheus Robot) - TestSuite/TestGroup/TestCase para MVC, ExecAuto, relatorios, processamento, webservice, Smart View, TOTVS Message e SmartLink
+description: Gera scripts de automação de testes ADVPR (Advanced Protheus Robot) - TestSuite/TestGroup/TestCase para MVC, ExecAuto, relatórios, processamento, webservice, Smart View, TOTVS Message e SmartLink
 ---
 
 # /advpl-specialist:advpr
 
-Gera scripts de automacao de testes ADVPR (Advanced Protheus Robot) para rotinas do TOTVS Protheus.
+Gera scripts de automação de testes ADVPR (Advanced Protheus Robot) para rotinas do TOTVS Protheus.
 
 ## Uso
 
@@ -17,43 +17,43 @@ Gera scripts de automacao de testes ADVPR (Advanced Protheus Robot) para rotinas
 
 </Command>
 
-Descreva em linguagem natural a rotina que deseja testar apos o comando. O agente ira interpretar a descricao e gerar os scripts TestSuite, TestGroup e TestCase correspondentes.
+Descreva em linguagem natural a rotina que deseja testar após o comando. O agente irá interpretar a descrição e gerar os scripts TestSuite, TestGroup e TestCase correspondentes.
 
-## Opcoes
+## Opções
 
-| Flag | Descricao | Padrao |
+| Flag | Descrição | Padrão |
 |------|-----------|--------|
-| `--type` | Tipo de rotina: `mvc`, `execauto`, `report`, `processing`, `webservice`, `smartview`, `message`, `smartlink`, `routine-prep` | Auto-detectar a partir da descricao |
-| `--output` | Caminho de saida do arquivo `.prw` gerado | Diretorio atual |
+| `--type` | Tipo de rotina: `mvc`, `execauto`, `report`, `processing`, `webservice`, `smartview`, `message`, `smartlink`, `routine-prep` | Auto-detectar a partir da descrição |
+| `--output` | Caminho de saída do arquivo `.prw` gerado | Diretório atual |
 
 ## Tipos de Rotina
 
 | Tipo | O que gera |
 |------|------------|
 | `mvc` | TestSuite/TestGroup/TestCase para rotinas MVC (ModelDef/ViewDef) com CRUD completo |
-| `execauto` | Testes de automacao via ExecAuto para notas fiscais, movimentos e lancamentos |
-| `report` | Testes de geracao de relatorios TReport com filtros e validacao de saida |
-| `processing` | Testes de processamento em batch com validacao de atualizacao de registros |
-| `webservice` | Testes de endpoints REST/SOAP com validacao de request, response e status HTTP |
+| `execauto` | Testes de automação via ExecAuto para notas fiscais, movimentos e lançamentos |
+| `report` | Testes de geração de relatórios TReport com filtros e validação de saída |
+| `processing` | Testes de processamento em batch com validação de atualização de registros |
+| `webservice` | Testes de endpoints REST/SOAP com validação de request, response e status HTTP |
 | `smartview` | Testes de dashboards e queries do Smart View |
-| `message` | Testes de integracao via TOTVS Message (fila de mensagens) |
-| `smartlink` | Testes de integracao via SmartLink com sistemas externos |
-| `routine-prep` | Preparacao de ambiente e dados para suporte a outros TestSuites |
+| `message` | Testes de integração via TOTVS Message (fila de mensagens) |
+| `smartlink` | Testes de integração via SmartLink com sistemas externos |
+| `routine-prep` | Preparação de ambiente e dados para suporte a outros TestSuites |
 
 ## Processo
 
-1. **Detectar tipo** — Identificar o `--type` informado ou inferir automaticamente a partir da descricao da rotina
-2. **Carregar referencia base** — Ler `skills/advpr-test-automation/reference.md` e `skills/advpr-test-automation/best-practices.md`
-3. **Carregar padrao correspondente** — Ler o arquivo `patterns-*` mapeado ao tipo detectado e tambem `skills/advpr-test-automation/api-fwtesthelper.md`
+1. **Detectar tipo** — Identificar o `--type` informado ou inferir automaticamente a partir da descrição da rotina
+2. **Carregar referência base** — Ler `skills/advpr-test-automation/reference.md` e `skills/advpr-test-automation/best-practices.md`
+3. **Carregar padrão correspondente** — Ler o arquivo `patterns-*` mapeado ao tipo detectado e também `skills/advpr-test-automation/api-fwtesthelper.md`
 4. **Delegar ao agente `code-generator`** — Gerar os fontes respeitando:
-   - Nome da classe com no maximo 25 caracteres (sem a extensao `.prw`); o nome do arquivo `.prw` deve ser identico ao nome da classe
-   - Estrutura hierarquica obrigatoria: TestSuite acima de TestGroup acima de TestCase
-   - Uso correto dos metodos `FWTestHelper` conforme `api-fwtesthelper.md`
-   - Proibicoes de boas praticas: sem `Sleep`, sem acesso direto a tabelas do Protheus via alias dentro do TestCase, sem asserts dentro de Setup/TearDown, sem dependencia de ordem entre TestCases
+   - Nome da classe com no máximo 25 caracteres (sem a extensão `.prw`); o nome do arquivo `.prw` deve ser idêntico ao nome da classe
+   - Estrutura hierárquica obrigatória: TestSuite acima de TestGroup acima de TestCase
+   - Uso correto dos métodos `FWTestHelper` conforme `api-fwtesthelper.md`
+   - Proibições de boas práticas: sem `Sleep`, sem acesso direto a tabelas do Protheus via alias dentro do TestCase, sem asserts dentro de Setup/TearDown, sem dependência de ordem entre TestCases
 
-### Mapeamento de --type para arquivo de padrao
+### Mapeamento de --type para arquivo de padrão
 
-| Tipo | Arquivo de padrao |
+| Tipo | Arquivo de padrão |
 |------|-------------------|
 | `mvc` | `patterns-mvc.md` |
 | `execauto` | `patterns-execauto.md` |
@@ -96,13 +96,13 @@ Preciso testar o processamento em batch da rotina FINA080 que atualiza titulos e
 /advpl-specialist:advpr --type mvc --output tests/MATA410Suite.prw
 ```
 
-## Saida
+## Saída
 
-Um arquivo `.prw` completo e compilavel contendo:
+Um arquivo `.prw` completo e compilável contendo:
 
-- Classe TestSuite com configuracao de ambiente (Setup/TearDown)
-- Um ou mais TestGroups agrupando cenarios relacionados
-- TestCases individuais com assercoes via `FWTestHelper`
+- Classe TestSuite com configuração de ambiente (Setup/TearDown)
+- Um ou mais TestGroups agrupando cenários relacionados
+- TestCases individuais com asserções via `FWTestHelper`
 - Nomes de classe e arquivo respeitando o limite de 25 caracteres
-- Comentarios Protheus.doc em cada metodo
-- Pronto para compilacao e execucao no ambiente ADVPR
+- Comentários Protheus.doc em cada método
+- Pronto para compilação e execução no ambiente ADVPR

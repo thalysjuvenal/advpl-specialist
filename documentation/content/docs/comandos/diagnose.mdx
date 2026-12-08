@@ -1,11 +1,11 @@
 ---
 title: /diagnose
-description: Diagnostica erros e problemas em codigo ADVPL/TLPP - erros de compilacao, erros de runtime, problemas de performance e analise de logs
+description: Diagnostica erros e problemas em código ADVPL/TLPP - erros de compilação, erros de runtime, problemas de performance e análise de logs
 ---
 
 # /advpl-specialist:diagnose
 
-Diagnostica e resolve erros e problemas em codigo ADVPL/TLPP.
+Diagnostica e resolve erros e problemas em código ADVPL/TLPP.
 
 ## Uso
 
@@ -21,27 +21,27 @@ Diagnostica e resolve erros e problemas em codigo ADVPL/TLPP.
 
 | Modo | Entrada | O que faz |
 |------|---------|-----------|
-| Analise de arquivo | Caminho para arquivo .prw/.tlpp | Varre o codigo em busca de problemas potenciais |
-| Diagnostico de erro | Mensagem de erro entre aspas | Identifica a causa e sugere correcao |
-| Analise de log | Flag --log com caminho do arquivo de log | Analisa log em busca de erros e padroes |
+| Análise de arquivo | Caminho para arquivo .prw/.tlpp | Varre o código em busca de problemas potenciais |
+| Diagnóstico de erro | Mensagem de erro entre aspas | Identifica a causa e sugere correção |
+| Análise de log | Flag --log com caminho do arquivo de log | Analisa log em busca de erros e padrões |
 
-## Opcoes
+## Opções
 
-| Flag | Descricao |
+| Flag | Descrição |
 |------|-----------|
-| `--log` | Caminho para arquivo de log do Protheus para analise |
-| `--verbose` | Mostrar diagnostico detalhado com explicacoes |
+| `--log` | Caminho para arquivo de log do Protheus para análise |
+| `--verbose` | Mostrar diagnóstico detalhado com explicações |
 
 ## Processo
 
 1. **Identificar modo** - Caminho de arquivo, mensagem de erro ou arquivo de log
-2. **Carregar referencia de debugging** - Carregar referencia `advpl-debugging`
+2. **Carregar referência de debugging** - Carregar referência `advpl-debugging`
 3. **Analisar entrada:**
-   - **Arquivo:** Ler codigo e varrer por anti-patterns, tratamento de erros ausente, problemas de lock
-   - **Erro:** Comparar com common-errors.md, depois pesquisar TDN se nao encontrado
-   - **Log:** Analisar por padroes ERROR/WARNING, extrair stack traces
-4. **Reportar achados** - Explicacao clara com niveis de severidade
-5. **Sugerir correcoes** - Alteracoes de codigo especificas com exemplos
+   - **Arquivo:** Ler código e varrer por anti-patterns, tratamento de erros ausente, problemas de lock
+   - **Erro:** Comparar com common-errors.md, depois pesquisar TDN se não encontrado
+   - **Log:** Analisar por padrões ERROR/WARNING, extrair stack traces
+4. **Reportar achados** - Explicação clara com níveis de severidade
+5. **Sugerir correções** - Alterações de código específicas com exemplos
 6. **Conselhos preventivos** - Como evitar problemas similares
 
 ## Exemplos
@@ -60,9 +60,9 @@ Diagnostica e resolve erros e problemas em codigo ADVPL/TLPP.
 /advpl-specialist:diagnose src/FATA001.prw --verbose
 ```
 
-## Saida
+## Saída
 
 - Lista de problemas encontrados com severidade (ERROR, WARNING, INFO)
-- Explicacao da causa raiz para cada problema
-- Correcao especifica de codigo com comparacao antes/depois
-- Recomendacoes preventivas
+- Explicação da causa raiz para cada problema
+- Correção específica de código com comparação antes/depois
+- Recomendações preventivas

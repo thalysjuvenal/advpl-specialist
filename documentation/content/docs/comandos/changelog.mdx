@@ -1,11 +1,11 @@
 ---
 title: /changelog
-description: Gera changelog a partir de alteracoes de codigo ADVPL/TLPP - analisa diffs e produz notas de release estruturadas
+description: Gera changelog a partir de alterações de código ADVPL/TLPP - analisa diffs e produz notas de release estruturadas
 ---
 
 # /advpl-specialist:changelog
 
-Gera um changelog estruturado a partir de alteracoes de codigo em arquivos ADVPL/TLPP.
+Gera um changelog estruturado a partir de alterações de código em arquivos ADVPL/TLPP.
 
 ## Uso
 
@@ -17,24 +17,24 @@ Gera um changelog estruturado a partir de alteracoes de codigo em arquivos ADVPL
 
 </Command>
 
-## Opcoes
+## Opções
 
-| Flag | Descricao | Padrao |
+| Flag | Descrição | Padrão |
 |------|-----------|--------|
-| `--since` | Ponto de partida: hash de commit, tag ou data (YYYY-MM-DD) | Ultimo commit (HEAD~1) |
-| `--format` | Formato de saida: `markdown`, `txt` | `markdown` |
+| `--since` | Ponto de partida: hash de commit, tag ou data (YYYY-MM-DD) | Último commit (HEAD~1) |
+| `--format` | Formato de saída: `markdown`, `txt` | `markdown` |
 | `--output` | Salvar em arquivo | Exibir no chat |
 | `--group-by` | Agrupar entradas por: `file`, `type`, `module` | `type` |
 
 ## Processo
 
-1. **Analisar argumentos** - Identificar escopo, formato e opcoes de saida
-2. **Carregar referencia de changelog** - Carregar referencia `changelog-patterns`
-3. **Delegar ao agente changelog-generator** - Passar escopo e opcoes
+1. **Analisar argumentos** - Identificar escopo, formato e opções de saída
+2. **Carregar referência de changelog** - Carregar referência `changelog-patterns`
+3. **Delegar ao agente changelog-generator** - Passar escopo e opções
 4. **Identificar arquivos alterados** - Usar git diff ou lista de arquivos fornecida
-5. **Analisar cada arquivo** - Classificar tipo de alteracao, detectar tabelas, avaliar impacto
+5. **Analisar cada arquivo** - Classificar tipo de alteração, detectar tabelas, avaliar impacto
 6. **Gerar changelog** - Aplicar template de formato com entradas agrupadas
-7. **Entregar** - Exibir ou salvar no arquivo de saida
+7. **Entregar** - Exibir ou salvar no arquivo de saída
 
 ## Exemplos
 
@@ -58,10 +58,10 @@ Gera um changelog estruturado a partir de alteracoes de codigo em arquivos ADVPL
 /advpl-specialist:changelog --since v1.0.0 --group-by module
 ```
 
-## Saida
+## Saída
 
 Changelog estruturado com:
-- Data e versao (se disponivel)
-- Resumo das alteracoes
+- Data e versão (se disponível)
+- Resumo das alterações
 - Entradas agrupadas por tipo (NEW, FIX, CHANGE, REMOVE, REFACTOR)
-- Cada entrada: descricao, arquivo, nivel de impacto, tabelas afetadas
+- Cada entrada: descrição, arquivo, nível de impacto, tabelas afetadas

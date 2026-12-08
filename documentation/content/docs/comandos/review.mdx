@@ -1,11 +1,11 @@
 ---
 title: /review
-description: Revisa codigo ADVPL/TLPP quanto a boas praticas, performance, seguranca e modernizacao
+description: Revisa código ADVPL/TLPP quanto a boas práticas, performance, segurança e modernização
 ---
 
 # /advpl-specialist:review
 
-Revisa codigo ADVPL/TLPP quanto a boas praticas, performance, seguranca e oportunidades de modernizacao.
+Revisa código ADVPL/TLPP quanto a boas práticas, performance, segurança e oportunidades de modernização.
 
 ## Uso
 
@@ -19,20 +19,20 @@ Revisa codigo ADVPL/TLPP quanto a boas praticas, performance, seguranca e oportu
 
 ## Categorias de Foco
 
-| Foco | Descricao |
+| Foco | Descrição |
 |------|-----------|
-| `boas-praticas` | Boas praticas: variaveis, locks, tratamento de erros, nomenclatura |
-| `performance` | Performance: queries, loops, indexacao |
-| `seguranca` | Seguranca: SQL injection, validacao de entrada, credenciais |
-| `modernizacao` | Modernizacao: ADVPL para TLPP, padroes legados |
-| `all` | Todas as categorias (padrao) |
+| `boas-praticas` | Boas práticas: variáveis, locks, tratamento de erros, nomenclatura |
+| `performance` | Performance: queries, loops, indexação |
+| `seguranca` | Segurança: SQL injection, validação de entrada, credenciais |
+| `modernizacao` | Modernização: ADVPL para TLPP, padrões legados |
+| `all` | Todas as categorias (padrão) |
 
 ## Processo
 
 1. **Analisar argumentos** - Identificar arquivo(s) alvo e categoria `--focus` opcional
-2. **Carregar referencia de review** - Carregar referencia `advpl-code-review` e ler arquivos de regras relevantes
-3. **Delegar ao agente code-reviewer** - Passar alvos e foco para o agente code-reviewer para analise sistematica
-4. **Apresentar resultados** - Relatorio estruturado agrupado por severidade com sugestoes de correcao acionaveis
+2. **Carregar referência de review** - Carregar referência `advpl-code-review` e ler arquivos de regras relevantes
+3. **Delegar ao agente code-reviewer** - Passar alvos e foco para o agente code-reviewer para analise sistemática
+4. **Apresentar resultados** - Relatório estruturado agrupado por severidade com sugestões de correção acionáveis
 
 ## Exemplos
 
@@ -53,9 +53,9 @@ Revisa codigo ADVPL/TLPP quanto a boas praticas, performance, seguranca e oportu
 /advpl-specialist:review src/MATA010.prw --focus boas-praticas
 ```
 
-## Saida
+## Saída
 
 - Achados agrupados por arquivo e severidade (CRITICAL, WARNING, INFO)
-- Cada achado inclui: ID da regra, referencia arquivo:linha, codigo atual, correcao sugerida e explicacao
+- Cada achado inclui: ID da regra, referência arquivo:linha, código atual, correção sugerida e explicação
 - Tabela resumo com contagens por categoria e severidade
-- Recomendacoes acionaveis priorizadas por impacto
+- Recomendações acionáveis priorizadas por impacto
