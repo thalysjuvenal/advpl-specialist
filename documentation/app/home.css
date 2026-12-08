@@ -392,6 +392,6 @@ body:has(.home-root) {
 .home-preloader-mark { font-family: var(--font-mono), monospace; font-size: 44px; font-weight: 700; color: var(--acc-d); }
 .home-preloader-track { width: 160px; height: 3px; background: var(--night-line); border-radius: 2px; overflow: hidden; }
 .home-preloader-bar { display: block; width: 100%; height: 100%; background: var(--acc-d); transform-origin: left center; }
-.home-cursor { position: fixed; top: 0; left: 0; z-index: 90; width: 14px; height: 14px; border-radius: 50%; background: var(--acc-2); opacity: .85; mix-blend-mode: multiply; pointer-events: none; }
+.home-cursor { position: fixed; top: 0; left: 0; z-index: 90; width: 14px; height: 14px; border-radius: 50%; background: var(--acc-d); border: 2px solid #F2EFE7; box-shadow: 0 0 0 1px rgba(12, 21, 20, .45); box-sizing: border-box; pointer-events: none; }
 .home-root.has-cursor, .home-root.has-cursor *:not(input, textarea, [contenteditable]) { cursor: none; }
 .home-transition { position: fixed; inset: 0; z-index: 95; background: var(--acc); pointer-events: all; }

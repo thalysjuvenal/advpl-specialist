@@ -30,9 +30,14 @@ export function CustomCursor() {
       const xTo = gsap.quickTo(el, 'x', { duration: 0.25, ease: 'power3.out' });
       const yTo = gsap.quickTo(el, 'y', { duration: 0.25, ease: 'power3.out' });
 
+      let shown = false;
       const onMove = (e: MouseEvent) => {
         xTo(e.clientX);
         yTo(e.clientY);
+        if (!shown) {
+          shown = true;
+          onOver(e);
+        }
       };
       const onOver = (e: MouseEvent) => {
         const t = e.target instanceof Element ? e.target : null;
@@ -40,7 +45,10 @@ export function CustomCursor() {
         const big = !native && !!t?.closest(INTERACTIVE);
         gsap.to(el, { width: big ? BIG : BASE, height: big ? BIG : BASE, opacity: native ? 0 : 1, duration: 0.2, overwrite: 'auto' });
       };
-      const onLeave = () => gsap.to(el, { opacity: 0, duration: 0.2, overwrite: 'auto' });
+      const onLeave = () => {
+        shown = false;
+        gsap.to(el, { opacity: 0, duration: 0.2, overwrite: 'auto' });
+      };
 
       root.addEventListener('mousemove', onMove as EventListener);
       root.addEventListener('mouseover', onOver as EventListener);

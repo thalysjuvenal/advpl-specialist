@@ -147,3 +147,17 @@ test('ctrl+clique não é interceptado', async ({ page, context }) => {
   const [popup] = await Promise.all([context.waitForEvent('page'), page.locator('[data-section="hero"]').getByRole('link', { name: 'Ver a documentação' }).click({ modifiers: ['ControlOrMeta'] })]);
   await expect(popup).toHaveURL(/\/docs$/);
 });
+
+test('cursor próprio fica visível sobre a comunidade', async ({ page }) => {
+  await page.goto('./');
+  const sec = page.locator('[data-section="community"]');
+  const cursor = page.locator('[data-cursor]');
+  await expect(cursor).toHaveCount(1);
+  await expect(page.locator('.home-root.has-cursor')).toHaveCount(1);
+  await sec.evaluate(e => e.scrollIntoView({ behavior: 'instant', block: 'start' }));
+  await expect.poll(async () => (await sec.boundingBox())!.y).toBeLessThan(200);
+  await page.mouse.move(300, 300);
+  await page.mouse.move(330, 330);
+  await expect.poll(() => cursor.evaluate(e => Number(getComputedStyle(e).opacity))).toBeGreaterThan(0);
+  expect(await cursor.evaluate(e => getComputedStyle(e).mixBlendMode)).not.toBe('multiply');
+});
