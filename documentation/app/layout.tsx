@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import Script from 'next/script';
 import CustomSearchDialog from '@/components/search-dialog';
 import { getPluginStats } from '@/lib/plugin-stats';
+import { fontBody, fontDisplay, fontMono } from './fonts';
 import './global.css';
 
 const { commands, agents, skills } = getPluginStats();
@@ -45,7 +46,11 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html
+      lang="pt-BR"
+      className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-KMBZRYWHNM"
