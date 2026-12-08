@@ -9,15 +9,17 @@ test('cabeçalho das docs mostra logotipo, versão e links no chrome visível', 
   await expect(side.getByText('advpl-specialist', { exact: true }).first()).toBeVisible();
   await expect(side.getByText(/^v\d+\.\d+\.\d+$/)).toBeVisible();
 
-  const home = side.getByRole('link', { name: 'Home', exact: true });
+  // Os links de cabeçalho vêm antes do primeiro separador (<p>) da árvore; sem id/atributo estável no Fumadocs.
+  const header = side.locator('xpath=.//a[not(preceding-sibling::p)]');
+  const home = header.getByText('Home', { exact: true });
   await expect(home).toBeVisible();
   await expect(home).toHaveAttribute('href', /^\/advpl-specialist\/?$/);
 
-  const news = side.getByRole('link', { name: 'Novidades', exact: true }).first();
+  const news = header.getByText('Novidades', { exact: true });
   await expect(news).toBeVisible();
   await expect(news).toHaveAttribute('href', '/advpl-specialist/docs/changelog');
 
-  const stars = side.getByRole('link', { name: /^★ \d+$/ });
+  const stars = header.filter({ hasText: /^★ \d+$/ });
   await expect(stars).toBeVisible();
   await expect(stars).toHaveAttribute('href', 'https://github.com/thalysjuvenal/advpl-specialist');
 });
@@ -59,8 +61,15 @@ test('barra lateral sem grupos repetidos e na ordem nova', async ({ page }) => {
   await expect(side.getByRole('button', { name: /^Comandos$/ })).toHaveCount(0);
   await expect(side.locator('[data-count]')).toHaveText([String(commands), String(agents), String(skills)]);
   await expect(side.getByRole('link', { name: 'Visão geral' })).toBeVisible();
-  await expect(side.getByRole('link', { name: 'Novidades' }).first()).toBeVisible();
-  await expect(side.getByRole('link', { name: 'Como contribuir' })).toBeVisible();
+  // Entradas da árvore: depois do primeiro separador. Novidades existe também no cabeçalho (2 no total).
+  const tree = side.locator('xpath=.//a[preceding-sibling::p]');
+  await expect(side.getByRole('link', { name: 'Novidades' })).toHaveCount(2);
+  const news = tree.getByText('Novidades', { exact: true });
+  await expect(news).toBeVisible();
+  await expect(news).toHaveAttribute('href', '/advpl-specialist/docs/changelog');
+  const contrib = tree.getByText('Como contribuir', { exact: true });
+  await expect(contrib).toBeVisible();
+  await expect(contrib).toHaveAttribute('href', '/advpl-specialist/docs/contribuicao');
 });
 
 test('selos do índice ficam lado a lado', async ({ page }) => {
