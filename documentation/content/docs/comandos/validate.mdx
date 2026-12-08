@@ -9,9 +9,15 @@ Valida fontes ADVPL/TLPP sob demanda: primeiro roda o motor de lint deterministi
 
 ## Uso
 
+<Command tags={['somente leitura']}>
+
 ```bash
 /advpl-specialist:validate <arquivo|glob|diretorio>... [--errors-only]
 ```
+
+</Command>
+
+<CompilePending />
 
 ## Opcoes
 
@@ -51,6 +57,36 @@ Achados semanticos nunca sao erros de lint: nao entram nas contagens do motor e 
 # Validar um glob de fontes TLPP
 /advpl-specialist:validate "src/REST/*.tlpp"
 ```
+
+<BeforeAfter items={['Diferença', 'Antes', 'Depois']}>
+
+<Tab value="Diferença">
+
+```diff
+-ConOut("Gravando pedido " + SC5->C5_NUM)
++FWLogMsg("INFO", , "FATA001", "FATA001", , "01", "Gravando pedido " + SC5->C5_NUM)
+```
+
+</Tab>
+
+<Tab value="Antes">
+
+{/* advpl-lint: anti-exemplo */}
+```c
+ConOut("Gravando pedido " + SC5->C5_NUM)
+```
+
+</Tab>
+
+<Tab value="Depois">
+
+```c
+FWLogMsg("INFO", , "FATA001", "FATA001", , "01", "Gravando pedido " + SC5->C5_NUM)
+```
+
+</Tab>
+
+</BeforeAfter>
 
 ## Saida
 

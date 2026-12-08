@@ -80,3 +80,19 @@ test('selos do índice ficam lado a lado', async ({ page }) => {
   expect(tops.length).toBeGreaterThan(0);
   expect(new Set(tops).size).toBe(1);
 });
+
+test('página de comando usa o cartão e o aviso', async ({ page }) => {
+  await page.goto('docs/comandos/validate');
+  const card = page.locator('[data-command]');
+  await expect(card).toHaveCount(1);
+  await expect(card.locator('[data-tag]')).toHaveText(['somente leitura']);
+  await expect(page.locator('[data-compile-pending]')).toHaveCount(1);
+  await expect(page.locator('[data-before-after]').getByRole('tab', { name: 'Diferença' })).toBeVisible();
+});
+
+test('todas as 16 páginas de comando têm o cartão', async ({ page }) => {
+  for (const c of ['advpr','changelog','diagnose','docs','document','explain','generate','migrate','process','refactor','review','smartview','smartx','sxgen','test','validate']) {
+    await page.goto(`docs/comandos/${c}`);
+    await expect(page.locator('[data-command]'), c).toHaveCount(1);
+  }
+});
