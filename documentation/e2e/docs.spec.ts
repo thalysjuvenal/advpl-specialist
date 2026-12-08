@@ -103,3 +103,16 @@ test('aviso de compilação pendente nas páginas generate e refactor', async ({
     await expect(page.locator('[data-compile-pending]'), c).toHaveCount(1);
   }
 });
+
+test('docs não carregam código da home (gsap, lenis) nem pré-carregam a home', async ({ page }) => {
+  const urls: string[] = [];
+  page.on('response', (r) => { if (/\.(js|css)(\?|$)/.test(r.url()) || r.url().includes('/advpl-specialist/__next')) urls.push(r.url()); });
+  await page.goto('docs/comandos/validate');
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(500);
+  const bodies = await Promise.all(
+    urls.filter((u) => /\.js(\?|$)/.test(u)).map(async (u) => (await (await page.request.get(u)).text())),
+  );
+  expect(bodies.some((b) => /ScrollTrigger|lenis/i.test(b))).toBe(false);
+  expect(urls.some((u) => /advpl-specialist\/__next\.__PAGE__|advpl-specialist\/__next\._(tree|full)/.test(u) && !u.includes('/docs/'))).toBe(false);
+});
