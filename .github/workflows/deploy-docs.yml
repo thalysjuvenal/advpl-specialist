@@ -6,6 +6,13 @@ on:
     paths:
       - 'documentation/**'
       - '.github/workflows/deploy-docs.yml'
+      - 'commands/**'
+      - 'agents/**'
+      - 'skills/**'
+      - '.claude-plugin/plugin.json'
+      - 'scripts/check-site-stats.sh'
+  schedule:
+    - cron: '0 9 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -36,6 +43,11 @@ jobs:
 
       - name: Build
         run: cd documentation && npm run build
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Conferir números do site
+        run: bash scripts/check-site-stats.sh documentation/out
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

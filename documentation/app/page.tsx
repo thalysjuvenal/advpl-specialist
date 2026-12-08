@@ -1,19 +1,17 @@
 import Link from 'next/link';
 import { HomeLayout } from 'fumadocs-ui/layouts/home';
 import { baseOptions } from '@/lib/layout.shared';
-
-// IMPORTANT: manter esta versao em sync com .claude-plugin/plugin.json .
-// validate-plugin.yml falha se este valor divergir de plugin.json.
-const PLUGIN_VERSION = 'v1.7.0';
+import { getPluginStats } from '@/lib/plugin-stats';
 
 export default function Home() {
+  const { version, commands, agents, skills } = getPluginStats();
   return (
     <HomeLayout {...baseOptions()}>
       {/* Hero */}
       <section className="flex flex-col items-center text-center px-4 py-20 md:py-32 gap-6 max-w-4xl mx-auto">
         <div className="flex gap-2 flex-wrap justify-center">
           <span className="inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium text-fd-muted-foreground">
-            {PLUGIN_VERSION}
+            {`v${version}`}
           </span>
           <span className="inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium text-fd-muted-foreground">
             MIT License
@@ -55,25 +53,23 @@ export default function Home() {
       </section>
 
       {/* Cards */}
-      {/* IMPORTANT: manter estes numeros em sync com o repo —
-          Comandos = arquivos .md em commands/ | Agentes = arquivos .md em agents/ | Skills = diretorios em skills/ */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto px-4 pb-12">
         <div className="flex flex-col items-center text-center rounded-xl border bg-fd-card p-6 gap-2">
-          <span className="text-3xl font-bold">16</span>
+          <span className="text-3xl font-bold">{commands}</span>
           <span className="text-sm font-medium">Comandos</span>
           <span className="text-xs text-fd-muted-foreground">
             Invocaveis diretamente no Claude Code
           </span>
         </div>
         <div className="flex flex-col items-center text-center rounded-xl border bg-fd-card p-6 gap-2">
-          <span className="text-3xl font-bold">10</span>
+          <span className="text-3xl font-bold">{agents}</span>
           <span className="text-sm font-medium">Agentes</span>
           <span className="text-xs text-fd-muted-foreground">
             Especializados em tarefas especificas
           </span>
         </div>
         <div className="flex flex-col items-center text-center rounded-xl border bg-fd-card p-6 gap-2">
-          <span className="text-3xl font-bold">19</span>
+          <span className="text-3xl font-bold">{skills}</span>
           <span className="text-sm font-medium">Skills</span>
           <span className="text-xs text-fd-muted-foreground">
             Bases de conhecimento e referencia

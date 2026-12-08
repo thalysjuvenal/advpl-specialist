@@ -36,13 +36,11 @@ jobs:
           PLUGIN_VER=$(jq -r '.version' .claude-plugin/plugin.json)
           MARKET_VER=$(jq -r '.plugins[0].version' .claude-plugin/marketplace.json)
           MARKET_ROOT_VER=$(jq -r '.version // empty' .claude-plugin/marketplace.json)
-          SITE_VER=$(grep -oE "PLUGIN_VERSION = 'v[0-9]+\.[0-9]+\.[0-9]+'" documentation/app/page.tsx | grep -oE "[0-9]+\.[0-9]+\.[0-9]+" | head -1)
           README_VER=$(grep -oE "version-[0-9]+\.[0-9]+\.[0-9]+-blue" README.md | grep -oE "[0-9]+\.[0-9]+\.[0-9]+" | head -1)
           INDEX_VER=$(grep -oE "version-[0-9]+\.[0-9]+\.[0-9]+-blue" documentation/content/docs/index.mdx | grep -oE "[0-9]+\.[0-9]+\.[0-9]+" | head -1)
           echo "plugin.json:             $PLUGIN_VER"
           echo "marketplace.json[0]:     $MARKET_VER"
           echo "marketplace.json root:   $MARKET_ROOT_VER"
-          echo "documentation landing:   $SITE_VER"
           echo "README.md badge:         $README_VER"
           echo "docs index.mdx badge:    $INDEX_VER"
           if [ "$PLUGIN_VER" != "$MARKET_VER" ]; then
@@ -51,10 +49,6 @@ jobs:
           fi
           if [ -n "$MARKET_ROOT_VER" ] && [ "$MARKET_ROOT_VER" != "$PLUGIN_VER" ]; then
             echo "ERROR: root version in marketplace.json mismatches plugin.json"
-            exit 1
-          fi
-          if [ -n "$SITE_VER" ] && [ "$SITE_VER" != "$PLUGIN_VER" ]; then
-            echo "ERROR: documentation/app/page.tsx PLUGIN_VERSION ($SITE_VER) mismatches plugin.json ($PLUGIN_VER)"
             exit 1
           fi
           if [ -n "$README_VER" ] && [ "$README_VER" != "$PLUGIN_VER" ]; then
@@ -176,7 +170,7 @@ jobs:
           node scripts/build-ai-commands.mjs --check || fail=1
           exit $fail
 
-      - name: Validate documented counts (README + site)
+      - name: Validate documented counts (README + index.mdx)
         run: |
           set -euo pipefail
           fail=0
@@ -199,12 +193,6 @@ jobs:
           grep -q "| \*\*Comandos\*\* | $CMD |" documentation/content/docs/index.mdx || { echo "index.mdx: contagem de comandos != $CMD"; fail=1; }
           grep -q "| \*\*Agentes\*\* | $AG |" documentation/content/docs/index.mdx || { echo "index.mdx: contagem de agentes != $AG"; fail=1; }
           grep -q "| \*\*Skills\*\* | $SK |" documentation/content/docs/index.mdx || { echo "index.mdx: contagem de skills != $SK"; fail=1; }
-          # Site: og:description (layout.tsx)
-          grep -q "$CMD comandos, $AG agentes, $SK skills" documentation/app/layout.tsx || { echo "layout.tsx og:description: esperado '$CMD comandos, $AG agentes, $SK skills'"; fail=1; }
-          # Site: cards da home (page.tsx)
-          grep -q "font-bold\">$CMD<" documentation/app/page.tsx || { echo "page.tsx: card Comandos != $CMD"; fail=1; }
-          grep -q "font-bold\">$AG<" documentation/app/page.tsx || { echo "page.tsx: card Agentes != $AG"; fail=1; }
-          grep -q "font-bold\">$SK<" documentation/app/page.tsx || { echo "page.tsx: card Skills != $SK"; fail=1; }
           exit $fail
 
       - name: Lint rules in sync (advpl-lint.rules)
@@ -326,3 +314,9 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Números do site
+        run: bash ../scripts/check-site-stats.sh out
+
+      - name: Testes unitários
+        run: npm test
