@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Logo } from '@/components/logo';
-import './home.css';
+import './not-found.css';
 
 export default function NotFound() {
   return (

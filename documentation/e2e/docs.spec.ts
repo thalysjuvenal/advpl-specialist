@@ -114,5 +114,7 @@ test('docs não carregam código da home (gsap, lenis) nem pré-carregam a home'
     urls.filter((u) => /\.js(\?|$)/.test(u)).map(async (u) => (await (await page.request.get(u)).text())),
   );
   expect(bodies.some((b) => /ScrollTrigger|lenis/i.test(b))).toBe(false);
+  const css = await Promise.all(urls.filter((u) => /\.css(\?|$)/.test(u)).map(async (u) => (await page.request.get(u)).text()));
+  expect(css.some((c) => /\.home-hero|\.home-bento|\.lenis/.test(c))).toBe(false);
   expect(urls.some((u) => /advpl-specialist\/__next\.__PAGE__|advpl-specialist\/__next\._(tree|full)/.test(u) && !u.includes('/docs/'))).toBe(false);
 });
