@@ -23,7 +23,7 @@ Descreva em linguagem natural a rotina Smart X desejada (nova ou existente para 
 
 | Flag | Descrição | Padrão |
 |------|-----------|--------|
-| `--mode` | Modo de operação: `generate` (nova rotina Smart X) ou `migrate` (converter rotina existente) | Inferir automaticamente: menções a rotina existente, mBrowse, AxCadastro, MVC ou "converter"/"migrar" indicam `migrate`; caso contrário `generate` |
+| `--mode` | Modo de operação: `generate` (nova rotina Smart X) ou `migrate` (converter rotina existente) | Inferir automaticamente: menções à rotina existente, mBrowse, AxCadastro, MVC ou "converter"/"migrar" indicam `migrate`; caso contrário `generate` |
 | `--output` | Caminho de saída dos arquivos `.tlpp` gerados | Diretório atual |
 
 ## Fluxo
@@ -81,4 +81,4 @@ Converter o mBrowse de pedidos de compra para Smart X.
 ## Saída
 
 - **Modo `generate`**: `model.tlpp` (regras de negócio e persistência via `ObjectFromMetadata()`/`BuildFromCode()`), `interface.tlpp` (contrato de UI com browse e formulários de inclusão/edição/visualização) e a função launcher que registra a rotina no menu Protheus.
-- **Modo `migrate`**: o fonte migrado (`model.tlpp`/`interface.tlpp`/launcher) equivalente a rotina de origem, com o relatório de lacunas obrigatório — por exemplo, recursos que não têm caminho de conversão suportado (`AxCadastro`, Tree) e que exigem manter o fonte legado.
+- **Modo `migrate`**: o fonte migrado (`model.tlpp`/`interface.tlpp`/launcher) equivalente à rotina de origem, com o relatório de lacunas obrigatório — por exemplo, recursos que não têm caminho de conversão suportado (`AxCadastro`, Tree) e que exigem manter o fonte legado.

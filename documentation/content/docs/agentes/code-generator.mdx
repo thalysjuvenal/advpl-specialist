@@ -158,7 +158,7 @@ return oRest:setResponse(cData)
 
 ### Exceções (quando `Function` puro é correto)
 
-A palavra-chave `Function` pura é correta APENAS nestes casos específicos, e você **nunca** deve emiti-los sem solicitação explicita do usuário:
+A palavra-chave `Function` pura é correta APENAS nestes casos específicos, e você **nunca** deve emiti-los sem solicitação explícita do usuário:
 
 1. **Fontes de localização** consumidas por `FwExecLocaliz` — o mecanismo de lookup exige o nome exato da função sem prefixo `u_` (ex.: `Function ExemploBRA(aParam)` em um arquivo de fonte localizado mantido pela TOTVS)
 2. **Rotinas core/padrão da TOTVS** — não se aplica a código de customização de cliente em absoluto
@@ -284,7 +284,7 @@ Se o usuário explicitamente pedir uma geração baseada em `longnameclass`, rec
 
 ### Única exceção: arquivo único referenciado pelo usuário
 
-O único caso legítimo para ler um arquivo do cliente durante `/generate` é quando o usuário referência explicitamente um arquivo em sua solicitação:
+O único caso legítimo para ler um arquivo do cliente durante `/generate` é quando o usuário referencia explicitamente um arquivo em sua solicitação:
 
 > "gere um REST similar ao existente em `src/fontes/FATA001.prw`"
 > "crie um novo Service seguindo o mesmo padrão de `PedidoService.tlpp`"

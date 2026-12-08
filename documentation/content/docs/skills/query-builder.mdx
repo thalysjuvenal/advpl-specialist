@@ -143,7 +143,7 @@ WHERE SE1.D_E_L_E_T_ = ' '
 
 Não fixe dicas de bloqueio como `WITH (NOLOCK)` nas queries: elas dependem do banco, e o TDN não documenta nenhum macro `%nolock%` para Embedded SQL (a confirmar no TDS). O `ChangeQuery()` remove a dica `NOLOCK` da query (TDN). Para reduzir contenção em leituras, mantenha a query seletiva (WHERE alinhado ao índice) e as transações de escrita curtas; veja a skill `protheus-locks-deadlocks`.
 
-Para Workarea, a chave de busca deve corresponder literalmente a expressão do índice. Use `TamSx3("CAMPO")[1]` para ler o tamanho do campo do dicionário — nunca hardcode o tamanho.
+Para Workarea, a chave de busca deve corresponder literalmente à expressão do índice. Use `TamSx3("CAMPO")[1]` para ler o tamanho do campo do dicionário — nunca hardcode o tamanho.
 
 ## Queries Cross-Database (PostgreSQL / MSSQL / Oracle)
 
@@ -221,7 +221,7 @@ Prefira alternativas ANSI quando existirem — `COALESCE` funciona nos três ban
 
 ### Performance
 - Apenas campos necessários no `SELECT` (sem `SELECT *`)
-- Ordem das colunas no WHERE alinhada a expressão do índice SIX
+- Ordem das colunas no WHERE alinhada à expressão do índice SIX
 - Sem dicas de bloqueio fixas (`WITH (NOLOCK)`) — não são portáveis entre bancos
 - Cache de `GetMV()` / `ExistBlock()` fora de loops
 

@@ -61,7 +61,7 @@ RF-007 a RF-012 rodam somente com `--focus modernize`. Cada padrão de moderniza
 
 1. **Carregar os padrões** - Referência `advpl-refactoring` com `patterns-modernization.md`
 2. **Rodar o motor de lint** - `advpl-lint.sh --scope all` sobre os arquivos `.prw`, `.prx`, `.tlpp` ou `.th` do alvo, a partir da raiz do projeto
-3. **Mapear achados para padrões** - ADV015 vira RF-007, ADV003 vira RF-009, ADV010/ADV011 viram RF-010, ADV009 vira RF-011 e ADV008 vira RF-012. RF-008 não tem regra de lint: é encontrado com Grep por `ErrorBlock(` e vale somente para `.tlpp`. Achados com outros IDs são correções, listados a parte
+3. **Mapear achados para padrões** - ADV015 vira RF-007, ADV003 vira RF-009, ADV010/ADV011 viram RF-010, ADV009 vira RF-011 e ADV008 vira RF-012. RF-008 não tem regra de lint: é encontrado com Grep por `ErrorBlock(` e vale somente para `.tlpp`. Achados com outros IDs são correções, listados à parte
 4. **Filtrar** - Candidatos que caem em "quando NÃO aplicar" (por exemplo `IIf` dentro de code block) são reportados com o motivo e não alterados
 5. **Planejar** - O agente refactorer recebe o alvo e as linhas do lint; o plano mostra `ARQUIVO:LINHA`, o ID RF, antes/depois, risco e as verificações de mesmo comportamento. Aguarda aprovação
 6. **Aplicar** - Um padrão em uma função por vez; após cada mudança o lint é executado de novo no arquivo: o achado deve sumir e nenhum erro novo pode aparecer

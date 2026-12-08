@@ -70,7 +70,7 @@ Gera novo código ADVPL ou TLPP seguindo as convenções e boas práticas do Pro
 
 **Regra do caminho de saída:** Salva o arquivo gerado no **diretório de trabalho atual** usando `<nome>.<ext>` (ou no caminho passado via `--output`). Nunca usa `Glob` para descobrir pastas de módulo, nunca "adivinha" o local correto varrendo. Se o usuário tem uma localização preferida, ou ele passa `--output` ou o gerador faz uma pergunta direta.
 
-**Única exceção:** O usuário referência explicitamente um arquivo existente em sua solicitação (ex.: *"gere um REST similar ao que está em `src/fontes/FATA001.prw`"*). Nesse caso, `Read` é permitido **somente** no caminho exato fornecido pelo usuário — nunca expandido para uma varredura completa do projeto.
+**Única exceção:** O usuário referencia explicitamente um arquivo existente em sua solicitação (ex.: *"gere um REST similar ao que está em `src/fontes/FATA001.prw`"*). Nesse caso, `Read` é permitido **somente** no caminho exato fornecido pelo usuário — nunca expandido para uma varredura completa do projeto.
 
 ### Fase de Planejamento (OBRIGATÓRIA)
 1. **Analisar argumentos** - Extrair tipo, nome e flags

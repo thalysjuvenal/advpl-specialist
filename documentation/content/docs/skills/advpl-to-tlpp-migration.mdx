@@ -254,7 +254,7 @@ Return oService:calcTotal(cPedido)
 |------|-------------|----------|
 | Remover User Function sem wrapper | Quebra todos os chamadores externos (`u_FuncName`) | Sempre manter wrapper `.prw` durante migração |
 | Usar variáveis `Private` dentro de métodos | Variáveis vazam para métodos chamados inesperadamente | Converter para propriedades `data` de classe ou variáveis `Local` |
-| Esquecer prefixo `::` para propriedades de classe | Referência variável local indefinida em vez de propriedade | Sempre usar `::propertyName` dentro de métodos |
+| Esquecer prefixo `::` para propriedades de classe | Referencia variável local indefinida em vez de propriedade | Sempre usar `::propertyName` dentro de métodos |
 | Colocar múltiplas classes em um arquivo `.tlpp` | Difícil manter, confusão de namespace | Uma classe por arquivo |
 | Não preservar `GetArea()`/`RestArea()` | Estado do cursor de banco corrompido para chamadores | Sempre salvar e restaurar área em métodos que acessam DB |
 | Pular `xFilial()` após migração | Queries multi-filial retornam dados errados | Sempre usar `xFilial(cAlias)` em operações `DbSeek` |

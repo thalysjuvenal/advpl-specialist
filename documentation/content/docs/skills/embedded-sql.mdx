@@ -316,7 +316,7 @@ Return aResult
 | `%exp:` só com valores internos | Não é binding; entrada do usuário/externa vai por `FWPreparedStatement` |
 | NÃO usar `?` no texto da query nem em valores de `%exp:` | O `?` é reservado pelo Embedded SQL (TDN); nesse caso o TDN recomenda `FWPreparedStatement` ou `FWExecStatement` |
 | Valores de data devem usar `DtoS()` | Banco armazena datas como strings YYYYMMDD |
-| Declarações `column` vao ANTES do SELECT | Definem tipos do resultado, não colunas da query |
+| Declarações `column` vão ANTES do SELECT | Definem tipos do resultado, não colunas da query |
 
 ## SQL Injection e Entrada do Usuário
 

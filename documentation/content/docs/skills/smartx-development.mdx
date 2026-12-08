@@ -11,14 +11,14 @@ Smart X é um framework TOTVS que gera telas com interface web moderna automatic
 
 ## Arquitetura (Objeto, Modelo, Interface e Launcher)
 
-Toda rotina Smart X é composta por três artefatos, mais o launcher que a registra no menu. O fluxo é sempre Objeto -> Modelo -> Interface -> Launcher: o Launcher referência a Interface pelo namespace; a Interface referência o Modelo via `setModelId()`; o Modelo cria Objetos via `ObjectFromMetadata()` (ou `BuildFromCode()`) a partir do alias da tabela.
+Toda rotina Smart X é composta por três artefatos, mais o launcher que a registra no menu. O fluxo é sempre Objeto -> Modelo -> Interface -> Launcher: o Launcher referencia a Interface pelo namespace; a Interface referencia o Modelo via `setModelId()`; o Modelo cria Objetos via `ObjectFromMetadata()` (ou `BuildFromCode()`) a partir do alias da tabela.
 
 | Artefato | O que é | Arquivo típico |
 |---|---|---|
 | Objeto | Contrato JSON representando uma tabela, gerado via `ObjectFromMetadata()` (dicionário) ou `BuildFromCode()` (declarado em código) | gerado em runtime pelo framework |
 | Modelo | Classe TLPP com atributos, relacionamentos entre tabelas e regras de negócio | `namespace.model.tlpp` |
 | Interface | Classe TLPP que define o contrato de UI (browse, formulários de inclusão/edição/visualização) | `namespace.interface.tlpp` |
-| Launcher | Função ADVPL/TLPP registrada no menu que instância `totvs.framework.application.smartx.launcher()` e abre a rotina apontando para a Interface | função de menu (ex.: `FINA050SM()`) |
+| Launcher | Função ADVPL/TLPP registrada no menu que instancia `totvs.framework.application.smartx.launcher()` e abre a rotina apontando para a Interface | função de menu (ex.: `FINA050SM()`) |
 
 Os três artefatos usam includes próprios (`fw-tlpp-core.th`, `totvs.ch`, `totvs.framework.structure.model.th` no Modelo, `totvs.framework.structure.interface.th` na Interface). O Modelo leva a annotation `@totvsFrameworkStructureModel(...)` e estende `totvs.framework.structure.model.data`; a Interface leva `@totvsFrameworkStructureInterface(...)`.
 

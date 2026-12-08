@@ -66,7 +66,7 @@ Atributos da annotation, extraídos do include `totvs.framework.treports.integra
 | **Nome da classe** | `CustomerListSmartViewBusinessObject` | Só dentro do TLPP |
 
 - O id é o **nome do arquivo**, no padrão `<area>.sv.<modulo>.<nome>`. Renomear o fonte depois quebra `.trp`, De/Para e menu de uma vez — batize certo antes de compilar.
-- O namespace **precisa terminar em `.treportsintegratedprovider`**: é exigência do framework e a única exceção legítima a regra `custom.<agrupador>.<servico>` do `AGENTS.md`.
+- O namespace **precisa terminar em `.treportsintegratedprovider`**: é exigência do framework e a única exceção legítima à regra `custom.<agrupador>.<servico>` do `AGENTS.md`.
 - Nunca use namespace `totvs.protheus.*` em objeto customizado, sob pena de ser sobrescrito por pacote de atualização.
 
 ## Exemplo Completo
@@ -196,7 +196,7 @@ Um único `.prw` sem namespace pode concentrar todos os lançadores de um conjun
 
 ## Colunas e Parâmetros
 
-**Colunas (`addProperty`).** O tipo define o que a grade habilita: `string` agrupa e filtra por texto, `number` soma e calcula média, `date` filtra por período e agrupa por mês/ano/trimestre. A chave do `addProperty` tem de ser **idêntica** a do `appendData` — divergência não gera erro, a coluna simplesmente vem vazia.
+**Colunas (`addProperty`).** O tipo define o que a grade habilita: `string` agrupa e filtra por texto, `number` soma e calcula média, `date` filtra por período e agrupa por mês/ano/trimestre. A chave do `addProperty` tem de ser **idêntica** à do `appendData` — divergência não gera erro, a coluna simplesmente vem vazia.
 
 **Datas.** Data nunca sai como `DTOC()` nem como string formatada: o tipo é `date` e o valor passa por `totvs.framework.treports.date.stringToTimeStamp()`, que espera caractere `AAAAMMDD`. Em `BeginSQL`, não declare a coluna com `column ... as Date`.
 
@@ -219,7 +219,7 @@ URL inválida no `setCustomURL` não degrada para combo vazio: a tela de parâme
 
 ## Regras do getData
 
-O `getData` roda em **thread REST**, sem usuário na frente e sem console a vista:
+O `getData` roda em **thread REST**, sem usuário na frente e sem console à vista:
 
 - Nenhuma chamada de interface (`MsgInfo`, `Alert`, `MsgYesNo`, `MSDIALOG`, `FWMsgRun`, `ParamBox`); o que for aviso vira `FWLogMsg()`.
 - Nenhum acesso a disco do cliente (`MakeDir`, `__CopyFile`, `MsExcel()` por OLE) e nenhum `ConOut()`.
