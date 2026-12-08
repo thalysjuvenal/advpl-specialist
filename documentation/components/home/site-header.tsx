@@ -12,9 +12,9 @@ export function SiteHeader({ stars }: { stars: number }) {
       </Link>
       <nav className="home-nav" aria-label="Principal">
         <Link href="/docs">Documentação</Link>
-        <Link href="/docs/comandos/generate">Comandos</Link>
-        <Link href="/docs/skills/advpl-code-generation">Skills</Link>
-        <Link href="/docs/changelog">Novidades</Link>
+        <Link className="home-nav-extra" href="/docs/comandos/generate">Comandos</Link>
+        <Link className="home-nav-extra" href="/docs/skills/advpl-code-generation">Skills</Link>
+        <Link className="home-nav-extra" href="/docs/changelog">Novidades</Link>
       </nav>
       <div className="home-top-right">
         <a

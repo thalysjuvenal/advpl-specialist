@@ -32,3 +32,15 @@ test.describe('sem JavaScript', () => {
     await expect(page.locator('[data-section="footer"]')).toBeVisible();
   });
 });
+
+test.describe('celular 390x844', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test('link da documentação visível e sem rolagem horizontal', async ({ page }) => {
+    await page.goto('./');
+    const link = page.locator('.home-root header').getByRole('link', { name: 'Documentação' });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', '/advpl-specialist/docs');
+    const fits = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+    expect(fits).toBe(true);
+  });
+});

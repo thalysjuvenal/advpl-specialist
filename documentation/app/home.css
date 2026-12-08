@@ -84,11 +84,14 @@ body:has(.home-root) {
 
 @media (max-width: 900px) {
   .home-header { padding: 14px 20px; }
-  .home-nav { display: none; }
+  .home-nav-extra { display: none; }
   .home-star-pill { display: none; }
 }
-@media (max-width: 420px) {
+@media (max-width: 480px) {
+  .home-header { gap: 8px; padding: 12px 16px; }
   .home-version { display: none; }
+  .home-btn-dark { padding: 10px 14px; font-size: 14px; }
+  .home-nav { font-size: 14px; }
 }
 
 /* Rodapé */
