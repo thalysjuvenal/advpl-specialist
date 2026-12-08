@@ -4,7 +4,7 @@
 
 @theme inline {
   --font-sans: var(--font-body);
-  --font-mono: var(--font-mono);
+  --font-mono: var(--font-jetbrains);
 }
 
 :root {
