@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const INLINE =
-  /(`+)(?:(?!\n[ \t]*\n)[\s\S])*?\1(?!`)|\{\/\*[\s\S]*?\*\/\}|^(?:import|export)\b.*$|\]\(([^)\s]*)[^)]*\)/gm;
+  /(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n)[\s\S])*?(?<!`)\1(?!`)|\{\/\*[\s\S]*?\*\/\}|^(?:import|export)\b.*$|\]\(([^)\s]*)[^)]*\)/gm;
 
 /**
  * Devolve, em ordem de aparição, os trechos que não podem mudar: blocos

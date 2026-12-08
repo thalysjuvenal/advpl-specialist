@@ -20,6 +20,19 @@ describe('extractProtected', () => {
     const src = '````md\n```c\n`x` [a](/b)\n```\n````\n';
     expect(extractProtected(src)).toEqual(['````md\n```c\n`x` [a](/b)\n```\n````']);
   });
+  it('fechamento de crase tem o mesmo tamanho da abertura (` ```advpl ` ou ` ```tlpp `)', () => {
+    const line = '- Blocos de código com linguagem especificada (` ```advpl ` ou ` ```tlpp `)';
+    expect(extractProtected(line)).toEqual(['` ```advpl `', '` ```tlpp `']);
+  });
+  it('span de crase dupla com crase simples dentro é um segmento só', () => {
+    expect(extractProtected('veja ``a`b`` aqui')).toEqual(['``a`b``']);
+  });
+  it('acentuar prosa ao lado desses spans mantém os segmentos', () => {
+    const a = 'Use (` ```advpl ` ou ` ```tlpp `) e ``a`b`` no padrao do proposito.';
+    const b = 'Use (` ```advpl ` ou ` ```tlpp `) e ``a`b`` no padrão do propósito.';
+    expect(extractProtected(a)).toEqual(extractProtected(b));
+    expect(extractProtected(a)).toHaveLength(3);
+  });
   it('captura linhas import/export e cerca ~~~', () => {
     const src = "import X from 'x';\nexport const a = 1;\n\n~~~txt\nok\n~~~\n";
     expect(extractProtected(src)).toEqual(["import X from 'x';", 'export const a = 1;', '~~~txt\nok\n~~~']);
