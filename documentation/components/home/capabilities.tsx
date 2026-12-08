@@ -23,7 +23,7 @@ const CARDS: Card[] = [
     variant: 'big',
     extra: (
       <div className="home-mini-code" aria-hidden="true">
-        <span style={{ opacity: 0.6 }}>#include &quot;totvs.ch&quot;</span>
+        <span style={{ opacity: 0.9 }}>#include &quot;totvs.ch&quot;</span>
         <br />
         User Function ZA1CAD()
         <br />

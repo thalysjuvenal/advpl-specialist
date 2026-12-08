@@ -89,7 +89,7 @@ export function Community({ repo, stats }: { repo: RepoStats; stats: PluginStats
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={avatarUrl(c.handle)} alt="" width={44} height={44} loading="lazy" />
             <div>
-              <h4>{c.name}</h4>
+              <h3>{c.name}</h3>
               <small>
                 {c.name !== c.handle && <>@{c.handle} · </>}
                 <a href={c.refUrl} target="_blank" rel="noreferrer noopener">

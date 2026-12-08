@@ -17,7 +17,7 @@ export function Statement() {
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.fromTo(
         root.querySelectorAll('[data-word]'),
-        { opacity: 0.35 },
+        { opacity: 0.65 },
         {
           opacity: 1,
           ease: 'none',

@@ -168,3 +168,11 @@ test('404 estilizada', async ({ page }) => {
   await expect(page.getByText('Página não encontrada.')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Abrir a documentação' })).toHaveAttribute('href', '/advpl-specialist/docs');
 });
+
+test('hierarquia de títulos sem saltos (h1 → h2 → h3)', async ({ page }) => {
+  await page.goto('./');
+  const levels = await page.locator('.home-root h1, .home-root h2, .home-root h3, .home-root h4, .home-root h5, .home-root h6')
+    .evaluateAll((els) => els.map((e) => Number(e.tagName.slice(1))));
+  expect(levels.length).toBeGreaterThan(3);
+  for (let i = 1; i < levels.length; i++) expect(levels[i] - levels[i - 1]).toBeLessThanOrEqual(1);
+});

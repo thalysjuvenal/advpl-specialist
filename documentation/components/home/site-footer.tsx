@@ -6,7 +6,7 @@ export function SiteFooter() {
       <div className="home-foot-grid">
         <p className="home-foot-lead">Uma IA que entende o nosso ERP.</p>
         <div>
-          <h5>Documentação</h5>
+          <h3>Documentação</h3>
           <ul>
             <li><Link href="/docs">Começar</Link></li>
             <li><Link href="/docs/comandos/generate">Comandos</Link></li>
@@ -15,7 +15,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h5>Projeto</h5>
+          <h3>Projeto</h3>
           <ul>
             <li>
               <a href="https://github.com/thalysjuvenal/advpl-specialist" target="_blank" rel="noreferrer noopener">
@@ -26,7 +26,7 @@ export function SiteFooter() {
           </ul>
         </div>
         <div>
-          <h5>Autor</h5>
+          <h3>Autor</h3>
           <ul>
             <li>
               <a href="https://github.com/thalysjuvenal" target="_blank" rel="noreferrer noopener">
