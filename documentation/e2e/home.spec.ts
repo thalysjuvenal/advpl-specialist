@@ -30,6 +30,7 @@ test.describe('sem JavaScript', () => {
     await page.goto('./');
     await expect(page.locator('.home-root header')).toBeVisible();
     await expect(page.locator('[data-section="footer"]')).toBeVisible();
+    await expect(page.locator('[data-demo-line]').nth(12)).toBeVisible();
   });
 });
 
@@ -43,4 +44,37 @@ test.describe('celular 390x844', () => {
     const fits = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
     expect(fits).toBe(true);
   });
+});
+
+test('topo com título, botões e demo completa no HTML', async ({ page }) => {
+  await page.goto('./');
+  const hero = page.locator('[data-section="hero"]');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('A IA que fala ADVPL de verdade.');
+  await expect(hero.getByRole('link', { name: 'Ver a documentação' })).toHaveAttribute('href', '/advpl-specialist/docs');
+  await expect(hero.locator('[aria-label="advpl-specialist"]')).toBeVisible();
+});
+
+test.describe('movimento reduzido', () => {
+  test.use({ reducedMotion: 'reduce' });
+  test('movimento reduzido mostra tudo', async ({ page }) => {
+    await page.goto('./');
+    const lines = page.locator('[data-demo-line]');
+    await expect(lines).toHaveCount(13);
+    for (const i of [0, 9, 12]) await expect(lines.nth(i)).toBeVisible();
+    await expect(lines.nth(9)).toContainText('ADV003');
+    await expect(lines.nth(12)).toContainText('Compile no TDS para validar.');
+  });
+});
+
+test.describe('390px', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+  test('sem rolagem horizontal em 390px', async ({ page }) => {
+    await page.goto('./');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+});
+
+test('nenhum texto promete compilação', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('body')).not.toContainText(/compila de primeira|código validado|verificado/i);
 });
