@@ -1,318 +1,318 @@
 ---
 title: Novidades
-description: Historico de versoes do advpl-specialist
+description: Histórico de versões do advpl-specialist
 ---
 
-Todas as mudancas notaveis deste projeto sao documentadas neste arquivo.
+Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 
-O formato e baseado no [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+O formato é baseado no [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 e este projeto segue o [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [1.7.0] - 2026-11-26
 
-Nota: Exemplos ADVPL/TLPP nao compilados; validacao no TDS pendente. A suite local de evals rodou com os 15 casos aprovados, e os fontes que ela gerou passam no lint com 0 erros.
+Nota: Exemplos ADVPL/TLPP não compilados; validação no TDS pendente. A suíte local de evals rodou com os 15 casos aprovados, e os fontes que ela gerou passam no lint com 0 erros.
 
 ### Adicionado
 
-- Motor de lint deterministico para ADVPL/TLPP em bash (`skills/advpl-code-review/scripts/advpl-lint.sh`) e PowerShell 5.1 (`advpl-lint.ps1`) com saida identica byte a byte e sem `jq`, Node ou Python em tempo de execucao: regras ADV001–ADV022 em um unico arquivo de regras (`advpl-lint.rules`), cobrindo os padroes proibidos do `AGENTS.md` e o catalogo alinhado ao SonarQube (atribuicao no `NOTICE`), com excecoes por projeto em `.advpl-specialist-ignore`.
-- Par de hooks `PreToolUse`/`PostToolUse` em `Write|Edit|MultiEdit` que acusa apenas as linhas introduzidas pela edicao (regras de escopo de arquivo so em arquivo novo); erros voltam ao Claude para correcao no mesmo turno, avisos chegam como contexto nao bloqueante.
-- Novo comando `/advpl-specialist:validate`: lint do arquivo inteiro (`--scope all`) seguido das checagens semanticas S1–S6, somente leitura, em um unico relatorio.
-- Scripts avulsos de conversao UTF-8 para Windows-1252 em bash e PowerShell (sem `iconv`) e secoes de autoverificacao para outras IAs fora do Claude Code.
-- `/advpl-specialist:refactor --focus modernize` (RF-007–RF-012); relatorio obrigatorio de lacunas pos-migracao no `/migrate`, no `/smartx` e na migracao de relatorios para Smart View; SX6 (parametros `MV_*`) e SX9 no `/sxgen`.
-- `/generate`, `/migrate` e `/smartx` respeitam a release declarada em `.protheus-version` (`skills/protheus-reference/releases.md`); novo `skills/advpl-code-generation/critical-rules.md`; os agentes pre-carregam suas skills pelo frontmatter `skills:`.
-- CI ampliado: motores em Linux e Windows, testes de hooks e encoding, ShellCheck, `scripts/check-refs.sh`, saidas multi-IA orfas, limites de descricao, build do site, `claude plugin validate --strict` e dogfooding dos blocos ADVPL/TLPP em skills, comandos, agentes, site, exemplos e README.
-- Suite local de evals em `evals/` (15 casos) mais `evals/lint-outputs.sh`; os 15 casos passam, com 0 erros de lint nos fontes gerados.
-- Novas paginas: [validate](/docs/comandos/validate), [Validacao](/docs/referencia/validacao) e [smartview-development](/docs/skills/smartview-development), alem dos scripts na pagina [Outras IAs](/docs/outras-ias); 6 novos exemplos (`examples/07` a `examples/12`).
-- Fluxo de edicao de fontes CP1252 no Claude Code, que recusa `Edit` e `Write` em arquivo que nao e UTF-8 (antes de qualquer hook): `convert-encoding.sh --to-utf8` reescreve fontes Windows-1252 como UTF-8; um hook `PostToolUse(Read)` manda o Claude rodar o conversor ao ler um `.prw`, `.prx`, `.tlpp` ou `.th` em CP1252 e registra o arquivo; um hook `PostToolUse(Bash)` registra os alvos de comandos `--to-utf8`; `/document`, `/refactor` e `/migrate` pre-convertem os alvos CP1252 existentes antes de seus agentes sem Bash editarem.
+- Motor de lint determinístico para ADVPL/TLPP em bash (`skills/advpl-code-review/scripts/advpl-lint.sh`) e PowerShell 5.1 (`advpl-lint.ps1`) com saída idêntica byte a byte e sem `jq`, Node ou Python em tempo de execução: regras ADV001–ADV022 em um único arquivo de regras (`advpl-lint.rules`), cobrindo os padrões proibidos do `AGENTS.md` e o catálogo alinhado ao SonarQube (atribuição no `NOTICE`), com exceções por projeto em `.advpl-specialist-ignore`.
+- Par de hooks `PreToolUse`/`PostToolUse` em `Write|Edit|MultiEdit` que acusa apenas as linhas introduzidas pela edição (regras de escopo de arquivo só em arquivo novo); erros voltam ao Claude para correção no mesmo turno, avisos chegam como contexto não bloqueante.
+- Novo comando `/advpl-specialist:validate`: lint do arquivo inteiro (`--scope all`) seguido das checagens semânticas S1–S6, somente leitura, em um único relatório.
+- Scripts avulsos de conversão UTF-8 para Windows-1252 em bash e PowerShell (sem `iconv`) e seções de autoverificação para outras IAs fora do Claude Code.
+- `/advpl-specialist:refactor --focus modernize` (RF-007–RF-012); relatório obrigatório de lacunas pós-migração no `/migrate`, no `/smartx` e na migração de relatórios para Smart View; SX6 (parâmetros `MV_*`) e SX9 no `/sxgen`.
+- `/generate`, `/migrate` e `/smartx` respeitam a release declarada em `.protheus-version` (`skills/protheus-reference/releases.md`); novo `skills/advpl-code-generation/critical-rules.md`; os agentes pré-carregam suas skills pelo frontmatter `skills:`.
+- CI ampliado: motores em Linux e Windows, testes de hooks e encoding, ShellCheck, `scripts/check-refs.sh`, saídas multi-IA órfãs, limites de descrição, build do site, `claude plugin validate --strict` e dogfooding dos blocos ADVPL/TLPP em skills, comandos, agentes, site, exemplos e README.
+- Suíte local de evals em `evals/` (15 casos) mais `evals/lint-outputs.sh`; os 15 casos passam, com 0 erros de lint nos fontes gerados.
+- Novas páginas: [validate](/docs/comandos/validate), [Validação](/docs/referencia/validacao) e [smartview-development](/docs/skills/smartview-development), além dos scripts na página [Outras IAs](/docs/outras-ias); 6 novos exemplos (`examples/07` a `examples/12`).
+- Fluxo de edição de fontes CP1252 no Claude Code, que recusa `Edit` e `Write` em arquivo que não é UTF-8 (antes de qualquer hook): `convert-encoding.sh --to-utf8` reescreve fontes Windows-1252 como UTF-8; um hook `PostToolUse(Read)` manda o Claude rodar o conversor ao ler um `.prw`, `.prx`, `.tlpp` ou `.th` em CP1252 e registra o arquivo; um hook `PostToolUse(Bash)` registra os alvos de comandos `--to-utf8`; `/document`, `/refactor` e `/migrate` pré-convertem os alvos CP1252 existentes antes de seus agentes sem Bash editarem.
 
 ### Alterado
 
-- `#include "totvs.ch"` em minusculas em todo o plugin (`protheus.ch` e obsoleto); `FWMVCRotAuto` documentado como restrito e nao mais recomendado: use `MsExecAuto` conforme o exemplo documentado da rotina ou, em MVC, a API do modelo (`FWLoadModel` + `SetValue` + `VldData` + `CommitData`).
-- `%exp:` deixa de ser descrito como bind de parametro; entrada do usuario ou externa passa pelo `FWPreparedStatement`.
-- Descricoes curtas de skills e comandos para a listagem do Claude Code; agente `code-generator` enxuto.
-- Hook `session-start` sem efeitos colaterais; a conversao CP1252 do hook usa o script avulso (sem `iconv`).
-- Caminhos de arquivos do plugin nos comandos ancorados em `${CLAUDE_PLUGIN_ROOT}`; 16 comandos (eram 15) e 48 saidas multi-IA.
-- A conversao CP1252 do hook deixa de rodar apos cada edicao: `Edit` e `Write` registram o arquivo, fazem o lint so das linhas introduzidas e avisam na hora sobre caracteres sem equivalente em Windows-1252 (viram `?`); o hook `Stop` converte os arquivos de volta para Windows-1252 no fim do turno, so quando nao ha trabalho de agente em segundo plano em andamento, e o `SessionEnd` tambem converte. Varias edicoes no mesmo arquivo funcionam. Arquivos com U+FFFD sao pulados, com aviso. Se o turno terminar de forma anormal (Ctrl+C, erro de API), o arquivo continua em UTF-8 ate o proximo `Stop` ou `SessionEnd` da mesma sessao (a lista de outra sessao nao e retomada; o `SessionStart` da sessao seguinte cita os fontes dela, sem converter): rode `convert-encoding.sh <arquivo>` (ou `-r <pasta>`); o `/advpl-specialist:validate` nao converte o encoding. Editar por `sed` ou outro shell pula o lint. Limites do `--to-utf8`: os 5 bytes indefinidos no Windows-1252 fazem o arquivo falhar, sem alteracao; um arquivo CP1252 cujos bytes altos formam UTF-8 valido e reportado `already-utf8`; BOM antes de texto CP1252 vira `ï»¿` visivel; arquivos so com ASCII nao sao afetados. Detalhes em [Validacao](/docs/referencia/validacao).
-- Os dois conversores gravam de forma atomica (arquivo temporario na pasta do fonte e depois um rename que mantem o modo), entao uma conversao interrompida no `SessionEnd` nao trunca mais o fonte. As outras IAs, sem hooks, fazem o lint e as correcoes primeiro e convertem para Windows-1252 como ultimo passo.
+- `#include "totvs.ch"` em minúsculas em todo o plugin (`protheus.ch` é obsoleto); `FWMVCRotAuto` documentado como restrito e não mais recomendado: use `MsExecAuto` conforme o exemplo documentado da rotina ou, em MVC, a API do modelo (`FWLoadModel` + `SetValue` + `VldData` + `CommitData`).
+- `%exp:` deixa de ser descrito como bind de parâmetro; entrada do usuário ou externa passa pelo `FWPreparedStatement`.
+- Descrições curtas de skills e comandos para a listagem do Claude Code; agente `code-generator` enxuto.
+- Hook `session-start` sem efeitos colaterais; a conversão CP1252 do hook usa o script avulso (sem `iconv`).
+- Caminhos de arquivos do plugin nos comandos ancorados em `${CLAUDE_PLUGIN_ROOT}`; 16 comandos (eram 15) e 48 saídas multi-IA.
+- A conversão CP1252 do hook deixa de rodar após cada edição: `Edit` e `Write` registram o arquivo, fazem o lint só das linhas introduzidas e avisam na hora sobre caracteres sem equivalente em Windows-1252 (viram `?`); o hook `Stop` converte os arquivos de volta para Windows-1252 no fim do turno, só quando não há trabalho de agente em segundo plano em andamento, e o `SessionEnd` também converte. Várias edições no mesmo arquivo funcionam. Arquivos com U+FFFD são pulados, com aviso. Se o turno terminar de forma anormal (Ctrl+C, erro de API), o arquivo continua em UTF-8 até o próximo `Stop` ou `SessionEnd` da mesma sessão (a lista de outra sessão não é retomada; o `SessionStart` da sessão seguinte cita os fontes dela, sem converter): rode `convert-encoding.sh <arquivo>` (ou `-r <pasta>`); o `/advpl-specialist:validate` não converte o encoding. Editar por `sed` ou outro shell pula o lint. Limites do `--to-utf8`: os 5 bytes indefinidos no Windows-1252 fazem o arquivo falhar, sem alteração; um arquivo CP1252 cujos bytes altos formam UTF-8 válido é reportado `already-utf8`; BOM antes de texto CP1252 vira `ï»¿` visível; arquivos só com ASCII não são afetados. Detalhes em [Validação](/docs/referencia/validacao).
+- Os dois conversores gravam de forma atômica (arquivo temporário na pasta do fonte e depois um rename que mantém o modo), então uma conversão interrompida no `SessionEnd` não trunca mais o fonte. As outras IAs, sem hooks, fazem o lint e as correções primeiro e convertem para Windows-1252 como último passo.
 
 ### Corrigido
 
-- `RecLock` documentado como gravacao direta (sem `X3_VALID` e sem gatilhos SX7; quando essas regras forem necessarias, `MsExecAuto` ou a API do modelo MVC); os templates REST e de aprovacao que gravam usam tabelas customizadas Z\*, com `RollBackSX8()` na falha; exemplos de REST TLPP por classe sem `from LongClassName`.
-- Templates e exemplos alinhados ao TDN: assinatura do `FWLogMsg`, nomes dos metodos REST do `oRest`, `EndSQL` na coluna 1 (regra ADV022), nomes de campos do SX6, campos SX3 ficticios trocados por reais e as APIs inexistentes `FwNoInjection` e `FWLogError` removidas; `CriaTrab` deixa de ser recomendado.
-- Paridade no Windows, conferida no runner Windows do CI: o motor de lint em bash le os arquivos em modo binario no Git Bash; o conversor PowerShell imprime os caminhos do `-r` com `/`; um `-` sozinho como FILE e uma diferenca conhecida e documentada no Windows PowerShell 5.1; as linhas finais do relatorio de lacunas tem rotulos fixos em pt-BR.
-- Notas para Windows (hooks precisam do Git Bash); pacote do Playwright MCP (`@playwright/mcp`); id de instalacao do superpowers (`superpowers@claude-plugins-official`); drift do site.
+- `RecLock` documentado como gravação direta (sem `X3_VALID` e sem gatilhos SX7; quando essas regras forem necessárias, `MsExecAuto` ou a API do modelo MVC); os templates REST e de aprovação que gravam usam tabelas customizadas Z\*, com `RollBackSX8()` na falha; exemplos de REST TLPP por classe sem `from LongClassName`.
+- Templates e exemplos alinhados ao TDN: assinatura do `FWLogMsg`, nomes dos métodos REST do `oRest`, `EndSQL` na coluna 1 (regra ADV022), nomes de campos do SX6, campos SX3 fictícios trocados por reais e as APIs inexistentes `FwNoInjection` e `FWLogError` removidas; `CriaTrab` deixa de ser recomendado.
+- Paridade no Windows, conferida no runner Windows do CI: o motor de lint em bash lê os arquivos em modo binário no Git Bash; o conversor PowerShell imprime os caminhos do `-r` com `/`; um `-` sozinho como FILE é uma diferença conhecida e documentada no Windows PowerShell 5.1; as linhas finais do relatório de lacunas têm rótulos fixos em pt-BR.
+- Notas para Windows (hooks precisam do Git Bash); pacote do Playwright MCP (`@playwright/mcp`); id de instalação do superpowers (`superpowers@claude-plugins-official`); drift do site.
 
 ## [1.6.0] - 2026-09-14
 
 ### Adicionado
 
-- Nova base de conhecimento `skills/smartview-development/`: objetos de negocio **Smart View** customizados (Integrated Provider) — contrato minimo e annotation, pre-requisitos de ambiente, identidade do objeto (nome do fonte = id do `callTReports` e prefixo do `.trp`), schema (tipos, datas por `stringToTimeStamp`, colunas calculadas e discriminadora), parametros (busca avancada pelo `genericLookupService` e combos com endpoint de opcoes proprio), `getData` (BeginSQL x `FWExecStatement` com bind, multi-filial, volume), migracao de relatorios (TReport/FWMSPrinter/TMSPrinter/FWMSExcel) e o ciclo de publicacao do `.trp`. Novo comando `/advpl-specialist:smartview` (`--mode generate|migrate`). Contribuicao de Henrique Patriota ([@suportem3](https://github.com/suportem3), M3 Case) via [PR #16](https://github.com/thalysjuvenal/advpl-specialist/pull/16).
+- Nova base de conhecimento `skills/smartview-development/`: objetos de negócio **Smart View** customizados (Integrated Provider) — contrato mínimo e annotation, pré-requisitos de ambiente, identidade do objeto (nome do fonte = id do `callTReports` e prefixo do `.trp`), schema (tipos, datas por `stringToTimeStamp`, colunas calculadas e discriminadora), parâmetros (busca avançada pelo `genericLookupService` e combos com endpoint de opções próprio), `getData` (BeginSQL x `FWExecStatement` com bind, multi-filial, volume), migração de relatórios (TReport/FWMSPrinter/TMSPrinter/FWMSExcel) e o ciclo de publicação do `.trp`. Novo comando `/advpl-specialist:smartview` (`--mode generate|migrate`). Contribuição de Henrique Patriota ([@suportem3](https://github.com/suportem3), M3 Case) via [PR #16](https://github.com/thalysjuvenal/advpl-specialist/pull/16).
 
 ## [1.5.1] - 2026-08-19
 
 ### Adicionado
 
-- CI valida as contagens documentadas (comandos, agentes, skills) contra o repositorio real (README + site) e ganha lint de markdown de baixo ruido; CONTRIBUTING com runbook de release e decisoes de arquitetura registradas.
+- CI valida as contagens documentadas (comandos, agentes, skills) contra o repositório real (README + site) e ganha lint de markdown de baixo ruído; CONTRIBUTING com runbook de release e decisões de arquitetura registradas.
 
 ### Corrigido
 
-- `scripts/build-ai-commands.mjs`: portabilidade Windows (`fileURLToPath`), normalizacao de CRLF (sem drift falso com autocrlf) e erro amigavel para fontes invalidas.
-- Drift documental: arvore do README com os 14 comandos (incluindo `advpr.md` e `smartx.md`), revisao corrigida para 26 regras + catalogo SonarQube de 44 codigos, dicionario SX atualizado (SX2/SXG/SXA/SXB), contagens do site em 14/10/18 e camada multi-IA linkada na home e na instalacao.
+- `scripts/build-ai-commands.mjs`: portabilidade Windows (`fileURLToPath`), normalização de CRLF (sem drift falso com autocrlf) e erro amigável para fontes inválidas.
+- Drift documental: árvore do README com os 14 comandos (incluindo `advpr.md` e `smartx.md`), revisão corrigida para 26 regras + catálogo SonarQube de 44 códigos, dicionário SX atualizado (SX2/SXG/SXA/SXB), contagens do site em 14/10/18 e camada multi-IA linkada na home e na instalação.
 
 ## [1.5.0] - 2026-07-21
 
 ### Adicionado
 
-- Camada portavel multi-IA: 18 skills com `SKILL.md` instalaveis via `npx skills add thalysjuvenal/advpl-specialist` (Copilot, Cursor, Gemini, Codex e 70+ agentes); templates distribuiveis `AGENTS.md`, `.github/copilot-instructions.md` e `CLAUDE.md`; 14 comandos compilados para `.github/prompts/`, `.cursor/commands/` e `.gemini/commands/` a partir de `ai-commands/src/` (compilador `scripts/build-ai-commands.mjs` com verificacao de drift no CI); nova pagina "Outras IAs" na documentacao.
+- Camada portável multi-IA: 18 skills com `SKILL.md` instaláveis via `npx skills add thalysjuvenal/advpl-specialist` (Copilot, Cursor, Gemini, Codex e 70+ agentes); templates distribuíveis `AGENTS.md`, `.github/copilot-instructions.md` e `CLAUDE.md`; 14 comandos compilados para `.github/prompts/`, `.cursor/commands/` e `.gemini/commands/` a partir de `ai-commands/src/` (compilador `scripts/build-ai-commands.mjs` com verificação de drift no CI); nova página "Outras IAs" na documentação.
 
 ## [1.4.0] - 2026-07-17
 
 ### Adicionado
 
-- Nova base de conhecimento `skills/smartx-development/` documentando o Smart X — framework TOTVS que gera telas web modernas automaticamente a partir de metadados: arquitetura Objeto/Modelo/Interface/Launcher, padroes de modelo e interface, conversao de browse legado (SetSmartX/hasSmartX), pontos de entrada (formPre/formPos/beforeCommit), guia de migracao de legado e troubleshooting.
+- Nova base de conhecimento `skills/smartx-development/` documentando o Smart X — framework TOTVS que gera telas web modernas automaticamente a partir de metadados: arquitetura Objeto/Modelo/Interface/Launcher, padrões de modelo e interface, conversão de browse legado (SetSmartX/hasSmartX), pontos de entrada (formPre/formPos/beforeCommit), guia de migração de legado e troubleshooting.
 - Novo comando `/advpl-specialist:smartx` — gera ou migra rotinas Smart X (`--mode generate|migrate`).
 
 ## [1.3.1] - 2026-07-16
 
 ### Adicionado
 
-- Nova referencia `skills/advpl-code-generation/patterns-pontos-entrada-mvc.md` — pontos de entrada em rotinas padrao MVC (PE unico por rotina nomeado pelo ID do modelo, eventos via `PARAMIXB[2]`, tabela oficial de eventos do TDN, constantes de `GetOperation()`, padrao `SetErrorMessage`, template hub e exemplos ITEM/CUSTOMERVENDOR testados no 12.1.2510). Adiciona tambem uma nota critica de overflow de texto ao `patterns-fwmsprinter.md`. Contribuicao de Henrique Patriota ([@suportem3](https://github.com/suportem3), M3 Case) via [PR #13](https://github.com/thalysjuvenal/advpl-specialist/pull/13).
+- Nova referência `skills/advpl-code-generation/patterns-pontos-entrada-mvc.md` — pontos de entrada em rotinas padrão MVC (PE único por rotina nomeado pelo ID do modelo, eventos via `PARAMIXB[2]`, tabela oficial de eventos do TDN, constantes de `GetOperation()`, padrão `SetErrorMessage`, template hub e exemplos ITEM/CUSTOMERVENDOR testados no 12.1.2510). Adiciona também uma nota crítica de overflow de texto ao `patterns-fwmsprinter.md`. Contribuição de Henrique Patriota ([@suportem3](https://github.com/suportem3), M3 Case) via [PR #13](https://github.com/thalysjuvenal/advpl-specialist/pull/13).
 
 ## [1.3.0] - 2026-06-18
 
 ### Adicionado
 
-- Nova base de conhecimento `skills/query-builder/` — decisao Workarea vs SQL, binding de parametros com `FWPreparedStatement`, consciencia de indices SIX e queries cross-database (PostgreSQL/MSSQL/Oracle).
-- Nova base de conhecimento `skills/protheus-locks-deadlocks/` — semantica de locks (`RecLock`/`MsUnlock`/DBAccess), padroes de leak, regras de prevencao (`BEGIN SEQUENCE`/`RECOVER`, `SoftLock`, escopo de transacao) e diagnostico de deadlocks.
+- Nova base de conhecimento `skills/query-builder/` — decisão Workarea vs SQL, binding de parâmetros com `FWPreparedStatement`, consciência de índices SIX e queries cross-database (PostgreSQL/MSSQL/Oracle).
+- Nova base de conhecimento `skills/protheus-locks-deadlocks/` — semântica de locks (`RecLock`/`MsUnlock`/DBAccess), padrões de leak, regras de prevenção (`BEGIN SEQUENCE`/`RECOVER`, `SoftLock`, escopo de transação) e diagnóstico de deadlocks.
 
 ### Alterado
 
-- `/advpl-specialist:sxgen` e a referencia `sx-configuration` agora cobrem tambem SX2 (dicionario de tabelas), SXG (grupos de campos), SXA (pastas) e SXB (consultas F3), alem de SX3/SIX/SX1/SX5/SX7.
+- `/advpl-specialist:sxgen` e a referência `sx-configuration` agora cobrem também SX2 (dicionário de tabelas), SXG (grupos de campos), SXA (pastas) e SXB (consultas F3), além de SX3/SIX/SX1/SX5/SX7.
 
 ## [1.2.0] - 2026-06-18
 
 ### Adicionado
 
-- Nova base de conhecimento `skills/advpr-test-automation/` documentando a ferramenta interna TOTVS ADVPR (Advanced Protheus Robot) para automacao de testes sem interface: conceito/execucao, estrutura de scripts (TestSuite/TestGroup/TestCase), boas praticas, a referencia completa da API `FWTestHelper` (~113 metodos), e guias de padrao para MVC, ExecAuto, preparacao de rotina, relatorios (TOTVS Report/R3/FWMSPrinter/Smart View), processamento, Mensagem Unica (EAI), Webservice (REST/SOAP/Portal) e SmartLink, alem da ferramenta GPS de Testes. Novo comando `/advpl-specialist:advpr` gera scripts ADVPR TestSuite/TestGroup/TestCase.
+- Nova base de conhecimento `skills/advpr-test-automation/` documentando a ferramenta interna TOTVS ADVPR (Advanced Protheus Robot) para automação de testes sem interface: conceito/execução, estrutura de scripts (TestSuite/TestGroup/TestCase), boas práticas, a referência completa da API `FWTestHelper` (~113 métodos), e guias de padrão para MVC, ExecAuto, preparação de rotina, relatórios (TOTVS Report/R3/FWMSPrinter/Smart View), processamento, Mensagem Única (EAI), Webservice (REST/SOAP/Portal) e SmartLink, além da ferramenta GPS de Testes. Novo comando `/advpl-specialist:advpr` gera scripts ADVPR TestSuite/TestGroup/TestCase.
 
 ## [1.1.4] - 2026-05-29
 
 ### Adicionado
 
-- Nova referencia `skills/advpl-code-generation/patterns-fwmsprinter.md` — guia completo para gerar relatorios PDF por coordenadas com `FWMSPrinter`. Cobre o constructor (assinatura de 12 parametros com `IMP_PDF`, `cPathPDF`, `SetResolution`), metodos de setup (`SetLandscape`, `SetPaperSize`, `SetMargin`), primitivas de desenho (`SayAlign` com constantes `PAD_LEFT/RIGHT/CENTER/JUSTIFY`, `Line`, `FillRect` via `TBrush`, `SayBitmap`), classes de apoio (`TFont` com altura negativa, `TBrush` com `End()` obrigatorio), estrategias de layout (array de colunas cumulativo, guarda de quebra de pagina, layout de duas linhas por registro), tabela de larguras em pixels para A4 paisagem, exemplo completo funcional (query com `BeginSQL`/`EndSQL`, tratamento de erros com `Begin Sequence`/`Recover`, `FWGetArea`/`FWRestArea`, cabecalhos `Protheus.doc`, helper `fFillRect`), 5 padroes comuns (cabecalho colorido, zebra striping, campos em branco, linha de totais, cabecalhos em dois niveis) e tabela de referencia de erros de runtime com correcoes. Todas as assinaturas verificadas contra o build Protheus 7.00.240223P. Contribuicao de Henrique Patriota ([@suportem3](https://github.com/suportem3), M3 Case) via [PR #12](https://github.com/thalysjuvenal/advpl-specialist/pull/12).
+- Nova referência `skills/advpl-code-generation/patterns-fwmsprinter.md` — guia completo para gerar relatórios PDF por coordenadas com `FWMSPrinter`. Cobre o constructor (assinatura de 12 parâmetros com `IMP_PDF`, `cPathPDF`, `SetResolution`), métodos de setup (`SetLandscape`, `SetPaperSize`, `SetMargin`), primitivas de desenho (`SayAlign` com constantes `PAD_LEFT/RIGHT/CENTER/JUSTIFY`, `Line`, `FillRect` via `TBrush`, `SayBitmap`), classes de apoio (`TFont` com altura negativa, `TBrush` com `End()` obrigatório), estratégias de layout (array de colunas cumulativo, guarda de quebra de página, layout de duas linhas por registro), tabela de larguras em pixels para A4 paisagem, exemplo completo funcional (query com `BeginSQL`/`EndSQL`, tratamento de erros com `Begin Sequence`/`Recover`, `FWGetArea`/`FWRestArea`, cabeçalhos `Protheus.doc`, helper `fFillRect`), 5 padrões comuns (cabeçalho colorido, zebra striping, campos em branco, linha de totais, cabeçalhos em dois níveis) e tabela de referência de erros de runtime com correções. Todas as assinaturas verificadas contra o build Protheus 7.00.240223P. Contribuição de Henrique Patriota ([@suportem3](https://github.com/suportem3), M3 Case) via [PR #12](https://github.com/thalysjuvenal/advpl-specialist/pull/12).
 
 ## [1.1.3] - 2026-05-06
 
 ### Adicionado
 
-- Conversao automatica UTF-8 → CP1252 (Windows-1252) para arquivos ADVPL/TLPP escritos ou editados pelo plugin, via hook `PostToolUse` em `Write|Edit|MultiEdit`. Cobre `.prw`, `.tlpp`, `.prx`, `.ch`, `.prg`, `.apw`, `.aph`, `.tlh`. Conversao usa `iconv` com `WINDOWS-1252//TRANSLIT` (ex: `→` vira `->`); caracteres incompativeis (emojis, kanji) geram warning no stderr e o arquivo permanece UTF-8 — o hook nunca bloqueia o fluxo do Claude. Remove BOM UTF-8 quando presente. Idempotente (rodar de novo em arquivo CP1252 e no-op). Requer `iconv` no PATH (nativo em macOS, Linux, WSL, Git Bash).
-- Nova lib de encoding `hooks/lib/convert-encoding.sh` com cinco funcoes publicas (`is_advpl_file`, `is_utf8`, `strip_bom`, `convert_to_cp1252`, `process_file`) e gravacao atomica (tmp + mv) para seguranca.
+- Conversão automática UTF-8 → CP1252 (Windows-1252) para arquivos ADVPL/TLPP escritos ou editados pelo plugin, via hook `PostToolUse` em `Write|Edit|MultiEdit`. Cobre `.prw`, `.tlpp`, `.prx`, `.ch`, `.prg`, `.apw`, `.aph`, `.tlh`. Conversão usa `iconv` com `WINDOWS-1252//TRANSLIT` (ex: `→` vira `->`); caracteres incompatíveis (emojis, kanji) geram warning no stderr e o arquivo permanece UTF-8 — o hook nunca bloqueia o fluxo do Claude. Remove BOM UTF-8 quando presente. Idempotente (rodar de novo em arquivo CP1252 é no-op). Requer `iconv` no PATH (nativo em macOS, Linux, WSL, Git Bash).
+- Nova lib de encoding `hooks/lib/convert-encoding.sh` com cinco funções públicas (`is_advpl_file`, `is_utf8`, `strip_bom`, `convert_to_cp1252`, `process_file`) e gravação atômica (tmp + mv) para segurança.
 - Entrypoint do hook `hooks/post-tool-use-encoding` que extrai `tool_input.file_path` do payload JSON do harness (jq com fallback para sed) e delega para a lib.
-- Runner de testes baseado em fixtures `examples/encoding-tests/run-tests.sh` standalone com 24 asserts cobrindo 8 cenarios (ASCII, acentos PT-BR, simbolos com translit, caracteres incompativeis, ja CP1252, UTF-8 com BOM, extensao nao-ADVPL, classe TLPP), mais deteccao portavel de charset (`file -bI` para macOS / `file -bi` para Linux).
+- Runner de testes baseado em fixtures `examples/encoding-tests/run-tests.sh` standalone com 24 asserts cobrindo 8 cenários (ASCII, acentos PT-BR, símbolos com translit, caracteres incompatíveis, já CP1252, UTF-8 com BOM, extensão não-ADVPL, classe TLPP), mais detecção portável de charset (`file -bI` para macOS / `file -bi` para Linux).
 
 ## [1.1.2] - 2026-04-18
 
 ### Adicionado
 
-- Diretorio `examples/` com 6 cenarios end-to-end (geracao MVC, migracao, diagnostico de lock, endpoint REST, revisao de performance, geracao de dicionario SX). Inclui dois arquivos de apoio (`FATA001-antes.prw` e `exemplo-lento.prw`) como input para os exemplos de migracao e review.
-- Novo catalogo `skills/advpl-code-generation/catalogo-top-50-pes.md` com 20 pontos de entrada nos modulos COM, FAT, EST e FIN (nome do PE, rotina chamadora, modulo, momento, PARAMIXB, retorno esperado, link TDN).
-- Workflow `validate-plugin.yml` do GitHub Actions — valida sintaxe JSON, alinhamento de versoes entre `plugin.json` e `marketplace.json`, frontmatter YAML em commands e agents, limite de tamanho dos `reference.md` das skills (≤ 500 linhas), sintaxe de shell scripts e integridade de links internos em todo push/PR para `main`.
+- Diretório `examples/` com 6 cenários end-to-end (geração MVC, migração, diagnóstico de lock, endpoint REST, revisão de performance, geração de dicionário SX). Inclui dois arquivos de apoio (`FATA001-antes.prw` e `exemplo-lento.prw`) como input para os exemplos de migração e review.
+- Novo catálogo `skills/advpl-code-generation/catalogo-top-50-pes.md` com 20 pontos de entrada nos módulos COM, FAT, EST e FIN (nome do PE, rotina chamadora, módulo, momento, PARAMIXB, retorno esperado, link TDN).
+- Workflow `validate-plugin.yml` do GitHub Actions — valida sintaxe JSON, alinhamento de versões entre `plugin.json` e `marketplace.json`, frontmatter YAML em commands e agents, limite de tamanho dos `reference.md` das skills (≤ 500 linhas), sintaxe de shell scripts e integridade de links internos em todo push/PR para `main`.
 
 ### Alterado
 
-- `/generate ponto-entrada` agora consulta o catalogo local de PEs (Tier 1) antes de cair no TDN, reduzindo latencia em ~70% para PEs comuns. A estrategia TDN continua como fallback para garantir correcao.
-- Skill `tdn-lookup` agora documenta um **Tier 1 (cache local por dominio)** explicito antes dos 4 tiers online, com tabela mapeando cada dominio de conhecimento (pontos de entrada, funcoes nativas, SX, erros comuns, etc.) ao arquivo de cache local correspondente.
-- `skills/advpl-code-generation/patterns-pontos-entrada.md` reescrito para referenciar o novo catalogo primeiro e tratar a secao "Always search TDN first" como fallback, em vez de exigir busca TDN em toda geracao.
-- README atualizado com nova secao "Exemplos" (ligada a partir do indice) resumindo os 6 cenarios.
+- `/generate ponto-entrada` agora consulta o catálogo local de PEs (Tier 1) antes de cair no TDN, reduzindo latência em ~70% para PEs comuns. A estratégia TDN continua como fallback para garantir correção.
+- Skill `tdn-lookup` agora documenta um **Tier 1 (cache local por domínio)** explícito antes dos 4 tiers online, com tabela mapeando cada domínio de conhecimento (pontos de entrada, funções nativas, SX, erros comuns, etc.) ao arquivo de cache local correspondente.
+- `skills/advpl-code-generation/patterns-pontos-entrada.md` reescrito para referenciar o novo catálogo primeiro e tratar a seção "Always search TDN first" como fallback, em vez de exigir busca TDN em toda geração.
+- README atualizado com nova seção "Exemplos" (ligada a partir do índice) resumindo os 6 cenários.
 
 ## [1.1.1] - 2026-04-16
 
 ### Corrigido
 
-- Corrigido desalinhamento de versao entre `plugin.json` (1.1.0) e `marketplace.json` (1.0.9). Ambos agora alinhados em 1.1.1.
-- Corrigido path quebrado do cache cleanup em `hooks/session-start` — lia `marketplace.json` dois diretorios acima da raiz do cache, resultando em `CURRENT_VERSION` vazio e cleanup nunca rodando. Agora usa `$CLAUDE_PLUGIN_ROOT` corretamente.
+- Corrigido desalinhamento de versão entre `plugin.json` (1.1.0) e `marketplace.json` (1.0.9). Ambos agora alinhados em 1.1.1.
+- Corrigido path quebrado do cache cleanup em `hooks/session-start` — lia `marketplace.json` dois diretórios acima da raiz do cache, resultando em `CURRENT_VERSION` vazio e cleanup nunca rodando. Agora usa `$CLAUDE_PLUGIN_ROOT` corretamente.
 - Corrigido `allowed-tools` de `commands/process.md` listando ferramentas `browser_*` sem prefixo MCP. Agora usa `mcp__playwright__browser_*`.
 
 ### Alterado
 
-- Adicionado frontmatter `tools:` e `model:` explicitos em todos os 10 agents. Agents read-only (`code-reviewer`, `debugger`, `docs-reference`, `process-consultant`) agora declaram conjuntos minimos de ferramentas, reduzindo superficie de ataque e melhorando qualidade da revisao.
-- Adicionado campo `version` no nivel raiz de `marketplace.json` para melhor compatibilidade de invalidacao de cache.
+- Adicionado frontmatter `tools:` e `model:` explícitos em todos os 10 agents. Agents read-only (`code-reviewer`, `debugger`, `docs-reference`, `process-consultant`) agora declaram conjuntos mínimos de ferramentas, reduzindo superfície de ataque e melhorando qualidade da revisão.
+- Adicionado campo `version` no nível raiz de `marketplace.json` para melhor compatibilidade de invalidação de cache.
 
 ## [1.1.0] - 2026-04-14
 
 ### Alterado
 
-- Skills agora sao referencias internas — nao aparecem mais como entradas duplicadas na lista de skills do Claude Code
-- Renomeado `SKILL.md` para `reference.md` em todos os 14 diretorios de skills
+- Skills agora são referências internas — não aparecem mais como entradas duplicadas na lista de skills do Claude Code
+- Renomeado `SKILL.md` para `reference.md` em todos os 14 diretórios de skills
 - Removido `Skill` de `allowed-tools` em todos os 12 commands
-- Atualizados 10 agents para usar `Read` no carregamento de referencias
-- Renomeada secao "Skills" do README para "Referencia Interna"
-- Adicionada referencia `tdn-lookup` ao README e ao site de documentacao
+- Atualizados 10 agents para usar `Read` no carregamento de referências
+- Renomeada seção "Skills" do README para "Referencia Interna"
+- Adicionada referência `tdn-lookup` ao README e ao site de documentação
 
 ### Adicionado
 
-- Validacao de nomes de campos v2 (data-driven): agent agora valida nomes de campos SX3 contra `sx3-common-fields.md` (21 tabelas, ~323 campos do SempreJu). Para campos nao encontrados na referencia local, busca automaticamente no SempreJu. So pergunta ao usuario como ultimo recurso. Nunca inventa nomes de campos.
+- Validação de nomes de campos v2 (data-driven): agent agora valida nomes de campos SX3 contra `sx3-common-fields.md` (21 tabelas, ~323 campos do SempreJu). Para campos não encontrados na referência local, busca automaticamente no SempreJu. Só pergunta ao usuário como último recurso. Nunca inventa nomes de campos.
 
 ### Removido
 
-- Guardrail de validacao de contexto em pontos de entrada: removido — a abordagem comportamental com verificacoes defensivas `Type()` era muito generica e gerava codigo verboso sem resolver o problema real.
+- Guardrail de validação de contexto em pontos de entrada: removido — a abordagem comportamental com verificações defensivas `Type()` era muito genérica e gerava código verboso sem resolver o problema real.
 
 ## [1.0.9] - 2026-04-13
 
 ### Adicionado
 
-- Persistencia automatica de planos: todos os 8 agents com fases de planejamento/geracao agora salvam os planos aprovados em `docs/plans/YYYY-MM-DD-<comando>-<descricao>.md` automaticamente apos a aprovacao do usuario
-- Nova estrategia de busca no TDN usando API REST do Confluence (4 tiers online de fallback): WebFetch API → Playwright API JSON → WebSearch + Playwright → Playwright busca visual — reduz consumo de tokens em 70-90% comparado a scraping de HTML
-- Skill centralizada `tdn-lookup` substituindo blocos duplicados de busca no TDN em 8 agents (259 delecoes, 133 insercoes)
+- Persistência automática de planos: todos os 8 agents com fases de planejamento/geração agora salvam os planos aprovados em `docs/plans/YYYY-MM-DD-<comando>-<descricao>.md` automaticamente após a aprovação do usuário
+- Nova estratégia de busca no TDN usando API REST do Confluence (4 tiers online de fallback): WebFetch API → Playwright API JSON → WebSearch + Playwright → Playwright busca visual — reduz consumo de tokens em 70-90% comparado a scraping de HTML
+- Skill centralizada `tdn-lookup` substituindo blocos duplicados de busca no TDN em 8 agents (259 deleções, 133 inserções)
 
 ## [1.0.8] - 2026-04-07
 
 ### Corrigido
 
-- Corrigida geracao de codigo usando palavra-chave `Function` pura em vez de `User Function` em RPOs de cliente — palavra-chave `Function` pura e reservada para o RPO core da TOTVS e falha ao compilar em ambientes de cliente
-- Corrigido `/generate` varrendo todos os arquivos-fonte do projeto a cada invocacao — o plugin e baseado em templates e nao precisa ler fontes `.prw`/`.tlpp` do cliente para gerar codigo
+- Corrigida geração de código usando palavra-chave `Function` pura em vez de `User Function` em RPOs de cliente — palavra-chave `Function` pura é reservada para o RPO core da TOTVS e falha ao compilar em ambientes de cliente
+- Corrigido `/generate` varrendo todos os arquivos-fonte do projeto a cada invocação — o plugin é baseado em templates e não precisa ler fontes `.prw`/`.tlpp` do cliente para gerar código
 
 ### Adicionado
 
-- Declaracao obrigatoria de `namespace custom.<agrupador>.<servico>` para todo arquivo `.tlpp` gerado (endpoints REST, classes, jobs) — inferido de `--module` + nome do servico, ou perguntado ao usuario durante a Fase de Planejamento
-- Nova regra de revisao `[BP-009]`: detecta palavra-chave `Function` pura em codigo de cliente e sugere conversao para `User Function` / `Static Function` / `Method` de classe
-- Nova regra de revisao `[BP-010]`: detecta nomes de identificadores que excedem o limite efetivo de tamanho (User Function ≤ 8 chars, Static Function ≤ 10 chars, TLPP com namespace ≤ 255 chars)
-- Validacao bloqueante de tamanho de identificador na Fase de Planejamento do `/generate` com fluxo de duas opcoes: (A) encurtar nome seguindo convencoes Protheus ou (B) mudar para TLPP com namespace (disponivel a partir do release 12.1.2410 do Protheus)
-- Proibicao explicita de varredura de fontes do projeto no `/generate` — `Glob`/`Grep`/`Read` em arquivos `.prw`/`.tlpp` do cliente nao e mais permitido (apenas arquivos internos do plugin, arquivo unico referenciado pelo usuario, ou escrita do arquivo final)
-- Documentacao sobre limites de tamanho de identificador, workaround legado `longnameclass`, e TLPP com namespace como substituicao moderna
+- Declaração obrigatória de `namespace custom.<agrupador>.<servico>` para todo arquivo `.tlpp` gerado (endpoints REST, classes, jobs) — inferido de `--module` + nome do serviço, ou perguntado ao usuário durante a Fase de Planejamento
+- Nova regra de revisão `[BP-009]`: detecta palavra-chave `Function` pura em código de cliente e sugere conversão para `User Function` / `Static Function` / `Method` de classe
+- Nova regra de revisão `[BP-010]`: detecta nomes de identificadores que excedem o limite efetivo de tamanho (User Function ≤ 8 chars, Static Function ≤ 10 chars, TLPP com namespace ≤ 255 chars)
+- Validação bloqueante de tamanho de identificador na Fase de Planejamento do `/generate` com fluxo de duas opções: (A) encurtar nome seguindo convenções Protheus ou (B) mudar para TLPP com namespace (disponível a partir do release 12.1.2410 do Protheus)
+- Proibição explícita de varredura de fontes do projeto no `/generate` — `Glob`/`Grep`/`Read` em arquivos `.prw`/`.tlpp` do cliente não é mais permitido (apenas arquivos internos do plugin, arquivo único referenciado pelo usuário, ou escrita do arquivo final)
+- Documentação sobre limites de tamanho de identificador, workaround legado `longnameclass`, e TLPP com namespace como substituição moderna
 
 ## [1.0.7] - 2026-03-26
 
 ### Adicionado
 
-- Documentacao completa do TDN para 74+ classes e funcoes em 5 fases no native-functions.md
+- Documentação completa do TDN para 74+ classes e funções em 5 fases no native-functions.md
 - Fase 1: 9 classes UI/Browse (FwBrowse, FWMarkBrowse, FWBrwColumn, FWBrwRelation, FWLegend, FWGridProcess, tNewProcess, FWCalendar, FWSimpEdit)
-- Fase 2: 20 funcoes utilitarias de uso diario (FwGetArea, FwRestArea, FwGetUserName, UsrRetName, FWMsgRun, FWInputBox, FWFreeObj, FWFreeVar, Fw8601ToDate, FWDateTo8601, FWHttpEncode, FWURIDecode, MayIUseCode, MPCriaNumS, MsGetDAuto, SaveInter, RestInter, FWX3Titulo, FWX2CHAVE, FWX2Unico)
-- Fase 3: 8 classes de seguranca/autenticacao (FWoAuth2Client, FWoAuth2Url, FWSafeVault, FWSecretVault, FwProtectedDataUtil, FwPDFieldRepository, FwPDFieldDetailRepository, FwPDGroupRepository)
-- Fase 4: 12 funcoes de empresa/filial e scheduling (FWLoadSM0, FWModeAccess, FwListBranches, FWJoinFilial, FwCallApp, FWSchdAvaiable, FWSchdByFunction, FWSchdEmpFil, FwExecLocaliz, FwExistLocaliz, FwBranAltInf, FwComAltInf)
-- Fase 5: 25+ classes e funcoes de nicho (FwChartFactory, XTree, ApWizard, FWCarolWizard, FWMsPrinter, PrinterVersion, FWBulk, FWQueryCache, FWExecCachedQuery, FWSX9Util, FWSM0Util, FWSXGUtil, FWUIWorkarea, MSProject, TKeyboard, FWBmpRep, MPFilesBinary, AddMashupAlias, AmIIn, ChkAdvplSyntax, MakeSqlExpr, PesqBrw)
-- Integracao do Google Analytics 4 no site de documentacao
-- Workflow de coleta diaria de metricas de trafego
+- Fase 2: 20 funções utilitárias de uso diário (FwGetArea, FwRestArea, FwGetUserName, UsrRetName, FWMsgRun, FWInputBox, FWFreeObj, FWFreeVar, Fw8601ToDate, FWDateTo8601, FWHttpEncode, FWURIDecode, MayIUseCode, MPCriaNumS, MsGetDAuto, SaveInter, RestInter, FWX3Titulo, FWX2CHAVE, FWX2Unico)
+- Fase 3: 8 classes de segurança/autenticação (FWoAuth2Client, FWoAuth2Url, FWSafeVault, FWSecretVault, FwProtectedDataUtil, FwPDFieldRepository, FwPDFieldDetailRepository, FwPDGroupRepository)
+- Fase 4: 12 funções de empresa/filial e scheduling (FWLoadSM0, FWModeAccess, FwListBranches, FWJoinFilial, FwCallApp, FWSchdAvaiable, FWSchdByFunction, FWSchdEmpFil, FwExecLocaliz, FwExistLocaliz, FwBranAltInf, FwComAltInf)
+- Fase 5: 25+ classes e funções de nicho (FwChartFactory, XTree, ApWizard, FWCarolWizard, FWMsPrinter, PrinterVersion, FWBulk, FWQueryCache, FWExecCachedQuery, FWSX9Util, FWSM0Util, FWSXGUtil, FWUIWorkarea, MSProject, TKeyboard, FWBmpRep, MPFilesBinary, AddMashupAlias, AmIIn, ChkAdvplSyntax, MakeSqlExpr, PesqBrw)
+- Integração do Google Analytics 4 no site de documentação
+- Workflow de coleta diária de métricas de tráfego
 
 ### Corrigido
 
-- Corrigida geracao de codigo criando metodos inexistentes do JsonObject para iteracao case-insensitive de headers — agora usa padrao `GetNames()` + `Upper()` (obrigado [@edusfc15](https://github.com/edusfc15) por reportar [#3](https://github.com/thalysjuvenal/advpl-specialist/issues/3))
-- Movidas todas as declaracoes Local para o topo das funcoes
+- Corrigida geração de código criando métodos inexistentes do JsonObject para iteração case-insensitive de headers — agora usa padrão `GetNames()` + `Upper()` (obrigado [@edusfc15](https://github.com/edusfc15) por reportar [#3](https://github.com/thalysjuvenal/advpl-specialist/issues/3))
+- Movidas todas as declarações Local para o topo das funções
 
 ## [1.0.6] - 2026-03-23
 
 ### Adicionado
 
-- Nova regra de revisao `[BP-008]`: detecta uso de variaveis reservadas do sistema (`cFilial`, `cFilAnt`, `cEmpAnt`) como Local/Static, com alternativas recomendadas (`cCodFil`, `cCodEmp`)
-- Nova regra de seguranca `[SEC-005]`: detecta uso de 195+ funcoes, classes e variaveis restritas/internas da TOTVS com alternativas suportadas
-- Novo arquivo de referencia `restricted-functions.md` com lista completa de funcoes de propriedade interna da TOTVS (fonte: Central de Atendimento TOTVS)
-- Nova secao `Company/Branch Management Functions (FW*)` com 10 funcoes documentadas: `FWCodFil`, `FWCodEmp`, `FWFilial`, `FWCompany`, `FWGrpCompany`, `FWUnitBusiness`, `FWAllCompany`, `FWAllFilial`, `FWAllGrpCompany`, `FWSizeFilial`
+- Nova regra de revisão `[BP-008]`: detecta uso de variáveis reservadas do sistema (`cFilial`, `cFilAnt`, `cEmpAnt`) como Local/Static, com alternativas recomendadas (`cCodFil`, `cCodEmp`)
+- Nova regra de segurança `[SEC-005]`: detecta uso de 195+ funções, classes e variáveis restritas/internas da TOTVS com alternativas suportadas
+- Novo arquivo de referência `restricted-functions.md` com lista completa de funções de propriedade interna da TOTVS (fonte: Central de Atendimento TOTVS)
+- Nova seção `Company/Branch Management Functions (FW*)` com 10 funções documentadas: `FWCodFil`, `FWCodEmp`, `FWFilial`, `FWCompany`, `FWGrpCompany`, `FWUnitBusiness`, `FWAllCompany`, `FWAllFilial`, `FWAllGrpCompany`, `FWSizeFilial`
 
 ### Corrigido
 
-- Substituido `cFilial` por `cCodFil` e `cEmpresa` por `cCodEmp` em todos os exemplos de codigo (nomes de variaveis Private reservadas nao podem ser usados como variaveis Local)
-- Atualizada documentacao do `StaticCall()` para refletir status de compilacao bloqueada desde a release 12.1.33
-- Adicionados avisos sobre variaveis reservadas na documentacao de `xFilial()` e `RpcSetEnv()`
+- Substituído `cFilial` por `cCodFil` e `cEmpresa` por `cCodEmp` em todos os exemplos de código (nomes de variáveis Private reservadas não podem ser usados como variáveis Local)
+- Atualizada documentação do `StaticCall()` para refletir status de compilação bloqueada desde a release 12.1.33
+- Adicionados avisos sobre variáveis reservadas na documentação de `xFilial()` e `RpcSetEnv()`
 
 ## [1.0.5] - 2026-03-18
 
 ### Corrigido
 
-- Substituido acesso direto aos dicionarios SX (`DbSelectArea("SX1/SX2/SX3/SX5/SX6/SIX")`) pelas classes recomendadas pela TOTVS: `FWSX1Util`, `FWSX2Util`, `FWSX3Util`, `FWSX6Util`, `FWSIXUtil`, `FWGetSX5()`, `FwPutSX5()` (obrigado [@wesleywwf](https://github.com/wesleywwf) por reportar [#1](https://github.com/thalysjuvenal/advpl-specialist/issues/1))
+- Substituído acesso direto aos dicionários SX (`DbSelectArea("SX1/SX2/SX3/SX5/SX6/SIX")`) pelas classes recomendadas pela TOTVS: `FWSX1Util`, `FWSX2Util`, `FWSX3Util`, `FWSX6Util`, `FWSIXUtil`, `FWGetSX5()`, `FwPutSX5()` (obrigado [@wesleywwf](https://github.com/wesleywwf) por reportar [#1](https://github.com/thalysjuvenal/advpl-specialist/issues/1))
 
 ### Adicionado
 
-- Disclaimer TOTVS no rodape do site de documentacao (sem vinculo com a TOTVS S.A.)
+- Disclaimer TOTVS no rodapé do site de documentação (sem vínculo com a TOTVS S.A.)
 - Imagem OG para preview de compartilhamento em redes sociais (1200x630px)
-- Traducoes em portugues (pt-BR) para a UI do Fumadocs (pesquisa, sumario, navegacao, tema)
-- Traduzidas todas as 10 paginas de documentacao de agentes para portugues
+- Traduções em português (pt-BR) para a UI do Fumadocs (pesquisa, sumário, navegação, tema)
+- Traduzidas todas as 10 páginas de documentação de agentes para português
 
 ## [1.0.4] - 2026-03-17
 
 ### Adicionado
 
-- Novo comando `/explain` para explicacao de codigo em 3 niveis de audiencia (junior, senior, funcional)
-- Novo comando `/refactor` com agent `refactorer` e skill `advpl-refactoring` (6 padroes de refatoracao com before/after)
-- Novo comando `/document` com agent `doc-generator` e skill `documentation-patterns` (cabecalho Protheus.doc, documentacao completa, documentacao de API)
+- Novo comando `/explain` para explicação de código em 3 níveis de audiência (júnior, sênior, funcional)
+- Novo comando `/refactor` com agent `refactorer` e skill `advpl-refactoring` (6 padrões de refatoração com before/after)
+- Novo comando `/document` com agent `doc-generator` e skill `documentation-patterns` (cabeçalho Protheus.doc, documentação completa, documentação de API)
 - Novo comando `/changelog` com agent `changelog-generator` e skill `changelog-patterns`
-- Novo comando `/sxgen` com agent `sx-configurator` e skill `sx-configuration` (scripts de dicionario SX3, SIX, SX1, SX5, SX7 a partir de linguagem natural)
-- Nova skill `code-explanation` com metodologia de 3 niveis para explicacao de codigo
-- Site de documentacao construido com Fumadocs (Next.js + MDX) hospedado no GitHub Pages
-- Documentacao completa cobrindo todos os 12 comandos, 10 agentes, 14 skills, referencia e processos de negocio
+- Novo comando `/sxgen` com agent `sx-configurator` e skill `sx-configuration` (scripts de dicionário SX3, SIX, SX1, SX5, SX7 a partir de linguagem natural)
+- Nova skill `code-explanation` com metodologia de 3 níveis para explicação de código
+- Site de documentação construído com Fumadocs (Next.js + MDX) hospedado no GitHub Pages
+- Documentação completa cobrindo todos os 12 comandos, 10 agentes, 14 skills, referência e processos de negócio
 
 ### Corrigido
 
-- Removida chave `bugs` nao suportada do manifesto plugin.json
+- Removida chave `bugs` não suportada do manifesto plugin.json
 
 ## [1.0.3] - 2026-03-11
 
 ### Adicionado
 
-- Novo comando `/review` para analise de qualidade de codigo (boas praticas, performance, seguranca, modernizacao)
-- Novo comando `/test` para geracao de testes unitarios ProBat (apenas TLPP)
-- Novo comando `/process` para consulta de processos de negocio ERP
-- Novo agent `code-reviewer` para analise de codigo ADVPL/TLPP com 21 regras de revisao
-- Novo agent `process-consultant` para processos de negocio ERP
+- Novo comando `/review` para análise de qualidade de código (boas práticas, performance, segurança, modernização)
+- Novo comando `/test` para geração de testes unitários ProBat (apenas TLPP)
+- Novo comando `/process` para consulta de processos de negócio ERP
+- Novo agent `code-reviewer` para análise de código ADVPL/TLPP com 21 regras de revisão
+- Novo agent `process-consultant` para processos de negócio ERP
 - Nova skill `advpl-code-review` com 4 categorias de regras (BP, PERF, SEC, MOD)
-- Nova skill `probat-testing` com referencia ProBat API e padroes de testes unitarios (validado no TDN)
-- Nova skill `protheus-business` com referencia de 8 modulos ERP (COM, EST, FAT, FIN, CTB, FIS, PCP, MNT)
-- 4 novos padroes de geracao de codigo: TReport, FWFormBrowse, Jobs/Scheduler, Workflow/BPM
-- 16 novas funcoes nativas validadas no TDN (TReport, FWFormBrowse, Jobs, classes de Email)
-- 93 parametros MV_* validados em 8 modulos via TDN e Terminal de Informacao
-- Anotacoes ProBat validadas via repositorio oficial TOTVS tlpp-probat-samples
+- Nova skill `probat-testing` com referência ProBat API e padrões de testes unitários (validado no TDN)
+- Nova skill `protheus-business` com referência de 8 módulos ERP (COM, EST, FAT, FIN, CTB, FIS, PCP, MNT)
+- 4 novos padrões de geração de código: TReport, FWFormBrowse, Jobs/Scheduler, Workflow/BPM
+- 16 novas funções nativas validadas no TDN (TReport, FWFormBrowse, Jobs, classes de Email)
+- 93 parâmetros MV_* validados em 8 módulos via TDN e Terminal de Informação
+- Anotações ProBat validadas via repositório oficial TOTVS tlpp-probat-samples
 
 ### Corrigido
 
-- Removidos 90+ parametros MV_* fabricados das skills de modulos de negocio
-- Corrigidos nomes de parametros incorretos (MV_ESTNEGA para MV_ESTNEG, MV_SPESSION para MV_USASPED, etc.)
+- Removidos 90+ parâmetros MV_* fabricados das skills de módulos de negócio
+- Corrigidos nomes de parâmetros incorretos (MV_ESTNEGA para MV_ESTNEG, MV_SPESSION para MV_USASPED, etc.)
 - Removidos campos fabricados da tabela SC2 (C2_TESSION/C2_TESSION2) da skill PCP
 
 ## [1.0.2] - 2026-03-09
 
 ### Adicionado
 
-- Fallback via Playwright MCP para todo acesso web a documentacao (agents: docs-reference, debugger, code-generator; skill: protheus-reference)
+- Fallback via Playwright MCP para todo acesso web a documentação (agents: docs-reference, debugger, code-generator; skill: protheus-reference)
 - Quando WebSearch ou WebFetch falham, os agents agora utilizam as ferramentas Playwright como fallback (browser_navigate, browser_snapshot, browser_take_screenshot)
-- Abordagem hibrida: tenta snapshot de texto primeiro, usa screenshot para conteudo visual complexo
-- Recomendacao de instalacao do Playwright MCP no hook session-start
+- Abordagem híbrida: tenta snapshot de texto primeiro, usa screenshot para conteúdo visual complexo
+- Recomendação de instalação do Playwright MCP no hook session-start
 
 ## [1.0.1] - 2026-03-05
 
 ### Adicionado
 
-- Padroes de Web Service SOAP (`patterns-soap.md`) com WsService e TWsdlManager
-- Recomendacao do plugin superpowers no hook session-start e README
-- Modo planejamento obrigatorio para os comandos `generate` e `migrate`
+- Padrões de Web Service SOAP (`patterns-soap.md`) com WsService e TWsdlManager
+- Recomendação do plugin superpowers no hook session-start e README
+- Modo planejamento obrigatório para os comandos `generate` e `migrate`
 - Indicador 50+ no hook session-start quando a contagem de arquivos atinge o limite
-- Convencoes oficiais de nomenclatura TLPP da TOTVS do TDN
-- Deteccao de idioma em todos os comandos (responde no idioma do usuario)
-- Skill de Embedded SQL com padroes BeginSQL/EndSQL e macros
+- Convenções oficiais de nomenclatura TLPP da TOTVS do TDN
+- Detecção de idioma em todos os comandos (responde no idioma do usuário)
+- Skill de Embedded SQL com padrões BeginSQL/EndSQL e macros
 
 ### Corrigido
 
-- Substituido o obsoleto `#Include "Protheus.ch"` por `#Include "TOTVS.CH"` em 10 arquivos
+- Substituído o obsoleto `#Include "Protheus.ch"` por `#Include "TOTVS.CH"` em 10 arquivos
 - Corrigido includes TLPP para usar arquivos `.th` (`tlpp-core.th`, `tlpp-rest.th`) em vez de `TOTVS.CH`
 - Removido `using namespace tlpp.*` incorreto (`tlpp.core`, `tlpp.rest`, `tlpp.log`, `tlpp.data`) de todos os exemplos
-- Corrigido alvo de migracao para usar includes `.th` em vez de `TOTVS.CH`
-- Resolvido texto ambiguo em todo o repositorio
+- Corrigido alvo de migração para usar includes `.th` em vez de `TOTVS.CH`
+- Resolvido texto ambíguo em todo o repositório
 - Adicionado `Skill` e `Bash` faltantes em allowed-tools de todos os comandos
-- Corrigido posicionamento de declaracoes de variaveis Local nos exemplos de native-functions
+- Corrigido posicionamento de declarações de variáveis Local nos exemplos de native-functions
 
 ## [1.0.0] - 2026-03-04
 
 ### Adicionado
 
-- Lancamento inicial
+- Lançamento inicial
 - 4 comandos: `generate`, `migrate`, `diagnose`, `docs`
 - 4 agents: `code-generator`, `migrator`, `debugger`, `docs-reference`
 - 5 skills: `advpl-code-generation`, `advpl-to-tlpp-migration`, `advpl-debugging`, `embedded-sql`, `protheus-reference`
-- Hook SessionStart com deteccao automatica de projeto ADVPL/TLPP
-- 165+ funcoes nativas documentadas
-- Referencia de 9 tabelas SX
-- Padroes de REST API (FWRest e WsRestFul)
-- 50 erros comuns com causa e solucao
-- 10 categorias de otimizacao de performance
-- 16 pontos de entrada mais usados por modulo
+- Hook SessionStart com detecção automática de projeto ADVPL/TLPP
+- 165+ funções nativas documentadas
+- Referência de 9 tabelas SX
+- Padrões de REST API (FWRest e WsRestFul)
+- 50 erros comuns com causa e solução
+- 10 categorias de otimização de performance
+- 16 pontos de entrada mais usados por módulo
 - Templates de classes TLPP (Service, Repository, DTO)
-- Padroes MVC completos (MenuDef, ModelDef, ViewDef, FWMVCRotAuto)
+- Padrões MVC completos (MenuDef, ModelDef, ViewDef, FWMVCRotAuto)
 - Suporte ao Marketplace via `marketplace.json`
