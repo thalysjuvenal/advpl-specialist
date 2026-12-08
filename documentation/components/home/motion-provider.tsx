@@ -7,6 +7,9 @@ import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { prefersReducedMotion } from '@/lib/motion';
+import { CustomCursor } from './custom-cursor';
+import { PageTransition } from './page-transition';
+import { Preloader } from './preloader';
 
 interface MotionState {
   reduced: boolean;
@@ -45,5 +48,12 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     };
   }, [reduced]);
 
-  return <MotionContext.Provider value={{ reduced }}>{children}</MotionContext.Provider>;
+  return (
+    <MotionContext.Provider value={{ reduced }}>
+      {children}
+      <Preloader />
+      <CustomCursor />
+      <PageTransition />
+    </MotionContext.Provider>
+  );
 }

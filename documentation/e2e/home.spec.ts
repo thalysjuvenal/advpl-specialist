@@ -71,6 +71,8 @@ test.describe('movimento reduzido', () => {
     for (const i of [0, 9, 12]) await expect(lines.nth(i)).toBeVisible();
     await expect(lines.nth(9)).toContainText('ADV003');
     await expect(lines.nth(12)).toContainText('Compile no TDS para validar.');
+    await expect(page.locator('[data-preloader]')).toHaveCount(0);
+    await expect(page.locator('[data-cursor]')).toHaveCount(0);
     const stars = await page.locator('[data-section="community"] [data-count]').first().textContent();
     expect(Number(stars)).toBeGreaterThan(0);
     for (const sec of ['statement', 'how', 'capabilities']) {
@@ -119,4 +121,29 @@ test('instalação tem os dois comandos e o botão copia', async ({ page, contex
 test('nenhum texto promete compilação', async ({ page }) => {
   await page.goto('./');
   await expect(page.locator('body')).not.toContainText(/compila de primeira|código validado|verificado/i);
+});
+
+test('tela de entrada só na primeira visita da sessão', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('[data-preloader]')).toHaveCount(1);
+  await expect(page.locator('[data-preloader]')).toHaveCount(0, { timeout: 2500 });
+  await page.reload();
+  await expect(page.locator('[data-preloader]')).toHaveCount(0);
+});
+
+test('clique em "Ver a documentação" leva às docs com cortina', async ({ page }) => {
+  await page.goto('./');
+  // a cortina dura ~450 ms; um observador registra que ela apareceu (a navegação é client-side, window persiste)
+  await page.evaluate(() => new MutationObserver(() => { if (document.querySelector('[data-transition]')) (window as any).__cortina = true; }).observe(document.body, { childList: true, subtree: true }));
+  await page.locator('[data-section="hero"]').getByRole('link', { name: 'Ver a documentação' }).click();
+  await expect(page).toHaveURL(/\/advpl-specialist\/docs$/);
+  await expect(page.locator('#nd-sidebar')).toBeVisible();
+  expect(await page.evaluate(() => (window as any).__cortina)).toBe(true);
+  await expect(page.locator('[data-transition]')).toHaveCount(0);
+});
+
+test('ctrl+clique não é interceptado', async ({ page, context }) => {
+  await page.goto('./');
+  const [popup] = await Promise.all([context.waitForEvent('page'), page.locator('[data-section="hero"]').getByRole('link', { name: 'Ver a documentação' }).click({ modifiers: ['ControlOrMeta'] })]);
+  await expect(popup).toHaveURL(/\/docs$/);
 });

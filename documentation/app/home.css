@@ -386,3 +386,12 @@ body:has(.home-root) {
   .home-marquee-in { font-size: 36px; gap: 40px; }
   .home-marquee-in span::after { margin-left: 40px; font-size: 22px; }
 }
+
+/* Tela de entrada, cursor próprio e cortina de transição (task 14) */
+.home-preloader { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: var(--ink); pointer-events: none; }
+.home-preloader-mark { font-family: var(--font-mono), monospace; font-size: 44px; font-weight: 700; color: var(--acc-d); }
+.home-preloader-track { width: 160px; height: 3px; background: var(--night-line); border-radius: 2px; overflow: hidden; }
+.home-preloader-bar { display: block; width: 100%; height: 100%; background: var(--acc-d); transform-origin: left center; }
+.home-cursor { position: fixed; top: 0; left: 0; z-index: 90; width: 14px; height: 14px; border-radius: 50%; background: var(--acc-2); opacity: .85; mix-blend-mode: multiply; pointer-events: none; }
+.home-root.has-cursor, .home-root.has-cursor *:not(input, textarea, [contenteditable]) { cursor: none; }
+.home-transition { position: fixed; inset: 0; z-index: 95; background: var(--acc); pointer-events: all; }
