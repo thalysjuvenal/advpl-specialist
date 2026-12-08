@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { getPluginStats } from '../lib/plugin-stats';
 
 test('cabeçalho das docs mostra logotipo, versão e links no chrome visível', async ({ page }) => {
   await page.goto('docs/comandos/validate');
@@ -12,7 +13,7 @@ test('cabeçalho das docs mostra logotipo, versão e links no chrome visível', 
   await expect(home).toBeVisible();
   await expect(home).toHaveAttribute('href', /^\/advpl-specialist\/?$/);
 
-  const news = side.getByRole('link', { name: 'Novidades', exact: true });
+  const news = side.getByRole('link', { name: 'Novidades', exact: true }).first();
   await expect(news).toBeVisible();
   await expect(news).toHaveAttribute('href', '/advpl-specialist/docs/changelog');
 
@@ -46,4 +47,27 @@ test('títulos usam a fonte de display (Inter Tight via --font-display)', async 
   const first = display.split(',')[0].trim().replace(/['"]/g, '');
   expect(first.length).toBeGreaterThan(0);
   expect(h1.replace(/['"]/g, '')).toContain(first);
+});
+
+test('barra lateral sem grupos repetidos e na ordem nova', async ({ page }) => {
+  const { commands, agents, skills } = getPluginStats();
+  await page.goto('docs');
+  const side = page.locator('#nd-sidebar');
+  for (const g of ['Começar', 'Comandos', 'Agentes', 'Skills', 'Referência', 'Processos de negócio', 'Projeto']) {
+    await expect(side.getByText(g, { exact: false }).first()).toBeVisible();
+  }
+  await expect(side.getByRole('button', { name: /^Comandos$/ })).toHaveCount(0);
+  await expect(side.locator('[data-count]')).toHaveText([String(commands), String(agents), String(skills)]);
+  await expect(side.getByRole('link', { name: 'Visão geral' })).toBeVisible();
+  await expect(side.getByRole('link', { name: 'Novidades' }).first()).toBeVisible();
+  await expect(side.getByRole('link', { name: 'Como contribuir' })).toBeVisible();
+});
+
+test('selos do índice ficam lado a lado', async ({ page }) => {
+  await page.goto('docs');
+  const tops = await page
+    .locator('article img[src*="shields.io"]')
+    .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(tops.length).toBeGreaterThan(0);
+  expect(new Set(tops).size).toBe(1);
 });

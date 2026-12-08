@@ -2,15 +2,16 @@ import { source } from '@/lib/source';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { baseOptions } from '@/lib/layout.shared';
 import { getPluginStats } from '@/lib/plugin-stats';
+import { withSeparatorCounts } from '@/lib/sidebar-tree';
 import { getRepoStats } from '@/lib/github-stats';
 import type { ReactNode } from 'react';
 
 export default async function Layout({ children }: { children: ReactNode }) {
   const repo = await getRepoStats();
-  const { version } = getPluginStats();
+  const { version, commands, agents, skills } = getPluginStats();
   return (
     <DocsLayout
-      tree={source.getPageTree()}
+      tree={withSeparatorCounts(source.getPageTree(), { Comandos: commands, Agentes: agents, Skills: skills })}
       {...baseOptions(repo, version)}
       sidebar={{
         footer: (
