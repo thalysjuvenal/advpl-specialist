@@ -49,25 +49,37 @@ export function TerminalDemo({ lintRules }: { lintRules: number }) {
     const ctx = gsap.context(() => {
       gsap.set(els, { opacity: 0, y: 4 });
 
-      const step = () => {
-        if (!visible) return;
+      // `pending`: a linha atual já apareceu e sua pausa ainda não terminou.
+      let pending = false;
+
+      const advance = () => {
+        pending = false;
+        if (next >= els.length) {
+          gsap.set(els, { opacity: 0, y: 4 });
+          next = 0;
+        }
+        show();
+      };
+
+      const show = () => {
         const el = els[next];
         gsap.to(el, { opacity: 1, y: 0, duration: 0.25 });
         const hold = holds[next];
         next += 1;
-        timer = setTimeout(() => {
-          if (next >= els.length) {
-            gsap.set(els, { opacity: 0, y: 4 });
-            next = 0;
-          }
-          step();
-        }, hold);
+        pending = true;
+        timer = setTimeout(advance, hold);
+      };
+
+      // Retomar: se havia pausa em andamento, ela recomeça inteira (inclusive os 3200 ms finais).
+      const resume = () => {
+        if (pending) timer = setTimeout(advance, holds[next - 1]);
+        else show();
       };
 
       const io = new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
         clearTimeout(timer);
-        if (visible) step();
+        if (visible) resume();
       });
       io.observe(term);
 
@@ -102,7 +114,7 @@ export function TerminalDemo({ lintRules }: { lintRules: number }) {
   }, [lintRules]);
 
   return (
-    <div ref={termRef} className="home-term" role="img" aria-label="Demonstração do comando generate no terminal">
+    <div ref={termRef} className="home-term" role="group" aria-label="Demonstração do plugin no terminal">
       <div className="home-term-bar">
         <i />
         <i />

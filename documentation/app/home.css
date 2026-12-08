@@ -248,6 +248,10 @@ body:has(.home-root) {
 .home-term .t-kw { color: #C4B5FD; }
 .home-term .t-str { color: #FCD34D; }
 
+@media (max-width: 1099px) {
+  .home-hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 28px; align-items: start; }
+  .home-term { max-width: 600px; }
+}
 @media (max-width: 767px) {
   .home-hero { padding: 18px 20px 40px; min-height: 0; }
   .home-eyebrow { font-size: 10px; flex-direction: column; gap: 4px; }
