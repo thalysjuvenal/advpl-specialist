@@ -1,13 +1,13 @@
 ---
 title: Plugins complementares
-description: Outros plugins do Claude Code e MCPs que potencializam o advpl-specialist no desenvolvimento diario Protheus
+description: Outros plugins do Claude Code e MCPs que potencializam o advpl-specialist no desenvolvimento diário Protheus
 ---
 
-O `advpl-specialist` foi desenhado para trabalhar em conjunto com outros plugins do Claude Code. Esta pagina lista as recomendacoes com maior sinergia — quais comandos pareiam com cada um e em que momento do fluxo eles entram.
+O `advpl-specialist` foi desenhado para trabalhar em conjunto com outros plugins do Claude Code. Esta página lista as recomendações com maior sinergia — quais comandos pareiam com cada um e em que momento do fluxo eles entram.
 
-## Alto valor: combo pratico diario
+## Alto valor: combo prático diário
 
-Estes quatro plugins + o `advpl-specialist` cobrem ~90% dos cenarios de desenvolvimento ADVPL/TLPP.
+Estes quatro plugins + o `advpl-specialist` cobrem ~90% dos cenários de desenvolvimento ADVPL/TLPP.
 
 ### superpowers
 
@@ -15,13 +15,13 @@ Estes quatro plugins + o `advpl-specialist` cobrem ~90% dos cenarios de desenvol
 
 | Skill do superpowers | Pareamento natural |
 |---------------------|--------------------|
-| `brainstorming` | Antes de `/advpl-specialist:generate` em features com multiplas rotinas ou integracoes |
-| `writing-plans` | Quando a customizacao envolve mudancas em mais de 3 arquivos `.prw/.tlpp` |
-| `systematic-debugging` | Em conjunto com `/advpl-specialist:diagnose` — obriga a formular hipotese antes de propor fix |
+| `brainstorming` | Antes de `/advpl-specialist:generate` em features com múltiplas rotinas ou integrações |
+| `writing-plans` | Quando a customização envolve mudanças em mais de 3 arquivos `.prw/.tlpp` |
+| `systematic-debugging` | Em conjunto com `/advpl-specialist:diagnose` — obriga a formular hipótese antes de propor fix |
 | `test-driven-development` | Antes de rodar `/advpl-specialist:test` — escreve o teste ProBat primeiro |
-| `verification-before-completion` | Antes de compilar o `.prw` gerado — valida que a mudanca faz o que deveria |
+| `verification-before-completion` | Antes de compilar o `.prw` gerado — valida que a mudança faz o que deveria |
 
-Instalacao (marketplace oficial Anthropic):
+Instalação (marketplace oficial Anthropic):
 
 ```bash
 /plugin marketplace add anthropics/claude-plugins-official
@@ -32,16 +32,16 @@ Instalacao (marketplace oficial Anthropic):
 
 **Quando usar:** em **todo** projeto Protheus, o tempo todo.
 
-Projetos Protheus reais inflam o contexto muito rapido:
+Projetos Protheus reais inflam o contexto muito rápido:
 
 - Logs do AppServer com stack traces de ADVPL
 - Arquivos `.prw` grandes (rotinas legadas com 2000+ linhas)
-- Queries com `BeginSQL` e multiplos JOINs
-- Listagens de dicionario SX com centenas de campos
+- Queries com `BeginSQL` e múltiplos JOINs
+- Listagens de dicionário SX com centenas de campos
 
-Com `context-mode`, ferramentas como `ctx_batch_execute` e `ctx_execute_file` processam tudo num sandbox isolado e devolvem apenas o resumo para o contexto da conversa — evita estouro e mantem a sessao produtiva por muito mais tempo.
+Com `context-mode`, ferramentas como `ctx_batch_execute` e `ctx_execute_file` processam tudo num sandbox isolado e devolvem apenas o resumo para o contexto da conversa — evita estouro e mantém a sessão produtiva por muito mais tempo.
 
-Instalacao:
+Instalação:
 
 ```bash
 /plugin marketplace add mksglu/context-mode
@@ -50,11 +50,11 @@ Instalacao:
 
 ### error-memory
 
-**Quando usar:** sempre que `/advpl-specialist:diagnose` resolver um erro **nao trivial**.
+**Quando usar:** sempre que `/advpl-specialist:diagnose` resolver um erro **não trivial**.
 
-Erros ADVPL/TLPP raros (deadlock entre PEs, `Function not found` por RPO fora de sincronia, erro de compilacao obscuro em TLPP com namespace) demoram pra diagnosticar da primeira vez. Loguar a solucao via `/error-memory:log` economiza 30-60 minutos quando o mesmo erro acontecer em outro projeto ou dali a meses.
+Erros ADVPL/TLPP raros (deadlock entre PEs, `Function not found` por RPO fora de sincronia, erro de compilação obscuro em TLPP com namespace) demoram pra diagnosticar da primeira vez. Loguar a solução via `/error-memory:log` economiza 30-60 minutos quando o mesmo erro acontecer em outro projeto ou dali a meses.
 
-Instalacao (marketplace mwguerra):
+Instalação (marketplace mwguerra):
 
 ```bash
 /plugin marketplace add mwguerra/claude-code-plugins
@@ -63,11 +63,11 @@ Instalacao (marketplace mwguerra):
 
 ### taskmanager
 
-**Quando usar:** para rastrear a execucao dos planos que o `advpl-specialist` persiste em `docs/plans/`.
+**Quando usar:** para rastrear a execução dos planos que o `advpl-specialist` persiste em `docs/plans/`.
 
-Os comandos `/advpl-specialist:generate`, `/migrate` e `/refactor` salvam o plano aprovado em `docs/plans/YYYY-MM-DD-<comando>-<descricao>.md`. O taskmanager transforma esses planos em tasks executaveis com dependencias — util quando a customizacao atravessa varias sessoes ou quando ha mais de um desenvolvedor envolvido.
+Os comandos `/advpl-specialist:generate`, `/migrate` e `/refactor` salvam o plano aprovado em `docs/plans/YYYY-MM-DD-<comando>-<descricao>.md`. O taskmanager transforma esses planos em tasks executáveis com dependências — útil quando a customização atravessa várias sessões ou quando há mais de um desenvolvedor envolvido.
 
-Instalacao (mesmo marketplace do `error-memory`):
+Instalação (mesmo marketplace do `error-memory`):
 
 ```bash
 # Se ainda nao adicionou o marketplace da mwguerra:
@@ -84,13 +84,13 @@ Instalacao (mesmo marketplace do `error-memory`):
 
 Exemplos:
 
-- Novo modulo customizado (ex.: "modulo de controle de visitas tecnicas")
-- Integracao Protheus ↔ sistema externo (SOAP, REST, EDI)
-- Refatoracao com regras de negocio que mudam em simultaneo
+- Novo módulo customizado (ex.: "módulo de controle de visitas técnicas")
+- Integração Protheus ↔ sistema externo (SOAP, REST, EDI)
+- Refatoração com regras de negócio que mudam em simultâneo
 
-Fluxo: `/prd-builder:prd` monta o documento de requisitos em entrevista estruturada, `/advpl-specialist:generate` consome o PRD como contexto e gera codigo alinhado ao escopo.
+Fluxo: `/prd-builder:prd` monta o documento de requisitos em entrevista estruturada, `/advpl-specialist:generate` consome o PRD como contexto e gera código alinhado ao escopo.
 
-Instalacao (marketplace mwguerra):
+Instalação (marketplace mwguerra):
 
 ```bash
 # Se ainda nao adicionou o marketplace da mwguerra:
@@ -101,13 +101,13 @@ Instalacao (marketplace mwguerra):
 
 ### docs-specialist
 
-**Quando usar:** quando a documentacao do projeto vive em sistemas externos (Confluence, GitBook, Notion) e voce precisa manter sincronia com o codigo ADVPL/TLPP.
+**Quando usar:** quando a documentação do projeto vive em sistemas externos (Confluence, GitBook, Notion) e você precisa manter sincronia com o código ADVPL/TLPP.
 
-O `docs-specialist` faz **drift detection** — compara o que esta documentado com o que o codigo realmente faz, apontando divergencias antes que virem problema em auditoria ou handover.
+O `docs-specialist` faz **drift detection** — compara o que está documentado com o que o código realmente faz, apontando divergências antes que virem problema em auditoria ou handover.
 
-Para documentacao interna no proprio repositorio, o `/advpl-specialist:document` ja cobre (gera cabecalho Protheus.doc e documentacao de API); este plugin e util em camadas acima.
+Para documentação interna no próprio repositório, o `/advpl-specialist:document` já cobre (gera cabeçalho Protheus.doc e documentação de API); este plugin é útil em camadas acima.
 
-Instalacao (marketplace mwguerra):
+Instalação (marketplace mwguerra):
 
 ```bash
 # Se ainda nao adicionou o marketplace da mwguerra:
@@ -116,15 +116,15 @@ Instalacao (marketplace mwguerra):
 /plugin install docs-specialist@mwguerra-marketplace
 ```
 
-## MCP essencial (nao e plugin, mas relacionado)
+## MCP essencial (não é plugin, mas relacionado)
 
 ### Playwright MCP
 
-O `advpl-specialist` tenta acessar a documentacao do TDN (TOTVS Developer Network) via `WebFetch` na API REST do Confluence. A TOTVS protege o TDN com Cloudflare managed challenge, que bloqueia ~80% das requisicoes `WebFetch`. Quando isso acontece, o plugin faz fallback automatico para **Playwright** — abre o TDN em um navegador real e extrai o conteudo via snapshot.
+O `advpl-specialist` tenta acessar a documentação do TDN (TOTVS Developer Network) via `WebFetch` na API REST do Confluence. A TOTVS protege o TDN com Cloudflare managed challenge, que bloqueia ~80% das requisições `WebFetch`. Quando isso acontece, o plugin faz fallback automático para **Playwright** — abre o TDN em um navegador real e extrai o conteúdo via snapshot.
 
-Sem o Playwright MCP, os Tiers 3, 4 e 5 da skill [tdn-lookup](/docs/skills/tdn-lookup) nao funcionam, e consultas a funcoes nao catalogadas localmente falham silenciosamente.
+Sem o Playwright MCP, os Tiers 3, 4 e 5 da skill [tdn-lookup](/docs/skills/tdn-lookup) não funcionam, e consultas a funções não catalogadas localmente falham silenciosamente.
 
-Instalacao:
+Instalação:
 
 ```bash
 claude mcp add playwright -- npx @playwright/mcp@latest
@@ -132,7 +132,7 @@ claude mcp add playwright -- npx @playwright/mcp@latest
 
 ## Resumo visual
 
-Fluxo tipico de uma customizacao ADVPL grande com todos os plugins do combo:
+Fluxo típico de uma customização ADVPL grande com todos os plugins do combo:
 
 ```
 prd-builder:prd

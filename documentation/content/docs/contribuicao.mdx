@@ -9,53 +9,53 @@ Obrigado pelo interesse em contribuir com o **advpl-specialist**! Este guia expl
 
 ### Reportar bugs
 
-1. Verifique se o bug ja nao foi reportado em [Issues](https://github.com/thalysjuvenal/advpl-specialist/issues)
+1. Verifique se o bug já não foi reportado em [Issues](https://github.com/thalysjuvenal/advpl-specialist/issues)
 2. Crie uma nova issue usando o template **Bug Report**
-3. Inclua: versao do plugin, versao do Claude Code, passos para reproduzir, comportamento esperado vs atual
+3. Inclua: versão do plugin, versão do Claude Code, passos para reproduzir, comportamento esperado vs atual
 
 ### Sugerir melhorias
 
 1. Crie uma issue usando o template **Feature Request**
-2. Descreva o caso de uso e o beneficio para a comunidade ADVPL/TLPP
+2. Descreva o caso de uso e o benefício para a comunidade ADVPL/TLPP
 
-### Enviar codigo
+### Enviar código
 
-1. Fork o repositorio
+1. Fork o repositório
 2. Crie uma branch a partir de `main`: `git checkout -b feat/minha-feature`
-3. Faca suas alteracoes seguindo as convencoes abaixo
+3. Faça suas alterações seguindo as convenções abaixo
 4. Commit com mensagens [Conventional Commits](https://www.conventionalcommits.org/):
    - `feat:` para novas funcionalidades
-   - `fix:` para correcoes
-   - `docs:` para documentacao
-   - `chore:` para tarefas de manutencao
-5. Abra um Pull Request usando o template disponivel
+   - `fix:` para correções
+   - `docs:` para documentação
+   - `chore:` para tarefas de manutenção
+5. Abra um Pull Request usando o template disponível
 
-## Convencoes do projeto
+## Convenções do projeto
 
 ### Estrutura de arquivos
 
-| Diretorio | Conteudo |
+| Diretório | Conteúdo |
 |-----------|----------|
-| `commands/` | Comandos invocaveis pelo usuario (`/advpl-specialist:*`) |
+| `commands/` | Comandos invocáveis pelo usuário (`/advpl-specialist:*`) |
 | `agents/` | Agents especializados com workflows definidos |
-| `skills/` | Referencias internas com reference.md + arquivos de suporte |
-| `hooks/` | Hooks de sessao (bash scripts) |
+| `skills/` | Referências internas com reference.md + arquivos de suporte |
+| `hooks/` | Hooks de sessão (bash scripts) |
 
-### Exemplos de codigo ADVPL/TLPP
+### Exemplos de código ADVPL/TLPP
 
-- Arquivos `.prw` usam `#include "totvs.ch"` em minusculas (nunca `protheus.ch` — `totvs.ch` ja o inclui)
-- Arquivos `.tlpp` usam `#include "tlpp-core.th"` (recomendado) e tambem `#include "totvs.ch"` quando usam recursos do framework Protheus (PARAMIXB, MsExecAuto, BeginSQL, MVC...)
-- Nenhum `using namespace tlpp.*` nos exemplos (excecao documentada: `using namespace tlpp.probat` em testes ProBat)
-- `using namespace` e valido apenas para namespaces custom (ex: `custom.vendas`)
-- Variaveis sempre `Local` (nunca `Private`/`Public` em codigo novo)
-- Notacao Hungara em todas as variaveis (`cNome`, `nValor`, `lOk`, etc.)
+- Arquivos `.prw` usam `#include "totvs.ch"` em minúsculas (nunca `protheus.ch` — `totvs.ch` já o inclui)
+- Arquivos `.tlpp` usam `#include "tlpp-core.th"` (recomendado) e também `#include "totvs.ch"` quando usam recursos do framework Protheus (PARAMIXB, MsExecAuto, BeginSQL, MVC...)
+- Nenhum `using namespace tlpp.*` nos exemplos (exceção documentada: `using namespace tlpp.probat` em testes ProBat)
+- `using namespace` é válido apenas para namespaces custom (ex: `custom.vendas`)
+- Variáveis sempre `Local` (nunca `Private`/`Public` em código novo)
+- Notação Húngara em todas as variáveis (`cNome`, `nValor`, `lOk`, etc.)
 
 ### Markdown
 
 - Frontmatter YAML em commands e agents
-- Tabelas para referencia rapida
-- Blocos de codigo com linguagem especificada (` ```advpl ` ou ` ```tlpp `)
-- Anti-exemplos (blocos que mostram o padrao errado de proposito) levam `<!-- advpl-lint: anti-exemplo -->` na ultima linha nao vazia antes da cerca
+- Tabelas para referência rápida
+- Blocos de código com linguagem especificada (` ```advpl ` ou ` ```tlpp `)
+- Anti-exemplos (blocos que mostram o padrao errado de proposito) levam `<!-- advpl-lint: anti-exemplo -->` na última linha não vazia antes da cerca
 
 ## Ambiente de desenvolvimento
 
@@ -67,9 +67,9 @@ git clone https://github.com/thalysjuvenal/advpl-specialist.git
 claude --plugin-dir ./advpl-specialist
 ```
 
-## Validacao local
+## Validação local
 
-Antes de abrir o PR, rode as verificacoes do projeto:
+Antes de abrir o PR, rode as verificações do projeto:
 
 ```bash
 # Testes do lint de exemplos
@@ -87,6 +87,6 @@ cd documentation && npm run build
 
 O workflow `validate-plugin.yml` revalida tudo no CI.
 
-## Licenca
+## Licença
 
-Ao contribuir, voce concorda que suas contribuicoes serao licenciadas sob a [MIT License](https://github.com/thalysjuvenal/advpl-specialist/blob/main/LICENSE).
+Ao contribuir, você concorda que suas contribuições serão licenciadas sob a [MIT License](https://github.com/thalysjuvenal/advpl-specialist/blob/main/LICENSE).
