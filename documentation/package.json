@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
   },
   "keywords": [],
   "author": "",
@@ -26,6 +28,8 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
-    "@types/node": "25.5.0"
+    "@playwright/test": "^1.65.2",
+    "@types/node": "25.5.0",
+    "vitest": "^5.1.2"
   }
 }
