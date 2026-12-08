@@ -1,0 +1,60 @@
+<!doctype html>
+<!--
+  Imagem de compartilhamento (1200x630). Renderizada por `public/og-image.png`.
+  ATENCAO: os numeros nas etiquetas abaixo sao estaticos. Atualize-os a mao
+  sempre que a quantidade de comandos, agentes, skills ou regras de lint mudar.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #0B1110;
+    color: #DCE5E2;
+    font-family: 'Inter Tight', sans-serif;
+    position: relative;
+    padding: 64px 72px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .lines {
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 1px, transparent 1px 42px);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
+  }
+  .glow {
+    position: absolute; right: -180px; top: -200px; width: 640px; height: 640px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(45,212,191,.16), transparent 65%);
+  }
+  .mark {
+    position: relative; width: 104px; height: 104px; border-radius: 24px;
+    background: #111918; border: 2px solid rgba(45,212,191,.35);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 56px; color: #2DD4BF;
+    font-variant-ligatures: none;
+  }
+  .mid { position: relative; }
+  h1 { font-weight: 900; font-size: 124px; letter-spacing: -.045em; line-height: .95; color: #fff; }
+  h1 span { color: #2DD4BF; }
+  p.tag { margin-top: 22px; font-weight: 500; font-size: 42px; letter-spacing: -.02em; color: #DCE5E2; }
+  .chips { position: relative; font-family: 'JetBrains Mono', monospace; font-size: 24px; color: #2DD4BF; font-variant-ligatures: none; }
+</style>
+</head>
+<body>
+  <div class="lines"></div>
+  <div class="glow"></div>
+  <div class="mark">&gt;_</div>
+  <div class="mid">
+    <h1>advpl<span>-</span>specialist</h1>
+    <p class="tag">A IA que fala ADVPL de verdade.</p>
+  </div>
+  <div class="chips">16 comandos · 10 agentes · 19 skills · 22 regras de lint</div>
+</body>
+</html>

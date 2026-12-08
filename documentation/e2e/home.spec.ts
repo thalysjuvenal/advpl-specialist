@@ -161,3 +161,10 @@ test('cursor próprio fica visível sobre a comunidade', async ({ page }) => {
   await expect.poll(() => cursor.evaluate(e => Number(getComputedStyle(e).opacity))).toBeGreaterThan(0);
   expect(await cursor.evaluate(e => getComputedStyle(e).mixBlendMode)).not.toBe('multiply');
 });
+
+test('404 estilizada', async ({ page }) => {
+  const r = await page.goto('nao-existe');
+  expect(r?.status()).toBe(404);
+  await expect(page.getByText('Página não encontrada.')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Abrir a documentação' })).toHaveAttribute('href', '/advpl-specialist/docs');
+});
