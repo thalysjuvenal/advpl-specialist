@@ -1,6 +1,6 @@
 ---
-title: Dicionario SX
-description: Referencia das tabelas do dicionario de dados do TOTVS Protheus (SX1, SX2, SX3, SX5, SX6, SX7, SX9, SXB, SIX)
+title: Dicionário SX
+description: Referência das tabelas do dicionário de dados do TOTVS Protheus (SX1, SX2, SX3, SX5, SX6, SX7, SX9, SXB, SIX)
 ---
 
 # Protheus Data Dictionary (SX Tables)
@@ -349,7 +349,7 @@ Return
 
 ---
 
-## SX5 - Tabelas Genericas (Generic Lookup Tables)
+## SX5 - Tabelas Genéricas (Generic Lookup Tables)
 
 SX5 stores generic code-description pairs grouped by a two-character table identifier. These are used as domain value lists for combo boxes, validations, and general lookups throughout the system. For example, table "13" might store states/provinces, and table "01" might store payment conditions codes.
 
@@ -437,7 +437,7 @@ Return
 
 ---
 
-## SX6 - Parametros (System Parameters MV_*)
+## SX6 - Parâmetros (System Parameters MV_*)
 
 SX6 stores all system parameters (also called MV parameters) that control the behavior of Protheus modules. Parameter names follow the convention `MV_*` (e.g., `MV_ESTADO`, `MV_MOEDA1`, `MV_CUESSION`). These parameters are read using `GetMV()`, `SuperGetMV()`, or `GetNewPar()` and written using `PutMV()`.
 
@@ -695,9 +695,9 @@ Return
 
 ---
 
-## SXB - Consultas Padrao (Standard Queries / F3 Lookups)
+## SXB - Consultas Padrão (Standard Queries / F3 Lookups)
 
-SXB defines the standard queries (Consultas Padrao) used for F3 lookups. When a user presses F3 on a field, the system reads SXB to determine which table to query, which columns to display, how to search, and how to return the selected value. Each query is identified by an alias/code and can have multiple configuration rows (column definitions, search criteria, etc.).
+SXB defines the standard queries (Consultas Padrão) used for F3 lookups. When a user presses F3 on a field, the system reads SXB to determine which table to query, which columns to display, how to search, and how to return the selected value. Each query is identified by an alias/code and can have multiple configuration rows (column definitions, search criteria, etc.).
 
 > **Note**: SXB is less commonly accessed programmatically. Standard queries are typically managed through the Configurador module (SIGACFG). No dedicated TOTVS framework class was found for SXB operations.
 
@@ -765,7 +765,7 @@ Return
 
 ---
 
-## SIX - Indices (Index Definitions)
+## SIX - Índices (Index Definitions)
 
 SIX stores the index definitions for all tables in the system. Each record defines one index order for a table, including the key expression (which fields compose the index), a description, and a nickname. Indexes are critical for performance -- `DbSetOrder()` references these entries to position the database cursor on the correct index before seeking.
 
