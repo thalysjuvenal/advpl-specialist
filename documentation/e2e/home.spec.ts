@@ -71,6 +71,8 @@ test.describe('movimento reduzido', () => {
     for (const i of [0, 9, 12]) await expect(lines.nth(i)).toBeVisible();
     await expect(lines.nth(9)).toContainText('ADV003');
     await expect(lines.nth(12)).toContainText('Compile no TDS para validar.');
+    const stars = await page.locator('[data-section="community"] [data-count]').first().textContent();
+    expect(Number(stars)).toBeGreaterThan(0);
     for (const sec of ['statement', 'how', 'capabilities']) {
       const op = await page.locator(`[data-section="${sec}"] h2, [data-section="${sec}"] p`).first().evaluate(e => getComputedStyle(e).opacity);
       expect(op).toBe('1');
@@ -86,9 +88,32 @@ test.describe('390px', () => {
     await page.locator('[data-section="how"]').scrollIntoViewIfNeeded();
     await page.waitForTimeout(300);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.locator('#instalar').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.locator('[data-section="how"]').scrollIntoViewIfNeeded();
     const tops = await page.locator('[data-section="how"] [data-step]').evaluateAll(els => els.map(e => e.getBoundingClientRect().top + scrollY));
     for (let i = 1; i < tops.length; i++) expect(tops[i]).toBeGreaterThan(tops[i - 1]);
   });
+});
+
+test('comunidade lista os seis contribuidores', async ({ page }) => {
+  await page.goto('./');
+  const c = page.locator('[data-section="community"]');
+  await expect(c.locator('img[src^="https://github.com/"]')).toHaveCount(6);
+  await expect(c).toContainText('Henrique Patriota');
+  await expect(c).toContainText('DONATTICONSULTORIA');
+});
+
+test('instalação tem os dois comandos e o botão copia', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('./#instalar');
+  const inst = page.locator('#instalar');
+  await expect(inst).toContainText('/plugin install advpl-specialist@thalysjuvenal-advpl-specialist');
+  await expect(inst).toContainText('npx skills add thalysjuvenal/advpl-specialist');
+  await inst.getByRole('button', { name: 'Copiar' }).last().click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('npx skills add thalysjuvenal/advpl-specialist');
+  await expect(inst.getByRole('button', { name: 'Copiado' })).toBeVisible();
 });
 
 test('nenhum texto promete compilação', async ({ page }) => {
