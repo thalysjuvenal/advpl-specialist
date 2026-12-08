@@ -48,4 +48,12 @@ describe('checkLinks', () => {
     });
     expect(await checkLinks(out, '/advpl-specialist')).toEqual([]);
   });
+  it('acusa recurso sem basePath', async () => {
+    const out = fixture({ 'index.html': '<link rel="icon" href="/favicon.ico"><img src="/img/a.png"><a href="/advpl-specialist/">ok</a>' });
+    const errors = await checkLinks(out, '/advpl-specialist');
+    expect(errors.map((e) => [e.href, e.reason])).toEqual([
+      ['/favicon.ico', 'missing-base'],
+      ['/img/a.png', 'missing-base'],
+    ]);
+  });
 });

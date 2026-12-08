@@ -79,14 +79,13 @@ const git = (args, cwd) => execFileSync('git', args, { cwd, encoding: 'utf8', ma
 export function checkDir(base, dir, cwd = process.cwd()) {
   const errors = [];
   // --relative: caminhos relativos ao cwd, então servem tanto para `git show ref:./x` quanto para o disco.
-  const diff = git(['diff', '--name-status', '--no-renames', '--relative', base, '--', dir], cwd);
+  const diff = git(['diff', '--name-status', '--no-renames', '--relative', '-z', base, '--', dir], cwd);
   /** @type {Map<string, string>} */
   const changes = new Map();
-  for (const line of diff.split('\n').filter(Boolean)) {
-    const [status, file] = line.split('\t');
-    changes.set(file, status);
-  }
-  for (const file of git(['ls-files', '--others', '--exclude-standard', '--', dir], cwd).split('\n').filter(Boolean)) {
+  // -z: campos separados por NUL, sem C-quoting de caminhos não ASCII.
+  const parts = diff.split('\0').filter(Boolean);
+  for (let k = 0; k + 1 < parts.length; k += 2) changes.set(parts[k + 1], parts[k]);
+  for (const file of git(['ls-files', '-z', '--others', '--exclude-standard', '--', dir], cwd).split('\0').filter(Boolean)) {
     changes.set(file, 'A');
   }
   for (const [file, status] of [...changes].sort()) {

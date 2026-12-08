@@ -1,5 +1,9 @@
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { extractProtected, diffProtected } from './code-integrity.mjs';
+import { checkDir, diffProtected, extractProtected } from './code-integrity.mjs';
 
 describe('extractProtected', () => {
   it('extrai blocos, crases, comentários e destinos de link', () => {
@@ -31,5 +35,48 @@ describe('diffProtected', () => {
   });
   it('sem diferenças devolve lista vazia', () => {
     expect(diffProtected('Olá `a`', 'Ola `a`')).toEqual([]);
+  });
+});
+
+describe('checkDir (repositório git temporário)', () => {
+  const g = (cwd: string, ...args: string[]) =>
+    execFileSync('git', ['-c', 'user.name=Teste', '-c', 'user.email=teste@example.com', '-c', 'commit.gpgsign=false', ...args], { cwd, encoding: 'utf8' });
+
+  function setup() {
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'integrity-'));
+    const cwd = path.join(root, 'documentation');
+    const dir = path.join(cwd, 'content', 'docs');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, 'página.mdx'), 'Instalacao com `codigo` e [x](/docs/y).\n');
+    fs.writeFileSync(path.join(dir, 'outra.mdx'), 'Texto `a`\n');
+    g(root, 'init', '-q');
+    g(root, 'add', '.');
+    g(root, 'commit', '-q', '-m', 'base');
+    return { cwd, dir };
+  }
+
+  it('edição de prosa passa', () => {
+    const { cwd, dir } = setup();
+    fs.writeFileSync(path.join(dir, 'página.mdx'), 'Instalação com `codigo` e [x](/docs/y).\n');
+    expect(checkDir('HEAD', 'content/docs', cwd)).toEqual([]);
+  });
+  it('edição de código falha e nomeia o arquivo (inclusive com acento no nome)', () => {
+    const { cwd, dir } = setup();
+    fs.writeFileSync(path.join(dir, 'página.mdx'), 'Instalacao com `código` e [x](/docs/y).\n');
+    expect(checkDir('HEAD', 'content/docs', cwd)).toEqual(['content/docs/página.mdx: segmento 1 difere']);
+  });
+  it('arquivo não rastreado falha', () => {
+    const { cwd, dir } = setup();
+    fs.writeFileSync(path.join(dir, 'nova.mdx'), 'x\n');
+    const errors = checkDir('HEAD', 'content/docs', cwd);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toMatch(/^content\/docs\/nova\.mdx: status A/);
+  });
+  it('remoção falha', () => {
+    const { cwd, dir } = setup();
+    fs.rmSync(path.join(dir, 'outra.mdx'));
+    const errors = checkDir('HEAD', 'content/docs', cwd);
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toMatch(/^content\/docs\/outra\.mdx: status D/);
   });
 });
