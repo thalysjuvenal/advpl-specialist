@@ -1,15 +1,15 @@
 ---
-title: Modulo de Estoque (EST)
-description: Documentacao completa do modulo de Estoque (SIGAEST) do TOTVS Protheus - controle de materiais, movimentacoes, inventario, custos e integracoes
+title: Módulo de Estoque (EST)
+description: Documentação completa do módulo de Estoque (SIGAEST) do TOTVS Protheus - controle de materiais, movimentações, inventário, custos e integrações
 ---
 
-# Modulo de Estoque (EST)
+# Módulo de Estoque (EST)
 
-## Visao Geral
+## Visão Geral
 
-O modulo de Estoque (SIGAEST) do TOTVS Protheus gerencia todo o controle de materiais da empresa, desde o cadastro de produtos ate a movimentacao fisica e financeira dos itens em armazem. Ele abrange recebimento, armazenagem, movimentacoes internas (requisicoes, devolucoes, transferencias), controle de lotes, inventario fisico, enderecamento (WMS) e calculo de custos, integrando-se diretamente com os modulos de Compras, Faturamento, PCP, Fiscal e Contabilidade.
+O módulo de Estoque (SIGAEST) do TOTVS Protheus gerencia todo o controle de materiais da empresa, desde o cadastro de produtos até a movimentação física e financeira dos itens em armazém. Ele abrange recebimento, armazenagem, movimentações internas (requisições, devoluções, transferências), controle de lotes, inventário físico, endereçamento (WMS) e cálculo de custos, integrando-se diretamente com os módulos de Compras, Faturamento, PCP, Fiscal e Contabilidade.
 
-**Prefixo do modulo:** EST
+**Prefixo do módulo:** EST
 **Sigla do ambiente:** SIGAEST
 **Prefixo das rotinas:** MATA0xx / MATA2xx / MATA3xx (ex: MATA010, MATA220, MATA240, MATA261, MATA330)
 
@@ -19,7 +19,7 @@ O modulo de Estoque (SIGAEST) do TOTVS Protheus gerencia todo o controle de mate
 Cadastro de Produto → Recebimento (Entrada) → Armazenagem/Enderecamento → Movimentacao Interna → Inventario → Expedicao (Saida)
 ```
 
-O modulo controla saldos fisicos e financeiros por armazem (SB2), por lote (SB8) e por endereco (SBF), permitindo rastreabilidade completa de materiais desde a entrada ate o consumo ou venda.
+O módulo controla saldos físicos e financeiros por armazém (SB2), por lote (SB8) e por endereço (SBF), permitindo rastreabilidade completa de materiais desde a entrada até o consumo ou venda.
 
 ---
 
@@ -27,50 +27,50 @@ O modulo controla saldos fisicos e financeiros por armazem (SB2), por lote (SB8)
 
 ### SB1 - Cadastro de Produtos
 
-Tabela mestre de produtos. Armazena todas as informacoes basicas dos itens (materias-primas, produtos acabados, intermediarios, servicos, ativos, etc.). E compartilhada entre todos os modulos do Protheus.
+Tabela mestre de produtos. Armazena todas as informações básicas dos itens (matérias-primas, produtos acabados, intermediários, serviços, ativos, etc.). É compartilhada entre todos os módulos do Protheus.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | B1_FILIAL | C | 8 | Filial |
-| B1_COD | C | 15 | Codigo do produto |
-| B1_DESC | C | 30 | Descricao do produto |
-| B1_TIPO | C | 2 | Tipo: PA=Prod.Acabado, MP=Mat.Prima, PI=Prod.Intermediario, MC=Mat.Consumo, BN=Beneficiamento, GG=Gastos Gerais, SV=Servico, MO=Mao de Obra |
+| B1_COD | C | 15 | Código do produto |
+| B1_DESC | C | 30 | Descrição do produto |
+| B1_TIPO | C | 2 | Tipo: PA=Prod.Acabado, MP=Mat.Prima, PI=Prod.Intermediário, MC=Mat.Consumo, BN=Beneficiamento, GG=Gastos Gerais, SV=Serviço, MO=Mão de Obra |
 | B1_UM | C | 2 | Unidade de medida |
-| B1_LOCPAD | C | 2 | Armazem padrao |
+| B1_LOCPAD | C | 2 | Armazém padrão |
 | B1_GRUPO | C | 4 | Grupo de produto |
-| B1_CONTA | C | 20 | Conta contabil |
+| B1_CONTA | C | 20 | Conta contábil |
 | B1_CUSTD | N | 14,2 | Custo standard |
-| B1_UCALSTD | D | 8 | Data do ultimo calculo do custo standard |
+| B1_UCALSTD | D | 8 | Data do último cálculo do custo standard |
 | B1_UCOM | C | 2 | Unidade de medida de compra |
-| B1_CONV | N | 7,2 | Fator de conversao (UM compra → UM estoque) |
-| B1_CODBAR | C | 15 | Codigo de barras (EAN/GTIN) |
-| B1_RASTRO | C | 1 | Rastreabilidade: L=Lote, S=Sublote, branco=Nao |
-| B1_LOCALIZ | C | 1 | Controle de enderecamento: S=Sim, N=Nao |
-| B1_PESO | N | 11,4 | Peso liquido |
+| B1_CONV | N | 7,2 | Fator de conversão (UM compra → UM estoque) |
+| B1_CODBAR | C | 15 | Código de barras (EAN/GTIN) |
+| B1_RASTRO | C | 1 | Rastreabilidade: L=Lote, S=Sublote, branco=Não |
+| B1_LOCALIZ | C | 1 | Controle de endereçamento: S=Sim, N=Não |
+| B1_PESO | N | 11,4 | Peso líquido |
 | B1_PESBRU | N | 11,4 | Peso bruto |
-| B1_ESTSEG | N | 12,2 | Estoque de seguranca |
-| B1_EMIN | N | 12,2 | Estoque minimo (ponto de pedido) |
-| B1_EMAX | N | 12,2 | Estoque maximo |
-| B1_LE | N | 12,2 | Lote economico |
-| B1_LM | N | 12,2 | Lote minimo |
+| B1_ESTSEG | N | 12,2 | Estoque de segurança |
+| B1_EMIN | N | 12,2 | Estoque mínimo (ponto de pedido) |
+| B1_EMAX | N | 12,2 | Estoque máximo |
+| B1_LE | N | 12,2 | Lote econômico |
+| B1_LM | N | 12,2 | Lote mínimo |
 | B1_IMPORT | C | 1 | Produto importado (S/N) |
 | B1_ORIGEM | C | 1 | Origem: 0=Nacional, 1=Estrangeira-Import.Direta, 2=Estrangeira-Merc.Interno |
 | B1_IPI | N | 5,2 | Percentual de IPI |
-| B1_NCM | C | 10 | Classificacao fiscal (NCM) |
-| B1_POSIPI | C | 10 | Posicao IPI (NCM antigo) |
-| B1_MSBLQL | C | 1 | Produto bloqueado (1=Sim, 2=Nao) |
-| B1_REVATU | C | 3 | Revisao atual da estrutura |
-| B1_DATREF | D | 8 | Data de referencia |
+| B1_NCM | C | 10 | Classificação fiscal (NCM) |
+| B1_POSIPI | C | 10 | Posição IPI (NCM antigo) |
+| B1_MSBLQL | C | 1 | Produto bloqueado (1=Sim, 2=Não) |
+| B1_REVATU | C | 3 | Revisão atual da estrutura |
+| B1_DATREF | D | 8 | Data de referência |
 | B1_FANTASM | C | 1 | Produto fantasma (S/N) |
-| B1_CEST | C | 7 | Codigo CEST |
-| B1_PRESSION | C | 1 | Produto de producao (S/N) |
+| B1_CEST | C | 7 | Código CEST |
+| B1_PRESSION | C | 1 | Produto de produção (S/N) |
 | B1_MRP | C | 1 | Utiliza MRP (S/N) |
-| B1_APROPRI | C | 1 | Tipo de apropriacao: D=Direto, I=Indireto |
-| B1_TIPCONV | C | 1 | Tipo de conversao: M=Multiplica, D=Divide |
-| B1_CODISS | C | 9 | Codigo ISS |
+| B1_APROPRI | C | 1 | Tipo de apropriação: D=Direto, I=Indireto |
+| B1_TIPCONV | C | 1 | Tipo de conversão: M=Multiplica, D=Divide |
+| B1_CODISS | C | 9 | Código ISS |
 | B1_CLASFIS | C | 10 | Classe fiscal |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `B1_FILIAL + B1_COD`
 - Ordem 2: `B1_FILIAL + B1_DESC`
 - Ordem 3: `B1_FILIAL + B1_GRUPO + B1_COD`
@@ -79,35 +79,35 @@ Tabela mestre de produtos. Armazena todas as informacoes basicas dos itens (mate
 
 ---
 
-### SB2 - Saldos por Armazem
+### SB2 - Saldos por Armazém
 
-Armazena os saldos fisicos e financeiros de cada produto em cada armazem. Atualizada automaticamente a cada movimentacao de estoque.
+Armazena os saldos físicos e financeiros de cada produto em cada armazém. Atualizada automaticamente a cada movimentação de estoque.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | B2_FILIAL | C | 8 | Filial |
-| B2_COD | C | 15 | Codigo do produto |
-| B2_LOCAL | C | 2 | Codigo do armazem |
+| B2_COD | C | 15 | Código do produto |
+| B2_LOCAL | C | 2 | Código do armazém |
 | B2_QATU | N | 14,2 | Quantidade atual em estoque |
 | B2_QEMP | N | 14,2 | Quantidade empenhada (reservada para OP/pedidos) |
 | B2_QNPT | N | 14,2 | Quantidade em poder de terceiros |
 | B2_QQDT | N | 14,2 | Quantidade de terceiros em nosso poder |
 | B2_RESERV | N | 14,2 | Quantidade reservada |
-| B2_VATU1 | N | 14,2 | Valor atual (custo medio) |
+| B2_VATU1 | N | 14,2 | Valor atual (custo médio) |
 | B2_VATU2 | N | 14,2 | Valor atual (custo standard) |
-| B2_VATU3 | N | 14,2 | Valor atual (ultimo preco) |
-| B2_VATU4 | N | 14,2 | Valor atual (medio ponderado) |
+| B2_VATU3 | N | 14,2 | Valor atual (último preço) |
+| B2_VATU4 | N | 14,2 | Valor atual (médio ponderado) |
 | B2_VATU5 | N | 14,2 | Valor atual (FIFO/PEPS) |
-| B2_CM1 | N | 14,2 | Custo medio unitario |
-| B2_DMOV | D | 8 | Data da ultima movimentacao |
-| B2_HMOV | C | 5 | Hora da ultima movimentacao |
-| B2_DINVENT | D | 8 | Data do ultimo inventario |
-| B2_QINVENT | N | 14,2 | Quantidade contada no inventario |
-| B2_SESSION | C | 1 | Status do inventario: branco=Normal, I=Inventariando |
-| B2_QPROD | N | 14,2 | Quantidade prevista para producao |
-| B2_QSEG | N | 14,2 | Estoque de seguranca |
+| B2_CM1 | N | 14,2 | Custo médio unitário |
+| B2_DMOV | D | 8 | Data da última movimentação |
+| B2_HMOV | C | 5 | Hora da última movimentação |
+| B2_DINVENT | D | 8 | Data do último inventário |
+| B2_QINVENT | N | 14,2 | Quantidade contada no inventário |
+| B2_SESSION | C | 1 | Status do inventário: branco=Normal, I=Inventariando |
+| B2_QPROD | N | 14,2 | Quantidade prevista para produção |
+| B2_QSEG | N | 14,2 | Estoque de segurança |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `B2_FILIAL + B2_COD + B2_LOCAL`
 - Ordem 2: `B2_FILIAL + B2_LOCAL + B2_COD`
 
@@ -115,106 +115,106 @@ Armazena os saldos fisicos e financeiros de cada produto em cada armazem. Atuali
 
 ### SB5 - Dados Complementares do Produto
 
-Armazena informacoes complementares do produto que nao cabem na SB1, como dados tributarios, informacoes de importacao/exportacao, dados logisticos e texto livre.
+Armazena informações complementares do produto que não cabem na SB1, como dados tributários, informações de importação/exportação, dados logísticos e texto livre.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | B5_FILIAL | C | 8 | Filial |
-| B5_COD | C | 15 | Codigo do produto |
-| B5_CEME | C | 60 | Descricao em ingles (ou nome generico) |
-| B5_CODBAR | C | 15 | Codigo de barras complementar |
-| B5_FORNE | C | 6 | Fornecedor padrao |
-| B5_LOTEFN | C | 2 | Loja do fornecedor padrao |
+| B5_COD | C | 15 | Código do produto |
+| B5_CEME | C | 60 | Descrição em inglês (ou nome genérico) |
+| B5_CODBAR | C | 15 | Código de barras complementar |
+| B5_FORNE | C | 6 | Fornecedor padrão |
+| B5_LOTEFN | C | 2 | Loja do fornecedor padrão |
 | B5_COMPR | N | 11,4 | Comprimento |
 | B5_LARG | N | 11,4 | Largura |
 | B5_ALTURA | N | 11,4 | Altura |
 | B5_PRESSION | N | 11,4 | Volume |
-| B5_INI | D | 8 | Data inicio de validade |
+| B5_INI | D | 8 | Data início de validade |
 | B5_FIM | D | 8 | Data fim de validade |
-| B5_SITPROD | C | 1 | Situacao do produto |
-| B5_INSTAM | C | 3 | Instrucoes de armazenagem |
+| B5_SITPROD | C | 1 | Situação do produto |
+| B5_INSTAM | C | 3 | Instruções de armazenagem |
 | B5_CLASRIS | C | 2 | Classe de risco |
-| B5_ONU | C | 5 | Numero ONU (produtos perigosos) |
-| B5_PRESSEN | C | 1 | Produto sensivel (S/N) |
+| B5_ONU | C | 5 | Número ONU (produtos perigosos) |
+| B5_PRESSEN | C | 1 | Produto sensível (S/N) |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `B5_FILIAL + B5_COD`
 
 ---
 
-### SD3 - Movimentacoes Internas
+### SD3 - Movimentações Internas
 
-Registra todas as movimentacoes internas de estoque: requisicoes, devolucoes, transferencias, producao, ajustes de inventario. E a tabela central de historico de movimentacao.
+Registra todas as movimentações internas de estoque: requisições, devoluções, transferências, produção, ajustes de inventário. É a tabela central de histórico de movimentação.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | D3_FILIAL | C | 8 | Filial |
-| D3_DOC | C | 9 | Numero do documento |
-| D3_COD | C | 15 | Codigo do produto |
-| D3_LOCAL | C | 2 | Armazem |
+| D3_DOC | C | 9 | Número do documento |
+| D3_COD | C | 15 | Código do produto |
+| D3_LOCAL | C | 2 | Armazém |
 | D3_QUANT | N | 12,4 | Quantidade movimentada |
-| D3_CUSTO1 | N | 14,2 | Custo medio |
+| D3_CUSTO1 | N | 14,2 | Custo médio |
 | D3_CUSTO2 | N | 14,2 | Custo standard |
-| D3_CUSTO3 | N | 14,2 | Ultimo preco |
-| D3_CUSTO4 | N | 14,2 | Medio ponderado |
+| D3_CUSTO3 | N | 14,2 | Último preço |
+| D3_CUSTO4 | N | 14,2 | Médio ponderado |
 | D3_CUSTO5 | N | 14,2 | FIFO/PEPS |
-| D3_TM | C | 3 | Tipo de movimentacao (TM) |
-| D3_CF | C | 3 | Tipo RE/DE (Requisicao/Devolucao): RE0-RE9, DE0-DE9 |
-| D3_EMISSAO | D | 8 | Data de emissao |
-| D3_OP | C | 13 | Ordem de producao vinculada |
+| D3_TM | C | 3 | Tipo de movimentação (TM) |
+| D3_CF | C | 3 | Tipo RE/DE (Requisição/Devolução): RE0-RE9, DE0-DE9 |
+| D3_EMISSAO | D | 8 | Data de emissão |
+| D3_OP | C | 13 | Ordem de produção vinculada |
 | D3_CC | C | 9 | Centro de custo |
-| D3_CONTA | C | 20 | Conta contabil |
+| D3_CONTA | C | 20 | Conta contábil |
 | D3_CLVL | C | 9 | Classe de valor |
-| D3_ITEMCTA | C | 9 | Item contabil |
-| D3_NUMSEQ | C | 6 | Sequencia da movimentacao |
+| D3_ITEMCTA | C | 9 | Item contábil |
+| D3_NUMSEQ | C | 6 | Sequência da movimentação |
 | D3_LOTECTL | C | 10 | Lote de controle |
 | D3_NUMLOTE | C | 6 | Sublote |
-| D3_LOCALIZ | C | 15 | Endereco de estoque |
-| D3_USUARIO | C | 15 | Usuario responsavel |
+| D3_LOCALIZ | C | 15 | Endereço de estoque |
+| D3_USUARIO | C | 15 | Usuário responsável |
 | D3_ESTORNO | C | 1 | Movimento de estorno (S/N) |
 | D3_GRUPO | C | 4 | Grupo de produto |
 | D3_UM | C | 2 | Unidade de medida |
-| D3_LOCEST | C | 2 | Armazem destino (transferencia) |
-| D3_NFISCAL | C | 9 | Numero da NF (quando originado de NF) |
-| D3_SERIE | C | 3 | Serie da NF |
+| D3_LOCEST | C | 2 | Armazém destino (transferência) |
+| D3_NFISCAL | C | 9 | Número da NF (quando originado de NF) |
+| D3_SERIE | C | 3 | Série da NF |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `D3_FILIAL + D3_DOC + D3_COD + D3_NUMSEQ`
 - Ordem 2: `D3_FILIAL + D3_COD + D3_LOCAL + D3_DOC`
 - Ordem 3: `D3_FILIAL + D3_EMISSAO + D3_COD + D3_DOC`
 - Ordem 4: `D3_FILIAL + D3_OP + D3_COD`
 - Ordem 5: `D3_FILIAL + D3_CC + D3_EMISSAO`
 
-**Tipos de movimentacao (D3_CF):**
-- `RE0` a `RE9`, `REA`: Requisicoes (saida interna) - codigos 500 a 998
-- `DE0` a `DE9`: Devolucoes (entrada interna) - codigos 001 a 499
-- `999`: Reservado para atualizacoes automaticas do sistema (ex: transferencias entre armazens)
+**Tipos de movimentação (D3_CF):**
+- `RE0` a `RE9`, `REA`: Requisições (saída interna) - códigos 500 a 998
+- `DE0` a `DE9`: Devoluções (entrada interna) - códigos 001 a 499
+- `999`: Reservado para atualizações automáticas do sistema (ex: transferências entre armazéns)
 
 ---
 
 ### SBZ - Indicadores de Produtos por Filial
 
-Armazena indicadores de produto exclusivos por filial, permitindo o compartilhamento do catalogo de produtos (SB1) entre filiais enquanto mantem parametros individuais.
+Armazena indicadores de produto exclusivos por filial, permitindo o compartilhamento do catálogo de produtos (SB1) entre filiais enquanto mantém parâmetros individuais.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | BZ_FILIAL | C | 8 | Filial |
-| BZ_COD | C | 15 | Codigo do produto |
-| BZ_LOCPAD | C | 2 | Armazem padrao da filial |
-| BZ_EMIN | N | 12,2 | Estoque minimo (filial) |
-| BZ_EMAX | N | 12,2 | Estoque maximo (filial) |
-| BZ_ESTSEG | N | 12,2 | Estoque de seguranca (filial) |
-| BZ_CONTA | C | 20 | Conta contabil (filial) |
-| BZ_LE | N | 12,2 | Lote economico (filial) |
-| BZ_LM | N | 12,2 | Lote minimo (filial) |
-| BZ_REVATU | C | 3 | Revisao atual da estrutura (filial) |
-| BZ_MSBLQL | C | 1 | Produto bloqueado na filial (1=Sim, 2=Nao) |
+| BZ_COD | C | 15 | Código do produto |
+| BZ_LOCPAD | C | 2 | Armazém padrão da filial |
+| BZ_EMIN | N | 12,2 | Estoque mínimo (filial) |
+| BZ_EMAX | N | 12,2 | Estoque máximo (filial) |
+| BZ_ESTSEG | N | 12,2 | Estoque de segurança (filial) |
+| BZ_CONTA | C | 20 | Conta contábil (filial) |
+| BZ_LE | N | 12,2 | Lote econômico (filial) |
+| BZ_LM | N | 12,2 | Lote mínimo (filial) |
+| BZ_REVATU | C | 3 | Revisão atual da estrutura (filial) |
+| BZ_MSBLQL | C | 1 | Produto bloqueado na filial (1=Sim, 2=Não) |
 | BZ_TIPO | C | 2 | Tipo do produto (filial) |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `BZ_FILIAL + BZ_COD`
 
-**Parametro relacionado:** `MV_ARQPROD` - Define se o sistema utiliza SBZ em vez dos campos correspondentes na SB1 para indicadores por filial.
+**Parâmetro relacionado:** `MV_ARQPROD` - Define se o sistema utiliza SBZ em vez dos campos correspondentes na SB1 para indicadores por filial.
 
 ---
 
@@ -222,93 +222,93 @@ Armazena indicadores de produto exclusivos por filial, permitindo o compartilham
 
 Armazena os saldos de estoque detalhados por lote e sublote, para produtos com rastreabilidade ativa (B1_RASTRO = "L" ou "S").
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | B8_FILIAL | C | 8 | Filial |
-| B8_PRODUTO | C | 15 | Codigo do produto |
-| B8_LOCAL | C | 2 | Armazem |
-| B8_LOTECTL | C | 10 | Numero do lote |
+| B8_PRODUTO | C | 15 | Código do produto |
+| B8_LOCAL | C | 2 | Armazém |
+| B8_LOTECTL | C | 10 | Número do lote |
 | B8_NUMLOTE | C | 6 | Sublote |
 | B8_SALDO | N | 14,2 | Saldo atual do lote |
 | B8_SARONE | N | 14,2 | Saldo atual UM alternativa |
 | B8_DATA | D | 8 | Data de entrada do lote |
 | B8_DTVALID | D | 8 | Data de validade do lote |
 | B8_EMPENHO | N | 14,2 | Quantidade empenhada do lote |
-| B8_FESSION | C | 6 | Codigo do fornecedor de origem |
+| B8_FESSION | C | 6 | Código do fornecedor de origem |
 | B8_LOJFORN | C | 2 | Loja do fornecedor de origem |
-| B8_NFORN | C | 9 | Numero da NF de origem do lote |
-| B8_SFORN | C | 3 | Serie da NF de origem |
+| B8_NFORN | C | 9 | Número da NF de origem do lote |
+| B8_SFORN | C | 3 | Série da NF de origem |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `B8_FILIAL + B8_PRODUTO + B8_LOCAL + B8_LOTECTL + B8_NUMLOTE`
 - Ordem 2: `B8_FILIAL + B8_LOTECTL + B8_NUMLOTE + B8_PRODUTO`
 
 ---
 
-### SBE - Cadastro de Enderecos de Estoque
+### SBE - Cadastro de Endereços de Estoque
 
-Cadastro de enderecos fisicos nos armazens, utilizado para controle de localizacao (WMS/enderecamento). Cada registro representa uma posicao fisica no armazem (rua, prateleira, nivel, coluna).
+Cadastro de endereços físicos nos armazéns, utilizado para controle de localização (WMS/endereçamento). Cada registro representa uma posição física no armazém (rua, prateleira, nível, coluna).
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | BE_FILIAL | C | 8 | Filial |
-| BE_LOCAL | C | 2 | Armazem |
-| BE_LOCALIZ | C | 15 | Codigo do endereco |
-| BE_DESCRI | C | 30 | Descricao do endereco |
-| BE_TIPEND | C | 2 | Tipo de endereco: 01=Armazenagem, 02=Picking, 03=Expedicao, 04=Recebimento |
+| BE_LOCAL | C | 2 | Armazém |
+| BE_LOCALIZ | C | 15 | Código do endereço |
+| BE_DESCRI | C | 30 | Descrição do endereço |
+| BE_TIPEND | C | 2 | Tipo de endereço: 01=Armazenagem, 02=Picking, 03=Expedição, 04=Recebimento |
 | BE_PRIOR | N | 3 | Prioridade de armazenagem |
-| BE_CAPAC | N | 12,2 | Capacidade maxima (peso ou volume) |
+| BE_CAPAC | N | 12,2 | Capacidade máxima (peso ou volume) |
 | BE_STATUS | C | 1 | Status: 1=Livre, 2=Ocupado, 3=Bloqueado |
-| BE_RESTPRO | C | 15 | Restricao por produto |
-| BE_RESTGRP | C | 4 | Restricao por grupo |
+| BE_RESTPRO | C | 15 | Restrição por produto |
+| BE_RESTGRP | C | 4 | Restrição por grupo |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `BE_FILIAL + BE_LOCAL + BE_LOCALIZ`
 - Ordem 2: `BE_FILIAL + BE_LOCALIZ`
 
-**Pre-requisito:** Para utilizar enderecamento, o parametro `MV_LOCALIZ` deve estar preenchido com "S" e o campo B1_LOCALIZ do produto deve ser "S".
+**Pré-requisito:** Para utilizar endereçamento, o parâmetro `MV_LOCALIZ` deve estar preenchido com "S" e o campo B1_LOCALIZ do produto deve ser "S".
 
 ---
 
-### SBF - Saldos por Endereco
+### SBF - Saldos por Endereço
 
-Armazena saldos de estoque por endereco fisico no armazem, para produtos com controle de enderecamento ativo.
+Armazena saldos de estoque por endereço físico no armazém, para produtos com controle de endereçamento ativo.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | BF_FILIAL | C | 8 | Filial |
-| BF_PRODUTO | C | 15 | Codigo do produto |
-| BF_LOCAL | C | 2 | Armazem |
-| BF_LOCALIZ | C | 15 | Endereco |
-| BF_QUANT | N | 14,2 | Quantidade no endereco |
+| BF_PRODUTO | C | 15 | Código do produto |
+| BF_LOCAL | C | 2 | Armazém |
+| BF_LOCALIZ | C | 15 | Endereço |
+| BF_QUANT | N | 14,2 | Quantidade no endereço |
 | BF_LOTECTL | C | 10 | Lote |
 | BF_NUMLOTE | C | 6 | Sublote |
 | BF_EMPENHO | N | 14,2 | Quantidade empenhada |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `BF_FILIAL + BF_PRODUTO + BF_LOCAL + BF_LOCALIZ + BF_LOTECTL + BF_NUMLOTE`
 
 ---
 
-### SD4 - Saldos Iniciais / Inventario
+### SD4 - Saldos Iniciais / Inventário
 
-Armazena os registros de contagem de inventario e saldos iniciais de produtos. Utilizada nas rotinas de inventario (MATA220/MATA225) para comparacao entre saldo do sistema e contagem fisica.
+Armazena os registros de contagem de inventário e saldos iniciais de produtos. Utilizada nas rotinas de inventário (MATA220/MATA225) para comparação entre saldo do sistema e contagem física.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | D4_FILIAL | C | 8 | Filial |
-| D4_COD | C | 15 | Codigo do produto |
-| D4_LOCAL | C | 2 | Armazem |
+| D4_COD | C | 15 | Código do produto |
+| D4_LOCAL | C | 2 | Armazém |
 | D4_QUANT | N | 14,2 | Quantidade contada |
-| D4_CUSTO1 | N | 14,2 | Custo medio |
+| D4_CUSTO1 | N | 14,2 | Custo médio |
 | D4_DATA | D | 8 | Data da contagem |
 | D4_LOTECTL | C | 10 | Lote |
 | D4_NUMLOTE | C | 6 | Sublote |
-| D4_LOCALIZ | C | 15 | Endereco |
+| D4_LOCALIZ | C | 15 | Endereço |
 | D4_QTDSEG | N | 14,2 | Quantidade da segunda contagem |
 | D4_QTDTER | N | 14,2 | Quantidade da terceira contagem |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `D4_FILIAL + D4_COD + D4_LOCAL`
 - Ordem 2: `D4_FILIAL + D4_LOCAL + D4_COD`
 
@@ -318,291 +318,291 @@ Armazena os registros de contagem de inventario e saldos iniciais de produtos. U
 
 ### MATA010 - Cadastro de Produtos
 
-**O que faz:** Permite incluir, alterar, excluir e visualizar o cadastro de produtos na tabela SB1. E a rotina central de manutencao de itens do sistema, utilizada por todos os modulos. Suporta copia de produtos, consulta de saldos (F4), dados complementares (SB5) na mesma tela e utiliza arquitetura MVC.
+**O que faz:** Permite incluir, alterar, excluir e visualizar o cadastro de produtos na tabela SB1. É a rotina central de manutenção de itens do sistema, utilizada por todos os módulos. Suporta cópia de produtos, consulta de saldos (F4), dados complementares (SB5) na mesma tela e utiliza arquitetura MVC.
 
 **Tabelas envolvidas:**
 - SB1 (escrita) - Cadastro de Produtos
 - SB5 (escrita) - Dados Complementares do Produto
 - SBZ (escrita) - Indicadores de Produto por Filial
-- SB2 (leitura) - Saldos por Armazem (consulta F4)
+- SB2 (leitura) - Saldos por Armazém (consulta F4)
 
-**Parametros relevantes:**
-| Parametro | Descricao |
+**Parâmetros relevantes:**
+| Parâmetro | Descrição |
 |-----------|-----------|
 | MV_CADPROD | Define quais cadastros complementares exibir junto ao produto (ex: SB5) |
 | MV_ARQPROD | Habilita uso da SBZ (indicadores por filial) em vez dos campos da SB1 |
 | MV_RASTRO | Ativa rastreabilidade global por lote/sublote |
-| MV_LOCALIZ | Ativa controle de enderecamento de estoque |
+| MV_LOCALIZ | Ativa controle de endereçamento de estoque |
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| MTA010MNU | Adiciona opcoes no menu do browse de Cadastro de Produtos |
-| MA010BUT | Adiciona botoes de usuario na toolbar do Cadastro de Produtos |
-| MT010INC | Complementa gravacao apos inclusao do produto (salva campos/tabelas de usuario) |
-| MT010ALT | Complementa gravacao apos alteracao do produto |
+| MTA010MNU | Adiciona opções no menu do browse de Cadastro de Produtos |
+| MA010BUT | Adiciona botões de usuário na toolbar do Cadastro de Produtos |
+| MT010INC | Complementa gravação após inclusão do produto (salva campos/tabelas de usuário) |
+| MT010ALT | Complementa gravação após alteração do produto |
 | MT010COR | Customiza legenda de cores no browse do Cadastro de Produtos |
-| M010B5CP | Manipula campos de Complemento de Produtos (SB5) na copia de produto |
-| A010INCLOI | Executado na confirmacao da inclusao do produto |
+| M010B5CP | Manipula campos de Complemento de Produtos (SB5) na cópia de produto |
+| A010INCLOI | Executado na confirmação da inclusão do produto |
 
 ---
 
 ### MATA220 - Saldos Iniciais (Controle de Itens do Estoque)
 
-**O que faz:** Permite a implantacao de saldos iniciais de estoque na tabela SD4/SB2. Utilizada para carga inicial do sistema ou para registrar saldos de abertura em novas filiais. Pode incluir saldo inicial para produto, armazem, lote e endereco.
+**O que faz:** Permite a implantação de saldos iniciais de estoque na tabela SD4/SB2. Utilizada para carga inicial do sistema ou para registrar saldos de abertura em novas filiais. Pode incluir saldo inicial para produto, armazém, lote e endereço.
 
 **Tabelas envolvidas:**
 - SD4 (escrita) - Saldos Iniciais
-- SB2 (escrita) - Saldos por Armazem (atualiza saldo)
+- SB2 (escrita) - Saldos por Armazém (atualiza saldo)
 - SB8 (escrita) - Saldos por Lote (quando rastreabilidade ativa)
-- SBF (escrita) - Saldos por Endereco (quando enderecamento ativo)
+- SBF (escrita) - Saldos por Endereço (quando endereçamento ativo)
 - SB1 (leitura) - Cadastro de Produtos
 
-**Parametros relevantes:**
-| Parametro | Descricao |
+**Parâmetros relevantes:**
+| Parâmetro | Descrição |
 |-----------|-----------|
-| MV_ULMES | Data do ultimo fechamento de estoque (mes anterior) |
-| MV_LOCALIZ | Habilita controle por endereco |
+| MV_ULMES | Data do último fechamento de estoque (mês anterior) |
+| MV_LOCALIZ | Habilita controle por endereço |
 | MV_RASTRO | Habilita rastreabilidade por lote/sublote |
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| MATIMP | Alimenta informacoes na rotina de implantacao de saldos em estoque |
-| MT220GRV | Executado apos a gravacao dos saldos iniciais |
+| MATIMP | Alimenta informações na rotina de implantação de saldos em estoque |
+| MT220GRV | Executado após a gravação dos saldos iniciais |
 
 ---
 
-### MATA225 - Acerto de Inventario
+### MATA225 - Acerto de Inventário
 
-**O que faz:** Processa o acerto de inventario comparando a contagem fisica (registrada via MATA220 ou MATA340) com o saldo do sistema (SB2). Gera movimentacoes de ajuste (SD3) para regularizar as diferencas encontradas, atualizando saldos fisicos e financeiros.
+**O que faz:** Processa o acerto de inventário comparando a contagem física (registrada via MATA220 ou MATA340) com o saldo do sistema (SB2). Gera movimentações de ajuste (SD3) para regularizar as diferenças encontradas, atualizando saldos físicos e financeiros.
 
 **Tabelas envolvidas:**
-- SD4 (leitura) - Contagem de Inventario
-- SB2 (leitura/escrita) - Saldos por Armazem (ajusta saldos)
-- SD3 (escrita) - Movimentacoes Internas (gera ajustes)
+- SD4 (leitura) - Contagem de Inventário
+- SB2 (leitura/escrita) - Saldos por Armazém (ajusta saldos)
+- SD3 (escrita) - Movimentações Internas (gera ajustes)
 - SB8 (escrita) - Saldos por Lote (quando rastreabilidade ativa)
-- SBF (escrita) - Saldos por Endereco (quando enderecamento ativo)
+- SBF (escrita) - Saldos por Endereço (quando endereçamento ativo)
 
-**Parametros relevantes:**
-| Parametro | Descricao |
+**Parâmetros relevantes:**
+| Parâmetro | Descrição |
 |-----------|-----------|
-| MV_TMPAD | Tipo de movimentacao padrao para acerto de inventario |
+| MV_TMPAD | Tipo de movimentação padrão para acerto de inventário |
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| MT225COR | Manipula apresentacao de cores no array de itens inventariados |
-| MT340D3 | Manipula dados da SD3 no ajuste de inventario |
+| MT225COR | Manipula apresentação de cores no array de itens inventariados |
+| MT340D3 | Manipula dados da SD3 no ajuste de inventário |
 
 ---
 
-### MATA240 - Movimentacoes Internas (Simples)
+### MATA240 - Movimentações Internas (Simples)
 
-**O que faz:** Registra movimentacoes internas de materiais na forma de requisicoes (saida) ou devolucoes (entrada). Atualiza saldos fisicos e financeiros dos produtos. Cada lancamento movimenta um unico produto. O tipo de movimentacao (TM) define as regras de atualizacao de empenho, custo e contabilizacao.
+**O que faz:** Registra movimentações internas de materiais na forma de requisições (saída) ou devoluções (entrada). Atualiza saldos físicos e financeiros dos produtos. Cada lançamento movimenta um único produto. O tipo de movimentação (TM) define as regras de atualização de empenho, custo e contabilização.
 
 **Tabelas envolvidas:**
-- SD3 (escrita) - Movimentacoes Internas
-- SB2 (escrita) - Saldos por Armazem
+- SD3 (escrita) - Movimentações Internas
+- SB2 (escrita) - Saldos por Armazém
 - SB8 (escrita) - Saldos por Lote
-- SBF (escrita) - Saldos por Endereco
+- SBF (escrita) - Saldos por Endereço
 - SB1 (leitura) - Cadastro de Produtos
 - CTT (leitura) - Centro de Custo
 
-**Parametros relevantes:**
-| Parametro | Descricao |
+**Parâmetros relevantes:**
+| Parâmetro | Descrição |
 |-----------|-----------|
-| MV_TMPAD | Tipo de movimentacao padrao |
-| MV_LOCPROC | Local padrao para processamento |
+| MV_TMPAD | Tipo de movimentação padrão |
+| MV_LOCPROC | Local padrão para processamento |
 | MV_ESTNEG | Permite saldo negativo em estoque (S/N) |
-| MV_CMDBLQV | Bloqueia movimentacao quando produto esta bloqueado |
+| MV_CMDBLQV | Bloqueia movimentação quando produto está bloqueado |
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| MT240DVL | Executado na validacao da movimentacao interna |
-| A240GRAVA | Executado apos a gravacao da movimentacao na SD3 |
-| MT240FIL | Filtro customizado no browse de movimentacoes |
-| MT240INI | Executado na inicializacao da rotina |
-| A240QTDOK | Validacao da quantidade informada |
-| A240EXPLOD | Explosao do 1o nivel da estrutura para produtos indiretos |
+| MT240DVL | Executado na validação da movimentação interna |
+| A240GRAVA | Executado após a gravação da movimentação na SD3 |
+| MT240FIL | Filtro customizado no browse de movimentações |
+| MT240INI | Executado na inicialização da rotina |
+| A240QTDOK | Validação da quantidade informada |
+| A240EXPLOD | Explosão do 1o nível da estrutura para produtos indiretos |
 
-**Nota:** A rotina de Movimentacao Simples (MATA240) foi descontinuada em 04/04/2022 para produtos com modelo 1 item. Recomenda-se migrar para MATA241 (Modelo 2 - multiplos itens).
+**Nota:** A rotina de Movimentação Simples (MATA240) foi descontinuada em 04/04/2022 para produtos com modelo 1 item. Recomenda-se migrar para MATA241 (Modelo 2 - múltiplos itens).
 
 ---
 
-### MATA241 - Movimentacoes Internas (Modelo 2 - Multiplos Itens)
+### MATA241 - Movimentações Internas (Modelo 2 - Múltiplos Itens)
 
-**O que faz:** Versao avancada da MATA240 que permite movimentar multiplos produtos em um unico documento (ate 999 itens). Possui as mesmas regras de negocio, com a vantagem de agrupar movimentacoes com mesma data e documento.
+**O que faz:** Versão avançada da MATA240 que permite movimentar múltiplos produtos em um único documento (até 999 itens). Possui as mesmas regras de negócio, com a vantagem de agrupar movimentações com mesma data e documento.
 
 **Tabelas envolvidas:**
-- SD3 (escrita) - Movimentacoes Internas
-- SB2 (escrita) - Saldos por Armazem
+- SD3 (escrita) - Movimentações Internas
+- SB2 (escrita) - Saldos por Armazém
 - SB8 (escrita) - Saldos por Lote
-- SBF (escrita) - Saldos por Endereco
+- SBF (escrita) - Saldos por Endereço
 - SB1 (leitura) - Cadastro de Produtos
 
-**Parametros relevantes:**
-- Mesmos parametros do MATA240
+**Parâmetros relevantes:**
+- Mesmos parâmetros do MATA240
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
 | MT241FIL | Filtro customizado no browse |
-| MT241INI | Inicializacao da rotina |
-| A241GRAVA | Executado apos gravacao das movimentacoes |
-| A241EXPLOD | Explosao de estrutura para produtos indiretos |
+| MT241INI | Inicialização da rotina |
+| A241GRAVA | Executado após gravação das movimentações |
+| A241EXPLOD | Explosão de estrutura para produtos indiretos |
 
 ---
 
-### MATA261 - Transferencias entre Armazens (Modelo 2)
+### MATA261 - Transferências entre Armazéns (Modelo 2)
 
-**O que faz:** Permite a transferencia de multiplos produtos entre armazens em um unico documento. Movimenta saldo do armazem origem para o armazem destino, valorizado pelo custo medio do produto. Substituiu a MATA260 (descontinuada em 04/04/2022).
+**O que faz:** Permite a transferência de múltiplos produtos entre armazéns em um único documento. Movimenta saldo do armazém origem para o armazém destino, valorizado pelo custo médio do produto. Substituiu a MATA260 (descontinuada em 04/04/2022).
 
 **Tabelas envolvidas:**
-- SD3 (escrita) - Movimentacoes Internas (dois registros: saida do origem, entrada no destino)
-- SB2 (escrita) - Saldos por Armazem (debita origem, credita destino)
+- SD3 (escrita) - Movimentações Internas (dois registros: saída do origem, entrada no destino)
+- SB2 (escrita) - Saldos por Armazém (debita origem, credita destino)
 - SB8 (escrita) - Saldos por Lote
-- SBF (escrita) - Saldos por Endereco
+- SBF (escrita) - Saldos por Endereço
 - SB1 (leitura) - Cadastro de Produtos
 
-**Parametros relevantes:**
-| Parametro | Descricao |
+**Parâmetros relevantes:**
+| Parâmetro | Descrição |
 |-----------|-----------|
 | MV_ESTNEG | Permite saldo negativo (S/N) |
-| MV_LOCALIZ | Habilita controle de enderecamento |
+| MV_LOCALIZ | Habilita controle de endereçamento |
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| MT261FIL | Filtro no browse de transferencias |
-| A261INI | Inicializacao da rotina |
-| A261GRAVA | Pos-gravacao da transferencia |
+| MT261FIL | Filtro no browse de transferências |
+| A261INI | Inicialização da rotina |
+| A261GRAVA | Pós-gravação da transferência |
 
-**Nota:** A transferencia nao pode ser excluida. Para reverter, deve-se usar a opcao de Estorno no menu.
+**Nota:** A transferência não pode ser excluída. Para reverter, deve-se usar a opção de Estorno no menu.
 
 ---
 
-### MATA265 - Enderecamento de Produtos
+### MATA265 - Endereçamento de Produtos
 
-**O que faz:** Realiza o enderecamento (armazenagem) dos materiais recebidos, distribuindo-os nos enderecos fisicos do armazem. O saldo a enderecar e retirado da SB2 (saldo sem endereco) e alocado na SBF (saldo por endereco).
+**O que faz:** Realiza o endereçamento (armazenagem) dos materiais recebidos, distribuindo-os nos endereços físicos do armazém. O saldo a endereçar é retirado da SB2 (saldo sem endereço) é alocado na SBF (saldo por endereço).
 
 **Tabelas envolvidas:**
-- SBF (escrita) - Saldos por Endereco
-- SBE (leitura) - Cadastro de Enderecos
-- SB2 (leitura/escrita) - Saldos por Armazem
+- SBF (escrita) - Saldos por Endereço
+- SBE (leitura) - Cadastro de Endereços
+- SB2 (leitura/escrita) - Saldos por Armazém
 - SDA (escrita) - Saldos a Distribuir
-- SDB (escrita) - Movimentos de Distribuicao
+- SDB (escrita) - Movimentos de Distribuição
 
-**Parametros relevantes:**
-| Parametro | Descricao |
+**Parâmetros relevantes:**
+| Parâmetro | Descrição |
 |-----------|-----------|
-| MV_LOCALIZ | Habilita controle de enderecamento |
-| MV_WMSENPK | Armazenamento prioritario no picking |
-| MV_WMSPKFX | Endereco fixo de picking |
+| MV_LOCALIZ | Habilita controle de endereçamento |
+| MV_WMSENPK | Armazenamento prioritário no picking |
+| MV_WMSPKFX | Endereço fixo de picking |
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| A265QUERY | Manipula query de selecao de enderecos |
-| WMSSERORI | Controle de numero de serie no WMS |
+| A265QUERY | Manipula query de seleção de endereços |
+| WMSSERORI | Controle de número de série no WMS |
 
 ---
 
-### MATA105 - Solicitacao ao Armazem
+### MATA105 - Solicitação ao Armazém
 
-**O que faz:** Permite incluir, alterar e excluir solicitacoes de materiais ao armazem (almoxarifado). Formaliza o pedido interno de materiais para consumo, producao ou manutencao. Suporta rateio por centro de custo.
+**O que faz:** Permite incluir, alterar e excluir solicitações de materiais ao armazém (almoxarifado). Formaliza o pedido interno de materiais para consumo, produção ou manutenção. Suporta rateio por centro de custo.
 
 **Tabelas envolvidas:**
-- SCP (escrita) - Solicitacoes ao Armazem
+- SCP (escrita) - Solicitações ao Armazém
 - SB1 (leitura) - Cadastro de Produtos
-- SB2 (leitura) - Saldos por Armazem (consulta disponibilidade)
+- SB2 (leitura) - Saldos por Armazém (consulta disponibilidade)
 - CTT (leitura) - Centro de Custo
 
-**Parametros relevantes:**
-| Parametro | Descricao |
+**Parâmetros relevantes:**
+| Parâmetro | Descrição |
 |-----------|-----------|
-| MV_TMPAD | Tipo de movimentacao padrao |
+| MV_TMPAD | Tipo de movimentação padrão |
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| MT105FIM | Executado apos gravacao da solicitacao ao armazem |
-| A105GRAVA | Pos-gravacao da solicitacao |
-| MDTA6959 | Permite adicionar novos campos na solicitacao ao armazem |
+| MT105FIM | Executado após gravação da solicitação ao armazém |
+| A105GRAVA | Pós-gravação da solicitação |
+| MDTA6959 | Permite adicionar novos campos na solicitação ao armazém |
 
 ---
 
-### MATA230 - Tipos de Movimentacao (TM)
+### MATA230 - Tipos de Movimentação (TM)
 
-**O que faz:** Cadastro e manutencao dos tipos de movimentacao interna. Cada TM define as regras que serao aplicadas quando utilizada: se atualiza empenho, se transfere para CQ, se libera pedido de venda, se gera contabilizacao, entre outros controles.
+**O que faz:** Cadastro e manutenção dos tipos de movimentação interna. Cada TM define as regras que serão aplicadas quando utilizada: se atualiza empenho, se transfere para CQ, se libera pedido de venda, se gera contabilização, entre outros controles.
 
 **Tabelas envolvidas:**
-- SX5 (escrita) - Tabela Generica (tabela DJ - Tipos de Movimentacao)
+- SX5 (escrita) - Tabela Genérica (tabela DJ - Tipos de Movimentação)
 - SB1 (leitura) - Cadastro de Produtos
 
-**Faixas de codigos:**
+**Faixas de códigos:**
 | Faixa | Tipo |
 |-------|------|
-| 001 a 499 | Entradas (devolucoes, producao, ajustes positivos) |
-| 500 a 998 | Saidas (requisicoes, consumo, ajustes negativos) |
-| 999 | Reservado pelo sistema (transferencias automaticas) |
+| 001 a 499 | Entradas (devoluções, produção, ajustes positivos) |
+| 500 a 998 | Saídas (requisições, consumo, ajustes negativos) |
+| 999 | Reservado pelo sistema (transferências automáticas) |
 
 ---
 
-### MATA330 - Recalculo do Custo Medio
+### MATA330 - Recálculo do Custo Médio
 
-**O que faz:** Recalcula e reordena as movimentacoes de estoque (SD3) para apurar o custo medio correto dos produtos. Gera lancamentos contabeis (CT2) quando contabilizacao on-line esta habilitada. Considera entradas (NF entrada, producao, devolucao) e saidas (NF saida, requisicao, transferencia) para recalcular o custo unitario.
+**O que faz:** Recalcula e reordena as movimentações de estoque (SD3) para apurar o custo médio correto dos produtos. Gera lançamentos contábeis (CT2) quando contabilização on-line está habilitada. Considera entradas (NF entrada, produção, devolução) e saídas (NF saída, requisição, transferência) para recalcular o custo unitário.
 
 **Tabelas envolvidas:**
-- SD3 (leitura/escrita) - Movimentacoes Internas
+- SD3 (leitura/escrita) - Movimentações Internas
 - SD1 (leitura) - Itens de NF Entrada
-- SD2 (leitura) - Itens de NF Saida
-- SB2 (escrita) - Saldos por Armazem (atualiza custos)
+- SD2 (leitura) - Itens de NF Saída
+- SB2 (escrita) - Saldos por Armazém (atualiza custos)
 - SB9 (escrita) - Saldos Consolidados
-- CT2 (escrita) - Lancamentos Contabeis
+- CT2 (escrita) - Lançamentos Contábeis
 
-**Parametros relevantes:**
-| Parametro | Descricao |
+**Parâmetros relevantes:**
+| Parâmetro | Descrição |
 |-----------|-----------|
-| MV_CUSMED | Metodo de custeio (1=Medio, 2=Standard, 3=Ultimo Preco, 4=FIFO) |
-| MV_ULMES | Mes de referencia do fechamento |
+| MV_CUSMED | Método de custeio (1=Médio, 2=Standard, 3=Último Preço, 4=FIFO) |
+| MV_ULMES | Mês de referência do fechamento |
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| MT330FIM | Executado ao finalizar o recalculo |
-| MA330C3 | Utilizado na atualizacao do saldo SB2 (fisico e financeiro) |
+| MT330FIM | Executado ao finalizar o recálculo |
+| MA330C3 | Utilizado na atualização do saldo SB2 (físico e financeiro) |
 
 ---
 
-### MATA390 - Manutencao de Lotes
+### MATA390 - Manutenção de Lotes
 
-**O que faz:** Permite pesquisar, visualizar, incluir e excluir lotes manualmente, alem de alterar a data de validade de lotes existentes. Somente lotes incluidos manualmente podem ser excluidos. Para produtos com controle WMS, apenas alteracao de peso e potencia e permitida.
+**O que faz:** Permite pesquisar, visualizar, incluir e excluir lotes manualmente, além de alterar a data de validade de lotes existentes. Somente lotes incluídos manualmente podem ser excluídos. Para produtos com controle WMS, apenas alteração de peso e potência é permitida.
 
 **Tabelas envolvidas:**
 - SB8 (escrita) - Saldos por Lote
-- SD3 (leitura) - Movimentacoes (rastreabilidade)
+- SD3 (leitura) - Movimentações (rastreabilidade)
 - SB1 (leitura) - Cadastro de Produtos
 
-**Parametros relevantes:**
-| Parametro | Descricao |
+**Parâmetros relevantes:**
+| Parâmetro | Descrição |
 |-----------|-----------|
 | MV_LOTVENC | Permite uso de lote com data de validade vencida (S/N) |
-| MV_VLDLOTE | Validacao de datas de origem do lote |
+| MV_VLDLOTE | Validação de datas de origem do lote |
 | MV_TDATALO | Tipo de data para checagem de lotes vencidos |
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| MT390DTV | Executado apos alterar data de validade - permite validacoes adicionais |
-| A390ZERO | Manutencao de lotes com saldo zero |
+| MT390DTV | Executado após alterar data de validade - permite validações adicionais |
+| A390ZERO | Manutenção de lotes com saldo zero |
 
 ---
 
-## Processos de Negocio
+## Processos de Negócio
 
-### Fluxo Completo de Estoque (Recebimento → Expedicao)
+### Fluxo Completo de Estoque (Recebimento → Expedição)
 
 ```
 ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
@@ -623,63 +623,63 @@ Armazena os registros de contagem de inventario e saldos iniciais de produtos. U
 | Aspecto | Detalhe |
 |---------|---------|
 | **Rotina** | MATA103 (Documento de Entrada) - integrado com Compras |
-| **Tabelas** | SF1/SD1 (NF Entrada), SD3 (movimentacao), SB2 (saldo) |
-| **O que acontece** | Ao classificar o documento de entrada, o sistema gera movimentacao de entrada na SD3, atualiza o saldo fisico e financeiro na SB2 (B2_QATU), e se o produto tem rastreabilidade (B1_RASTRO), gera registro na SB8 com o lote informado. Se o produto tem enderecamento (B1_LOCALIZ), o saldo fica disponivel para enderecamento (SDA). |
-| **Resultado** | Saldo atualizado na SB2, movimentacao registrada na SD3, lote na SB8 (se aplicavel) |
+| **Tabelas** | SF1/SD1 (NF Entrada), SD3 (movimentação), SB2 (saldo) |
+| **O que acontece** | Ao classificar o documento de entrada, o sistema gera movimentação de entrada na SD3, atualiza o saldo físico e financeiro na SB2 (B2_QATU), e se o produto tem rastreabilidade (B1_RASTRO), gera registro na SB8 com o lote informado. Se o produto tem endereçamento (B1_LOCALIZ), o saldo fica disponível para endereçamento (SDA). |
+| **Resultado** | Saldo atualizado na SB2, movimentação registrada na SD3, lote na SB8 (se aplicável) |
 
-#### Passo 2: Armazenagem / Enderecamento
-
-| Aspecto | Detalhe |
-|---------|---------|
-| **Rotina** | MATA265 (Enderecamento de Produtos) |
-| **Tabelas** | SBE (enderecos), SBF (saldos por endereco), SDA (saldos a distribuir), SDB (movimentos de distribuicao) |
-| **O que acontece** | O operador seleciona o material recebido e indica o endereco fisico no armazem (rua, prateleira, nivel). O saldo e transferido da posicao "sem endereco" para o endereco especifico na SBF. Se o armazem opera com WMS, pode haver sugestao automatica de endereco por tipo (picking, armazenagem). |
-| **Resultado** | Material enderecado na SBF com localizacao precisa no armazem |
-
-#### Passo 3: Movimentacao Interna
+#### Passo 2: Armazenagem / Endereçamento
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Rotina** | MATA241 (Movimentacoes Internas Modelo 2) ou MATA261 (Transferencias) |
+| **Rotina** | MATA265 (Endereçamento de Produtos) |
+| **Tabelas** | SBE (endereços), SBF (saldos por endereço), SDA (saldos a distribuir), SDB (movimentos de distribuição) |
+| **O que acontece** | O operador seleciona o material recebido e indica o endereço físico no armazém (rua, prateleira, nível). O saldo é transferido da posição "sem endereço" para o endereço específico na SBF. Se o armazém opera com WMS, pode haver sugestão automática de endereço por tipo (picking, armazenagem). |
+| **Resultado** | Material endereçado na SBF com localização precisa no armazém |
+
+#### Passo 3: Movimentação Interna
+
+| Aspecto | Detalhe |
+|---------|---------|
+| **Rotina** | MATA241 (Movimentações Internas Modelo 2) ou MATA261 (Transferências) |
 | **Tabelas** | SD3 (escrita), SB2 (escrita), SB8 (escrita), SBF (escrita) |
-| **O que acontece** | Requisicoes (saida para consumo/producao), devolucoes (retorno ao armazem) ou transferencias (entre armazens). O tipo de movimentacao (TM) define as regras de atualizacao. O saldo na SB2 e atualizado: decrementado para requisicao, incrementado para devolucao. Para transferencias, debita o armazem origem e credita o destino. |
-| **Resultado** | Movimentacao registrada na SD3, saldos atualizados na SB2/SB8/SBF |
+| **O que acontece** | Requisições (saída para consumo/produção), devoluções (retorno ao armazém) ou transferências (entre armazéns). O tipo de movimentação (TM) define as regras de atualização. O saldo na SB2 é atualizado: decrementado para requisição, incrementado para devolução. Para transferências, debita o armazém origem e credita o destino. |
+| **Resultado** | Movimentação registrada na SD3, saldos atualizados na SB2/SB8/SBF |
 
-#### Passo 4: Inventario Fisico
+#### Passo 4: Inventário Físico
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Rotina** | MATA220 (Saldos Iniciais / Contagem) + MATA225 (Acerto de Inventario) |
+| **Rotina** | MATA220 (Saldos Iniciais / Contagem) + MATA225 (Acerto de Inventário) |
 | **Tabelas** | SD4 (contagem), SB2 (leitura/escrita), SD3 (escrita - ajustes) |
-| **O que acontece** | Processo em 3 etapas: (1) Bloqueio do produto para inventario (B2_SESSION = "I"), impedindo movimentacoes. (2) Digitacao da contagem fisica na SD4. (3) Acerto de inventario (MATA225) que compara contagem com saldo do sistema e gera movimentacoes de ajuste (positivas ou negativas) na SD3 para regularizar diferencas. Permite multiplas contagens (2a, 3a). |
-| **Resultado** | Saldos regularizados com base na contagem fisica, ajustes registrados na SD3 |
+| **O que acontece** | Processo em 3 etapas: (1) Bloqueio do produto para inventário (B2_SESSION = "I"), impedindo movimentações. (2) Digitação da contagem física na SD4. (3) Acerto de inventário (MATA225) que compara contagem com saldo do sistema e gera movimentações de ajuste (positivas ou negativas) na SD3 para regularizar diferenças. Permite múltiplas contagens (2a, 3a). |
+| **Resultado** | Saldos regularizados com base na contagem física, ajustes registrados na SD3 |
 
-#### Passo 5: Recalculo do Custo Medio
+#### Passo 5: Recálculo do Custo Médio
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Rotina** | MATA330 (Recalculo do Custo Medio) |
+| **Rotina** | MATA330 (Recálculo do Custo Médio) |
 | **Tabelas** | SD3 (leitura/escrita), SD1/SD2 (leitura), SB2 (escrita), SB9 (escrita), CT2 (escrita) |
-| **O que acontece** | Reordena cronologicamente todas as movimentacoes do periodo e recalcula o custo medio de cada produto. Gera lancamentos contabeis das diferencas apuradas. Garante que o custo unitario reflita corretamente a media ponderada das entradas. |
-| **Resultado** | Custos unitarios recalculados, saldos financeiros ajustados, lancamentos contabeis gerados |
+| **O que acontece** | Reordena cronologicamente todas as movimentações do período e recalcula o custo médio de cada produto. Gera lançamentos contábeis das diferenças apuradas. Garante que o custo unitário reflita corretamente a média ponderada das entradas. |
+| **Resultado** | Custos unitários recalculados, saldos financeiros ajustados, lançamentos contábeis gerados |
 
-#### Passo 6: Expedicao (Saida de Material)
+#### Passo 6: Expedição (Saída de Material)
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Rotina** | MATA461 (Faturamento / NF Saida) - integrado com Faturamento |
-| **Tabelas** | SF2/SD2 (NF Saida), SD3 (movimentacao), SB2 (saldo) |
-| **O que acontece** | Ao faturar o pedido de venda, o sistema gera movimentacao de saida na SD3, debita o saldo na SB2, e registra o custo de saida conforme metodo de custeio configurado (MV_CUSMED). Se rastreavel, debita o lote na SB8. Se enderecado, debita o endereco na SBF. |
-| **Resultado** | Saldo decrementado na SB2, movimentacao de saida na SD3, NF emitida |
+| **Rotina** | MATA461 (Faturamento / NF Saída) - integrado com Faturamento |
+| **Tabelas** | SF2/SD2 (NF Saída), SD3 (movimentação), SB2 (saldo) |
+| **O que acontece** | Ao faturar o pedido de venda, o sistema gera movimentação de saída na SD3, debita o saldo na SB2, e registra o custo de saída conforme método de custeio configurado (MV_CUSMED). Se rastreável, debita o lote na SB8. Se endereçado, debita o endereço na SBF. |
+| **Resultado** | Saldo decrementado na SB2, movimentação de saída na SD3, NF emitida |
 
-### Fluxo de Inventario
+### Fluxo de Inventário
 
 ```
 Bloqueio para Inventario → Contagem Fisica (1a) → Contagem Fisica (2a) → Digitacao → Acerto → Desbloqueio
      B2_SESSION="I"           SD4 (1a cont.)         SD4 (2a cont.)        MATA220     MATA225    B2_SESSION=""
 ```
 
-### Fluxo de Requisicao de Materiais
+### Fluxo de Requisição de Materiais
 
 ```
 Solicitacao ao Armazem (MATA105/SCP) → Aprovacao → Separacao → Movimentacao Interna (MATA241/SD3) → Atualiza Saldo (SB2)
@@ -687,52 +687,52 @@ Solicitacao ao Armazem (MATA105/SCP) → Aprovacao → Separacao → Movimentaca
 
 ---
 
-## Regras de Negocio
+## Regras de Negócio
 
-### Campos obrigatorios por rotina
+### Campos obrigatórios por rotina
 
 **Cadastro de Produtos (MATA010 - SB1):**
-- B1_COD (Codigo do produto)
-- B1_DESC (Descricao)
+- B1_COD (Código do produto)
+- B1_DESC (Descrição)
 - B1_TIPO (Tipo de produto)
 - B1_UM (Unidade de medida)
-- B1_LOCPAD (Armazem padrao)
+- B1_LOCPAD (Armazém padrão)
 - B1_GRUPO (Grupo de produto)
 
-**Movimentacoes Internas (MATA241 - SD3):**
-- D3_COD (Codigo do produto)
+**Movimentações Internas (MATA241 - SD3):**
+- D3_COD (Código do produto)
 - D3_QUANT (Quantidade)
-- D3_TM (Tipo de movimentacao)
-- D3_LOCAL (Armazem)
-- D3_EMISSAO (Data de emissao)
+- D3_TM (Tipo de movimentação)
+- D3_LOCAL (Armazém)
+- D3_EMISSAO (Data de emissão)
 - D3_CF (Tipo RE/DE)
 
-**Transferencias (MATA261 - SD3):**
-- D3_COD (Codigo do produto)
+**Transferências (MATA261 - SD3):**
+- D3_COD (Código do produto)
 - D3_QUANT (Quantidade)
-- D3_LOCAL (Armazem origem)
-- D3_LOCEST (Armazem destino)
-- D3_EMISSAO (Data de emissao)
+- D3_LOCAL (Armazém origem)
+- D3_LOCEST (Armazém destino)
+- D3_EMISSAO (Data de emissão)
 
-**Inventario (MATA220 - SD4):**
-- D4_COD (Codigo do produto)
-- D4_LOCAL (Armazem)
+**Inventário (MATA220 - SD4):**
+- D4_COD (Código do produto)
+- D4_LOCAL (Armazém)
 - D4_QUANT (Quantidade contada)
 
-### Validacoes principais
+### Validações principais
 
-| Validacao | Descricao |
+| Validação | Descrição |
 |-----------|-----------|
-| Saldo negativo | Por padrao, nao permite saldo negativo em estoque. Controlado pelo parametro `MV_ESTNEG` |
-| Produto bloqueado | Nao permite movimentacao de produto com B1_MSBLQL = "1" (parametro `MV_CMDBLQV`) |
-| Inventario em andamento | Produto com B2_SESSION = "I" nao permite movimentacao ate o desbloqueio |
-| Rastreabilidade | Se B1_RASTRO = "L" ou "S", obriga informar lote/sublote em toda movimentacao |
-| Enderecamento | Se B1_LOCALIZ = "S", movimentacoes exigem endereco valido no SBE |
+| Saldo negativo | Por padrão, não permite saldo negativo em estoque. Controlado pelo parâmetro `MV_ESTNEG` |
+| Produto bloqueado | Não permite movimentação de produto com B1_MSBLQL = "1" (parâmetro `MV_CMDBLQV`) |
+| Inventário em andamento | Produto com B2_SESSION = "I" não permite movimentação até o desbloqueio |
+| Rastreabilidade | Se B1_RASTRO = "L" ou "S", obriga informar lote/sublote em toda movimentação |
+| Endereçamento | Se B1_LOCALIZ = "S", movimentações exigem endereço válido no SBE |
 | Lote vencido | Se `MV_LOTVENC` = "N", impede uso de lotes com data de validade expirada |
-| Tipo de movimentacao | O TM deve existir na tabela DJ (SX5) e ser compativel com o tipo de operacao (entrada/saida) |
-| Armazem valido | O armazem deve existir na tabela NNR (Locais de Estoque) |
-| Produto fantasma | Produtos com B1_FANTASM = "S" nao podem ter saldo em estoque |
-| Acerto de inventario | Nao processa acerto se quantidade inventariada for menor que quantidade empenhada (B2_QEMP) |
+| Tipo de movimentação | O TM deve existir na tabela DJ (SX5) e ser compatível com o tipo de operação (entrada/saída) |
+| Armazém válido | O armazém deve existir na tabela NNR (Locais de Estoque) |
+| Produto fantasma | Produtos com B1_FANTASM = "S" não podem ter saldo em estoque |
+| Acerto de inventário | Não processa acerto se quantidade inventariada for menor que quantidade empenhada (B2_QEMP) |
 
 ### Gatilhos SX7 relevantes
 
@@ -744,80 +744,80 @@ Solicitacao ao Armazem (MATA105/SCP) → Aprovacao → Separacao → Movimentaca
 | D3_COD | D3_CC | SB1->B1_CC | SB1 |
 | D3_LOCAL + D3_COD | D3_CUSTO1 | SB2->B2_CM1 | SB2 |
 | D3_QUANT * D3_CUSTO1 | D3_TOTAL | Calculado | - |
-| B1_COD | B1_DESC | Gatilho de preenchimento automatico | - |
+| B1_COD | B1_DESC | Gatilho de preenchimento automático | - |
 | B1_GRUPO | B1_CONTA | SBM->BM_CONTA | SBM |
 
-### Pontos de entrada mais utilizados no modulo
+### Pontos de entrada mais utilizados no módulo
 
-| Ponto de Entrada | Rotina | Descricao |
+| Ponto de Entrada | Rotina | Descrição |
 |------------------|--------|-----------|
 | MTA010MNU | MATA010 | Customiza menu do Cadastro de Produtos |
-| MA010BUT | MATA010 | Adiciona botoes no Cadastro de Produtos |
-| MT010INC | MATA010 | Pos-inclusao no Cadastro de Produtos |
+| MA010BUT | MATA010 | Adiciona botões no Cadastro de Produtos |
+| MT010INC | MATA010 | Pós-inclusão no Cadastro de Produtos |
 | MT010COR | MATA010 | Legenda de cores no browse de Produtos |
-| MT240DVL | MATA240 | Validacao de movimentacao interna |
-| A240GRAVA | MATA240 | Pos-gravacao de movimentacao interna |
-| MT241FIL | MATA241 | Filtro no browse de Movimentacoes Modelo 2 |
-| MT261FIL | MATA261 | Filtro no browse de Transferencias Modelo 2 |
-| MT225COR | MATA225 | Cores no acerto de inventario |
-| MT340D3 | MATA225 | Manipula SD3 no ajuste de inventario |
-| MT105FIM | MATA105 | Pos-gravacao da Solicitacao ao Armazem |
-| MT330FIM | MATA330 | Pos-recalculo do custo medio |
-| MA330C3 | MATA330 | Atualizacao de saldo SB2 no recalculo |
-| MT390DTV | MATA390 | Validacao de data de validade de lote |
+| MT240DVL | MATA240 | Validação de movimentação interna |
+| A240GRAVA | MATA240 | Pós-gravação de movimentação interna |
+| MT241FIL | MATA241 | Filtro no browse de Movimentações Modelo 2 |
+| MT261FIL | MATA261 | Filtro no browse de Transferências Modelo 2 |
+| MT225COR | MATA225 | Cores no acerto de inventário |
+| MT340D3 | MATA225 | Manipula SD3 no ajuste de inventário |
+| MT105FIM | MATA105 | Pós-gravação da Solicitação ao Armazém |
+| MT330FIM | MATA330 | Pós-recálculo do custo médio |
+| MA330C3 | MATA330 | Atualização de saldo SB2 no recálculo |
+| MT390DTV | MATA390 | Validação de data de validade de lote |
 | MATIMP | MATA220 | Alimenta saldos iniciais |
-| M010B5CP | MATA010 | Manipula SB5 na copia de produto |
+| M010B5CP | MATA010 | Manipula SB5 na cópia de produto |
 
 ---
 
-## Integracoes
+## Integrações
 
 ### Estoque - Compras
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Quando** | Na classificacao do Documento de Entrada (MATA103) |
-| **O que acontece** | O recebimento da NF de compra gera movimentacao de entrada na SD3, atualiza saldo na SB2 (B2_QATU) e registra custo de entrada. O pedido de compra (SC7) tem seu saldo atendido (C7_QUJE) atualizado. Se o produto tem rastreabilidade, gera lote na SB8 com dados do fornecedor |
-| **Tabelas afetadas** | SD3 (movimentacao entrada), SB2 (saldo), SB8 (lote), SC7 (pedido de compra) |
-| **Controles** | TES define se atualiza estoque. Se controle de qualidade ativo, pode direcionar para armazem CQ (MV_CQ) |
+| **Quando** | Na classificação do Documento de Entrada (MATA103) |
+| **O que acontece** | O recebimento da NF de compra gera movimentação de entrada na SD3, atualiza saldo na SB2 (B2_QATU) e registra custo de entrada. O pedido de compra (SC7) tem seu saldo atendido (C7_QUJE) atualizado. Se o produto tem rastreabilidade, gera lote na SB8 com dados do fornecedor |
+| **Tabelas afetadas** | SD3 (movimentação entrada), SB2 (saldo), SB8 (lote), SC7 (pedido de compra) |
+| **Controles** | TES define se atualiza estoque. Se controle de qualidade ativo, pode direcionar para armazém CQ (MV_CQ) |
 
 ### Estoque - Faturamento
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Quando** | Na emissao da NF de saida (MATA461) |
-| **O que acontece** | O faturamento gera movimentacao de saida na SD3, debita saldo na SB2. O custo de saida e calculado conforme metodo de custeio (MV_CUSMED). Se o produto tem rastreabilidade, debita o lote especifico na SB8. O pedido de venda (SC5/SC6) tem saldo atendido atualizado |
-| **Tabelas afetadas** | SD3 (movimentacao saida), SB2 (saldo), SB8 (lote), SD2 (itens NF saida) |
-| **Controles** | TES define se atualiza estoque. Nao permite faturar se saldo insuficiente (a menos que MV_ESTNEG = "S") |
+| **Quando** | Na emissão da NF de saída (MATA461) |
+| **O que acontece** | O faturamento gera movimentação de saída na SD3, debita saldo na SB2. O custo de saída é calculado conforme método de custeio (MV_CUSMED). Se o produto tem rastreabilidade, debita o lote específico na SB8. O pedido de venda (SC5/SC6) tem saldo atendido atualizado |
+| **Tabelas afetadas** | SD3 (movimentação saída), SB2 (saldo), SB8 (lote), SD2 (itens NF saída) |
+| **Controles** | TES define se atualiza estoque. Não permite faturar se saldo insuficiente (a menos que MV_ESTNEG = "S") |
 
-### Estoque - PCP (Producao)
+### Estoque - PCP (Produção)
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Quando** | Na requisicao de materiais para OP e no apontamento de producao |
-| **O que acontece** | Requisicao (MATA241 vinculada a OP): debita materia-prima da SB2 via SD3. Apontamento de producao (MATC010): credita produto acabado na SB2 via SD3. O empenho (B2_QEMP) e atualizado na geracao da OP e decrementado na requisicao |
-| **Tabelas afetadas** | SD3 (movimentacao), SB2 (saldo e empenho), SC2 (ordens de producao) |
-| **Controles** | TM define se debita empenho. Explosao de estrutura (SG1) para requisicao automatica de componentes |
+| **Quando** | Na requisição de materiais para OP e no apontamento de produção |
+| **O que acontece** | Requisição (MATA241 vinculada à OP): debita matéria-prima da SB2 via SD3. Apontamento de produção (MATC010): credita produto acabado na SB2 via SD3. O empenho (B2_QEMP) é atualizado na geração da OP e decrementado na requisição |
+| **Tabelas afetadas** | SD3 (movimentação), SB2 (saldo e empenho), SC2 (ordens de produção) |
+| **Controles** | TM define se debita empenho. Explosão de estrutura (SG1) para requisição automática de componentes |
 
 ### Estoque -> Contabilidade
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Quando** | No recalculo do custo medio (MATA330) e em movimentacoes com contabilizacao on-line |
-| **O que acontece** | Gera lancamentos contabeis na CT2 debitando/creditando contas de estoque, custos, producao e consumo conforme o tipo de movimentacao e o Lancamento Padrao (CT5) configurado na TES ou no TM |
-| **Tabelas afetadas** | CT2 (Lancamentos Contabeis) |
-| **Parametro** | MV_CUSMED - Metodo de custeio |
+| **Quando** | No recálculo do custo médio (MATA330) e em movimentações com contabilização on-line |
+| **O que acontece** | Gera lançamentos contábeis na CT2 debitando/creditando contas de estoque, custos, produção e consumo conforme o tipo de movimentação e o Lançamento Padrão (CT5) configurado na TES ou no TM |
+| **Tabelas afetadas** | CT2 (Lançamentos Contábeis) |
+| **Parâmetro** | MV_CUSMED - Método de custeio |
 
 ### Estoque -> Fiscal
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Quando** | Nas movimentacoes de entrada e saida com NF (via Compras ou Faturamento) |
-| **O que acontece** | Os documentos fiscais (NF entrada/saida) geram escrituracao nos livros fiscais (SFT/SF3). O inventario valorizado (posicao em 31/12) alimenta o Bloco H do SPED Fiscal e o Registro K200 (Estoque Escriturado) e K220 (Outras Movimentacoes Internas) do Bloco K |
+| **Quando** | Nas movimentações de entrada e saída com NF (via Compras ou Faturamento) |
+| **O que acontece** | Os documentos fiscais (NF entrada/saída) geram escrituração nos livros fiscais (SFT/SF3). O inventário valorizado (posição em 31/12) alimenta o Bloco H do SPED Fiscal e o Registro K200 (Estoque Escriturado) e K220 (Outras Movimentações Internas) do Bloco K |
 | **Tabelas afetadas** | SFT (Livros Fiscais), SF3 (Resumo NF) |
-| **Observacao** | O Bloco K do SPED Fiscal exige detalhamento de todas as movimentacoes internas (SD3) e saldos de estoque por produto |
+| **Observação** | O Bloco K do SPED Fiscal exige detalhamento de todas as movimentações internas (SD3) e saldos de estoque por produto |
 
-### Resumo das integracoes do Estoque
+### Resumo das integrações do Estoque
 
 ```
                               SIGAEST - Estoque
@@ -844,38 +844,38 @@ Solicitacao ao Armazem (MATA105/SCP) → Aprovacao → Separacao → Movimentaca
 
 ## Cadastros Auxiliares
 
-| Rotina | Descricao | Tabela |
+| Rotina | Descrição | Tabela |
 |--------|-----------|--------|
 | MATA010 | Cadastro de Produtos | SB1 |
 | MATA180 | Complemento de Produtos | SB5 |
 | MATA018 | Indicadores de Produtos | SBZ |
-| MATA015 | Cadastro de Enderecos | SBE |
-| MATA230 | Tipo de Movimentacao | SX5 (tabela DJ) |
-| MATA390 | Manutencao de Lotes | SB8 |
-| MATA280 | Virada de Saldos (Transferencia de Saldos) | SB2/SB9 |
+| MATA015 | Cadastro de Endereços | SBE |
+| MATA230 | Tipo de Movimentação | SX5 (tabela DJ) |
+| MATA390 | Manutenção de Lotes | SB8 |
+| MATA280 | Virada de Saldos (Transferência de Saldos) | SB2/SB9 |
 | MATA215 | Refaz Acumulados | SB2/SB9 |
-| NNR | Locais de Estoque (Armazens) | NNR |
-| MATA093 | Familia de Produto / Configurador de Produto | SB1 |
+| NNR | Locais de Estoque (Armazéns) | NNR |
+| MATA093 | Família de Produto / Configurador de Produto | SB1 |
 
 ---
 
-## Parametros Globais do Modulo (MV_*)
+## Parâmetros Globais do Módulo (MV_*)
 
-| Parametro | Tipo | Descricao |
+| Parâmetro | Tipo | Descrição |
 |-----------|------|-----------|
-| MV_CUSMED | N | Metodo de custeio: 1=Medio, 2=Standard, 3=Ultimo Preco, 4=FIFO/PEPS |
+| MV_CUSMED | N | Método de custeio: 1=Médio, 2=Standard, 3=Último Preço, 4=FIFO/PEPS |
 | MV_ESTNEG | C | Permite saldo negativo em estoque (S/N) |
 | MV_RASTRO | C | Habilita rastreabilidade global por lote/sublote (S/N) |
-| MV_LOCALIZ | C | Habilita controle de enderecamento/localizacao (S/N) |
+| MV_LOCALIZ | C | Habilita controle de endereçamento/localização (S/N) |
 | MV_ARQPROD | C | Utiliza SBZ (indicadores por filial) em vez da SB1 (S/N) |
 | MV_CADPROD | C | Cadastros complementares exibidos com o produto |
-| MV_TMPAD | C | Tipo de movimentacao padrao |
-| MV_ULMES | D | Data do ultimo fechamento de estoque |
+| MV_TMPAD | C | Tipo de movimentação padrão |
+| MV_ULMES | D | Data do último fechamento de estoque |
 | MV_LOTVENC | C | Permite uso de lote vencido (S/N) |
-| MV_VLDLOTE | C | Validacao de datas de origem do lote |
+| MV_VLDLOTE | C | Validação de datas de origem do lote |
 | MV_TDATALO | C | Tipo de data para checagem de lotes vencidos |
-| MV_CQ | C | Codigo do armazem de Controle de Qualidade |
-| MV_CMDBLQV | C | Bloqueia movimentacao de produto bloqueado (S/N) |
-| MV_LOCPROC | C | Local padrao para processamento |
-| MV_WMSENPK | C | Armazenamento prioritario no picking |
-| MV_WMSPKFX | C | Endereco fixo de picking |
+| MV_CQ | C | Código do armazém de Controle de Qualidade |
+| MV_CMDBLQV | C | Bloqueia movimentação de produto bloqueado (S/N) |
+| MV_LOCPROC | C | Local padrão para processamento |
+| MV_WMSENPK | C | Armazenamento prioritário no picking |
+| MV_WMSPKFX | C | Endereço fixo de picking |
