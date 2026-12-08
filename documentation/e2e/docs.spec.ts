@@ -1,10 +1,24 @@
 import { test, expect } from '@playwright/test';
 
-test('cabeçalho das docs mostra logotipo e versão', async ({ page }) => {
+test('cabeçalho das docs mostra logotipo, versão e links no chrome visível', async ({ page }) => {
   await page.goto('docs/comandos/validate');
-  const header = page.locator('header').first();
-  await expect(header).toContainText('advpl-specialist');
-  await expect(header).toContainText(/v\d+\.\d+\.\d+/);
+  // No desktop o cabeçalho móvel (#nd-subnav) fica oculto; o chrome visível é a barra lateral.
+  const side = page.locator('#nd-sidebar');
+  await expect(side).toBeVisible();
+  await expect(side.getByText('advpl-specialist', { exact: true }).first()).toBeVisible();
+  await expect(side.getByText(/^v\d+\.\d+\.\d+$/)).toBeVisible();
+
+  const home = side.getByRole('link', { name: 'Home', exact: true });
+  await expect(home).toBeVisible();
+  await expect(home).toHaveAttribute('href', /^\/advpl-specialist\/?$/);
+
+  const news = side.getByRole('link', { name: 'Novidades', exact: true });
+  await expect(news).toBeVisible();
+  await expect(news).toHaveAttribute('href', '/advpl-specialist/docs/changelog');
+
+  const stars = side.getByRole('link', { name: /^★ \d+$/ });
+  await expect(stars).toBeVisible();
+  await expect(stars).toHaveAttribute('href', 'https://github.com/thalysjuvenal/advpl-specialist');
 });
 
 test('docs abrem no tema escuro com destaque teal', async ({ page }) => {
