@@ -1,10 +1,30 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
+import { Logo } from '@/components/logo';
+import type { RepoStats } from '@/lib/github-stats';
 
-export function baseOptions(): BaseLayoutProps {
+const GITHUB_URL = 'https://github.com/thalysjuvenal/advpl-specialist';
+
+export function baseOptions(repo?: RepoStats, version?: string): BaseLayoutProps {
   return {
     nav: {
-      title: 'advpl-specialist',
+      title: (
+        <>
+          <Logo />
+          {version ? (
+            <span className="rounded-full border px-1.5 py-0.5 font-mono text-[10px] text-fd-muted-foreground">
+              {`v${version}`}
+            </span>
+          ) : null}
+        </>
+      ),
     },
-    githubUrl: 'https://github.com/thalysjuvenal/advpl-specialist',
+    links: [
+      { text: 'Home', url: '/' },
+      { text: 'Novidades', url: '/docs/changelog' },
+      ...(repo
+        ? [{ text: `★ ${repo.stars}`, url: GITHUB_URL, external: true }]
+        : []),
+    ],
+    githubUrl: GITHUB_URL,
   };
 }
