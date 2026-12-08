@@ -262,3 +262,70 @@ body:has(.home-root) {
   .home-term-line { white-space: pre-wrap; overflow-wrap: anywhere; }
   .home-term-body { height: 340px; font-size: 11px; padding: 14px 14px 16px; }
 }
+
+/* Faixa de impacto */
+.home-statement { background: var(--acc); color: #fff; padding: 120px 40px; overflow: hidden; }
+.home-statement-tag { display: block; font-family: var(--font-jetbrains), ui-monospace, monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; opacity: .7; margin-bottom: 30px; }
+.home-statement h2 { font-family: var(--font-display), sans-serif; font-size: clamp(34px, 6vw, 74px); line-height: .98; letter-spacing: -.05em; font-weight: 700; max-width: 1180px; margin-left: auto; }
+
+/* Como funciona: lista vertical por padrão; horizontal só quando .is-pinned (JS) */
+.home-how { background: var(--paper); padding: 90px 0 60px; }
+.home-how-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; border-top: 3px solid var(--ink); margin: 0 40px; padding-top: 24px; }
+.home-how-head h2 { font-family: var(--font-display), sans-serif; font-size: clamp(36px, 5vw, 64px); line-height: .95; letter-spacing: -.05em; }
+.home-how-head p { max-width: 360px; color: var(--muted); font-size: 14px; }
+.home-how-track { display: flex; flex-direction: column; gap: 48px; padding: 48px 40px; }
+.home-step { display: flex; gap: 24px; align-items: center; }
+.home-step-num { font-family: var(--font-display), sans-serif; font-size: 96px; font-weight: 800; letter-spacing: -.07em; line-height: .8; }
+.home-step h3 { font-family: var(--font-display), sans-serif; font-size: 32px; letter-spacing: -.04em; line-height: 1; margin-bottom: 12px; }
+.home-step p { color: var(--muted); font-size: 17px; line-height: 1.5; max-width: 380px; }
+.home-step code { font-family: var(--font-jetbrains), ui-monospace, monospace; font-variant-ligatures: none; font-size: 13px; background: var(--paper-2); padding: 2px 6px; border-radius: 5px; color: var(--acc); }
+.home-how-progress { display: none; margin: 0 40px; position: relative; height: 40px; }
+.home-how-bar { position: absolute; top: 6px; left: 0; right: 0; height: 1px; background: var(--line); }
+.home-how-fill { position: absolute; top: 6px; left: 0; height: 2px; background: var(--acc); width: 0; }
+.home-how-dots { display: flex; justify-content: space-between; position: relative; font-size: 13px; color: var(--muted); }
+.home-how-dots span::before { content: ''; display: block; width: 11px; height: 11px; border-radius: 50%; border: 1px solid var(--ink); background: var(--paper); margin-bottom: 8px; }
+.home-how-dots span.on { color: var(--ink); }
+.home-how-dots span.on::before { background: var(--acc); border-color: var(--acc); }
+.home-how.is-pinned { padding: 0; }
+.home-how.is-pinned .home-how-pin { height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+.home-how.is-pinned .home-how-track { flex-direction: row; gap: 80px; padding: 60px 40px; width: max-content; will-change: transform; }
+.home-how.is-pinned .home-step { flex: 0 0 min(760px, 80vw); opacity: .3; transition: opacity .4s; }
+.home-how.is-pinned .home-step.on { opacity: 1; }
+.home-how.is-pinned .home-step-num { font-size: 200px; }
+.home-how.is-pinned .home-step h3 { font-size: 44px; }
+.home-how.is-pinned .home-how-progress { display: block; }
+
+/* Capacidades */
+.home-capabilities { padding: 120px 40px; background: var(--paper); }
+.home-sec-head { margin-bottom: 40px; }
+.home-sec-head h2 { font-family: var(--font-display), sans-serif; font-size: clamp(36px, 5vw, 64px); letter-spacing: -.05em; line-height: .95; }
+.home-bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 220px; gap: 14px; }
+.home-card { display: block; border-radius: 22px; padding: 26px; position: relative; overflow: hidden; border: 1px solid var(--line); background: var(--surface); }
+.home-card:focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+.home-card-lbl { display: block; font-family: var(--font-jetbrains), ui-monospace, monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.home-card h3 { font-family: var(--font-display), sans-serif; font-size: 28px; letter-spacing: -.035em; line-height: 1.02; margin: 10px 0 8px; }
+.home-card p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.home-card code { font-family: var(--font-jetbrains), ui-monospace, monospace; font-variant-ligatures: none; font-size: 12px; }
+.home-card.is-big { grid-column: span 2; grid-row: span 2; background: var(--acc); color: #fff; border: 0; }
+.home-card.is-big .home-card-lbl, .home-card.is-big p { color: rgba(255, 255, 255, .75); }
+.home-card.is-big h3 { font-size: clamp(34px, 4vw, 52px); }
+.home-card.is-dark { background: var(--night); color: var(--night-text); border: 0; }
+.home-card.is-dark .home-card-lbl, .home-card.is-dark p { color: var(--night-muted); }
+.home-card.is-wide { grid-column: span 2; }
+.home-mini-code { position: absolute; left: 26px; right: 26px; bottom: 26px; background: rgba(0, 0, 0, .22); border-radius: 12px; padding: 14px 16px; font-family: var(--font-jetbrains), ui-monospace, monospace; font-variant-ligatures: none; font-size: 12.5px; line-height: 1.65; color: #E6FFFA; overflow: hidden; white-space: nowrap; }
+.home-persona { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.home-chip { display: inline-block; font-family: var(--font-jetbrains), ui-monospace, monospace; font-size: 11px; border: 1px solid var(--line); border-radius: 99px; padding: 3px 9px; }
+
+@media (max-width: 1099px) {
+  .home-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(220px, auto); }
+  .home-card.is-big { grid-row: auto; }
+  .home-card.is-big .home-mini-code { position: static; margin-top: 22px; }
+}
+@media (max-width: 639px) {
+  .home-statement, .home-capabilities { padding: 72px 20px; }
+  .home-how-head, .home-how-track { margin-left: 20px; margin-right: 20px; }
+  .home-how-track { padding-left: 0; padding-right: 0; }
+  .home-bento { grid-template-columns: minmax(0, 1fr); }
+  .home-card.is-big, .home-card.is-wide { grid-column: auto; }
+  .home-step { flex-direction: column; align-items: flex-start; gap: 12px; }
+}

@@ -54,6 +54,14 @@ test('topo com título, botões e demo completa no HTML', async ({ page }) => {
   await expect(hero.locator('[aria-label="advpl-specialist"]')).toBeVisible();
 });
 
+test('seções do meio presentes e com links certos', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('[data-section="statement"]')).toContainText('Nada de método inventado');
+  await expect(page.locator('[data-section="how"] h3')).toHaveText(['Peça em português.', 'Gera seguindo o TDN.', 'O lint confere.', 'Volta em Windows-1252.']);
+  await expect(page.locator('[data-section="capabilities"] a')).toHaveCount(9);
+  await expect(page.locator('[data-section="capabilities"] a').first()).toHaveAttribute('href', '/advpl-specialist/docs/comandos/generate');
+});
+
 test.describe('movimento reduzido', () => {
   test.use({ reducedMotion: 'reduce' });
   test('movimento reduzido mostra tudo', async ({ page }) => {
@@ -63,6 +71,10 @@ test.describe('movimento reduzido', () => {
     for (const i of [0, 9, 12]) await expect(lines.nth(i)).toBeVisible();
     await expect(lines.nth(9)).toContainText('ADV003');
     await expect(lines.nth(12)).toContainText('Compile no TDS para validar.');
+    for (const sec of ['statement', 'how', 'capabilities']) {
+      const op = await page.locator(`[data-section="${sec}"] h2, [data-section="${sec}"] p`).first().evaluate(e => getComputedStyle(e).opacity);
+      expect(op).toBe('1');
+    }
   });
 });
 
@@ -71,6 +83,11 @@ test.describe('390px', () => {
   test('sem rolagem horizontal em 390px', async ({ page }) => {
     await page.goto('./');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.locator('[data-section="how"]').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    const tops = await page.locator('[data-section="how"] [data-step]').evaluateAll(els => els.map(e => e.getBoundingClientRect().top + scrollY));
+    for (let i = 1; i < tops.length; i++) expect(tops[i]).toBeGreaterThan(tops[i - 1]);
   });
 });
 
