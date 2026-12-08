@@ -1,29 +1,29 @@
 ---
-title: Modulo de Manutencao de Ativos (MNT)
-description: Documentacao completa do modulo de Manutencao de Ativos (SIGAMNT) do TOTVS Protheus - PCM, ordens de servico, planos preventivos e integracoes
+title: Módulo de Manutenção de Ativos (MNT)
+description: Documentação completa do módulo de Manutenção de Ativos (SIGAMNT) do TOTVS Protheus - PCM, ordens de serviço, planos preventivos e integrações
 ---
 
-# Modulo de Manutencao de Ativos (MNT)
+# Módulo de Manutenção de Ativos (MNT)
 
-## Visao Geral
+## Visão Geral
 
-O modulo de Manutencao de Ativos (SIGAMNT) do TOTVS Protheus e uma solucao completa para o Planejamento e Controle de Manutencao (PCM) de ativos industriais e gestao de frotas. Ele abrange desde o cadastro de bens/equipamentos ate o controle de ordens de servico corretivas, preventivas, preditivas e de lubrificacao, integrando-se diretamente com os modulos de Estoque, Compras, Ativo Fixo, PCP, Financeiro, RH e TMS.
+O módulo de Manutenção de Ativos (SIGAMNT) do TOTVS Protheus é uma solução completa para o Planejamento e Controle de Manutenção (PCM) de ativos industriais e gestão de frotas. Ele abrange desde o cadastro de bens/equipamentos até o controle de ordens de serviço corretivas, preventivas, preditivas e de lubrificação, integrando-se diretamente com os módulos de Estoque, Compras, Ativo Fixo, PCP, Financeiro, RH e TMS.
 
-**Prefixo do modulo:** MNT
+**Prefixo do módulo:** MNT
 **Sigla do ambiente:** SIGAMNT
-**Prefixo das rotinas:** MNTA0xx (cadastros), MNTA1xx (manutencao), MNTA2xx (solicitacoes), MNTA3xx (planos), MNTA4xx (ordens de servico), MNTC8xx (consultas/custos), MNTR6xx (relatorios)
+**Prefixo das rotinas:** MNTA0xx (cadastros), MNTA1xx (manutenção), MNTA2xx (solicitações), MNTA3xx (planos), MNTA4xx (ordens de serviço), MNTC8xx (consultas/custos), MNTR6xx (relatórios)
 
-### Ciclo principal de manutencao
+### Ciclo principal de manutenção
 
 ```
 Cadastro de Bens → Cadastro de Manutencao → Plano Preventivo → Geracao de O.S. → Execucao (Insumos/MDO) → Encerramento → Historico
 ```
 
-O modulo suporta os seguintes tipos de manutencao:
-- **Corretiva:** Reparo imediato apos falha (MNTA420)
-- **Preventiva:** Manutencao programada por tempo ou contador (MNTA410/MNTA330)
-- **Preditiva:** Baseada em monitoramento de condicao
-- **Lubrificacao:** Plano especifico de lubrificacao de equipamentos
+O módulo suporta os seguintes tipos de manutenção:
+- **Corretiva:** Reparo imediato após falha (MNTA420)
+- **Preventiva:** Manutenção programada por tempo ou contador (MNTA410/MNTA330)
+- **Preditiva:** Baseada em monitoramento de condição
+- **Lubrificação:** Plano específico de lubrificação de equipamentos
 
 ---
 
@@ -31,70 +31,70 @@ O modulo suporta os seguintes tipos de manutencao:
 
 ### ST9 - Bens (Ativos/Equipamentos)
 
-Cadastro mestre de bens e equipamentos gerenciados pelo modulo de manutencao. Cada registro representa um ativo fisico que sera alvo de manutencao. Suporta categorias: equipamentos, veiculos, locais e ferramentas.
+Cadastro mestre de bens e equipamentos gerenciados pelo módulo de manutenção. Cada registro representa um ativo físico que será alvo de manutenção. Suporta categorias: equipamentos, veículos, locais e ferramentas.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | T9_FILIAL | C | 2 | Filial |
-| T9_CODBEM | C | 16 | Codigo do bem/ativo |
+| T9_CODBEM | C | 16 | Código do bem/ativo |
 | T9_NOME | C | 40 | Nome do bem |
-| T9_CATBEM | C | 1 | Categoria: 1=Equipamento, 2=Veiculo, 3=Local, 4=Ferramenta |
+| T9_CATBEM | C | 1 | Categoria: 1=Equipamento, 2=Veículo, 3=Local, 4=Ferramenta |
 | T9_STATUS | C | 2 | Status do bem |
-| T9_DESTAT | C | 30 | Descricao do status |
+| T9_DESTAT | C | 30 | Descrição do status |
 | T9_CCUSTO | C | 9 | Centro de custo |
 | T9_NOMCUST | C | 40 | Nome do centro de custo |
 | T9_CENTRAB | C | 6 | Centro de trabalho |
 | T9_NOMTRAB | C | 30 | Nome do centro de trabalho |
-| T9_CODFAMI | C | 6 | Codigo da familia do bem |
-| T9_NOMFAMI | C | 40 | Nome da familia |
+| T9_CODFAMI | C | 6 | Código da família do bem |
+| T9_NOMFAMI | C | 40 | Nome da família |
 | T9_TIPMOD | C | 10 | Tipo/modelo do bem |
-| T9_DESMOD | C | 20 | Descricao do tipo/modelo |
-| T9_FABRICA | C | 6 | Codigo do fabricante |
+| T9_DESMOD | C | 20 | Descrição do tipo/modelo |
+| T9_FABRICA | C | 6 | Código do fabricante |
 | T9_NOMFABR | C | 40 | Nome do fabricante |
-| T9_FORNECE | C | 6 | Codigo do fornecedor |
+| T9_FORNECE | C | 6 | Código do fornecedor |
 | T9_LOJA | C | 2 | Loja do fornecedor |
 | T9_NOMFORN | C | 50 | Nome do fornecedor |
 | T9_MODELO | C | 10 | Modelo do equipamento |
-| T9_SERIE | C | 15 | Numero de serie |
+| T9_SERIE | C | 15 | Número de série |
 | T9_DTCOMPR | D | 8 | Data de compra |
 | T9_VALCPA | N | 12 | Valor de compra |
 | T9_DTGARAN | D | 8 | Data de vencimento da garantia |
 | T9_PRGARAN | N | 6 | Prazo de garantia |
-| T9_UNGARAN | C | 1 | Unidade da garantia: H=Hora, D=Dia, S=Semana, M=Mes, A=Ano, K=Km |
+| T9_UNGARAN | C | 1 | Unidade da garantia: H=Hora, D=Dia, S=Semana, M=Mês, A=Ano, K=Km |
 | T9_ESTRUTU | C | 1 | Possui estrutura (S/N) |
-| T9_TEMCONT | C | 1 | Controle por contador: S=Sim, N=Nao, P=Principal, I=Indireto |
-| T9_TPCONTA | C | 20 | Tipo de contador (Horimetro, Odometro, etc.) |
-| T9_POSCONT | N | 9 | Posicao atual do contador |
+| T9_TEMCONT | C | 1 | Controle por contador: S=Sim, N=Não, P=Principal, I=Indireto |
+| T9_TPCONTA | C | 20 | Tipo de contador (Horímetro, Odômetro, etc.) |
+| T9_POSCONT | N | 9 | Posição atual do contador |
 | T9_CONTACU | N | 12 | Contador acumulado |
-| T9_VARDIA | N | 6 | Variacao media diaria do contador |
+| T9_VARDIA | N | 6 | Variação média diária do contador |
 | T9_LIMICON | N | 9 | Limite do contador (virada) |
-| T9_SITMAN | C | 1 | Situacao para manutencao: A=Ativo, I=Inativo |
-| T9_SITBEM | C | 1 | Situacao do bem: A=Ativo, I=Inativo, T=Transferido |
-| T9_LOCAL | C | 6 | Local fisico |
-| T9_CODIMOB | C | 14 | Codigo do ativo imobilizado (SN1) |
+| T9_SITMAN | C | 1 | Situação para manutenção: A=Ativo, I=Inativo |
+| T9_SITBEM | C | 1 | Situação do bem: A=Ativo, I=Inativo, T=Transferido |
+| T9_LOCAL | C | 6 | Local físico |
+| T9_CODIMOB | C | 14 | Código do ativo imobilizado (SN1) |
 | T9_CHAPA | C | 20 | Chapa do imobilizado |
-| T9_CODESTO | C | 15 | Codigo no estoque (SB1) |
-| T9_LOCPAD | C | 2 | Armazem padrao |
+| T9_CODESTO | C | 15 | Código no estoque (SB1) |
+| T9_LOCPAD | C | 2 | Armazém padrão |
 | T9_CUSTOHO | N | 9 | Custo hora do equipamento |
-| T9_CALENDA | C | 3 | Turno/calendario de trabalho |
-| T9_PRIORID | C | 3 | Prioridade de producao |
-| T9_TERCEIR | C | 1 | Manutencao por terceiro: 1=Sim, 2=Nao |
-| T9_MOVIBEM | C | 1 | Bem movel (S/N) |
-| T9_DTINSTA | D | 8 | Data de instalacao |
+| T9_CALENDA | C | 3 | Turno/calendário de trabalho |
+| T9_PRIORID | C | 3 | Prioridade de produção |
+| T9_TERCEIR | C | 1 | Manutenção por terceiro: 1=Sim, 2=Não |
+| T9_MOVIBEM | C | 1 | Bem móvel (S/N) |
+| T9_DTINSTA | D | 8 | Data de instalação |
 | T9_DTBAIXA | D | 8 | Data de baixa |
 | T9_MTBAIXA | C | 4 | Motivo da baixa |
-| T9_PLACA | C | 8 | Placa do veiculo |
+| T9_PLACA | C | 8 | Placa do veículo |
 | T9_CAPMAX | N | 7 | Capacidade do tanque (litros) |
-| T9_MEDIA | N | 9 | Media de consumo (km/litro) |
-| T9_TIPVEI | C | 2 | Tipo do veiculo |
-| T9_CHASSI | C | 20 | Chassi do veiculo |
+| T9_MEDIA | N | 9 | Média de consumo (km/litro) |
+| T9_TIPVEI | C | 2 | Tipo do veículo |
+| T9_CHASSI | C | 20 | Chassi do veículo |
 | T9_RENAVAM | C | 15 | Renavam |
-| T9_BARCODE | C | 20 | Codigo de barras/QR Code |
-| T9_PARTEDI | C | 1 | Controle de parte diaria: 1=Sim, 2=Nao |
-| T9_LUBRIFI | C | 1 | Controle de abastecimento: 1=Sim, 2=Nao |
-| T9_DESCRIC | M | 10 | Descricao detalhada (memo) |
+| T9_BARCODE | C | 20 | Código de barras/QR Code |
+| T9_PARTEDI | C | 1 | Controle de parte diária: 1=Sim, 2=Não |
+| T9_LUBRIFI | C | 1 | Controle de abastecimento: 1=Sim, 2=Não |
+| T9_DESCRIC | M | 10 | Descrição detalhada (memo) |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `T9_FILIAL + T9_CODBEM`
 - Ordem 2: `T9_FILIAL + T9_NOME`
 - Ordem 3: `T9_FILIAL + T9_CODFAMI + T9_CODBEM`
@@ -102,301 +102,301 @@ Cadastro mestre de bens e equipamentos gerenciados pelo modulo de manutencao. Ca
 
 ---
 
-### STJ - Ordens de Servico de Manutencao
+### STJ - Ordens de Serviço de Manutenção
 
-Armazena as ordens de servico (O.S.) de manutencao. Cada registro representa uma O.S. associada a um bem, contendo datas planejadas/reais de parada e manutencao, custos apurados e status de execucao.
+Armazena as ordens de serviço (O.S.) de manutenção. Cada registro representa uma O.S. associada a um bem, contendo datas planejadas/reais de parada e manutenção, custos apurados e status de execução.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | TJ_FILIAL | C | 2 | Filial |
-| TJ_ORDEM | C | 6 | Numero da ordem de servico |
-| TJ_PLANO | C | 6 | Codigo do plano de manutencao |
+| TJ_ORDEM | C | 6 | Número da ordem de serviço |
+| TJ_PLANO | C | 6 | Código do plano de manutenção |
 | TJ_TIPOOS | C | 1 | Tipo da O.S.: B=Bem, L=Local |
-| TJ_CODBEM | C | 16 | Codigo do bem/ativo |
+| TJ_CODBEM | C | 16 | Código do bem/ativo |
 | TJ_NOMBEM | C | 40 | Nome do bem |
-| TJ_SERVICO | C | 6 | Codigo do servico de manutencao |
-| TJ_NOMSERV | C | 40 | Nome do servico |
-| TJ_SEQRELA | C | 3 | Sequencia da manutencao |
-| TJ_TIPO | C | 3 | Tipo de manutencao |
-| TJ_NOMTIPO | C | 40 | Nome do tipo de manutencao |
-| TJ_CODAREA | C | 6 | Area de manutencao |
-| TJ_NOMAREA | C | 40 | Nome da area de manutencao |
+| TJ_SERVICO | C | 6 | Código do serviço de manutenção |
+| TJ_NOMSERV | C | 40 | Nome do serviço |
+| TJ_SEQRELA | C | 3 | Sequência da manutenção |
+| TJ_TIPO | C | 3 | Tipo de manutenção |
+| TJ_NOMTIPO | C | 40 | Nome do tipo de manutenção |
+| TJ_CODAREA | C | 6 | Área de manutenção |
+| TJ_NOMAREA | C | 40 | Nome da área de manutenção |
 | TJ_CCUSTO | C | 9 | Centro de custo |
 | TJ_NOMCUST | C | 40 | Nome do centro de custo |
 | TJ_CENTRAB | C | 6 | Centro de trabalho |
 | TJ_NOMTRAB | C | 40 | Nome do centro de trabalho |
-| TJ_PRIORID | C | 3 | Prioridade da manutencao |
-| TJ_SITUACA | C | 1 | Situacao: P=Pendente, C=Cancelada, L=Liberada |
-| TJ_TERMINO | C | 1 | Encerrada: S=Sim, N=Nao |
+| TJ_PRIORID | C | 3 | Prioridade da manutenção |
+| TJ_SITUACA | C | 1 | Situação: P=Pendente, C=Cancelada, L=Liberada |
+| TJ_TERMINO | C | 1 | Encerrada: S=Sim, N=Não |
 | TJ_DTORIGI | D | 8 | Data original da O.S. |
-| TJ_DTPPINI | D | 8 | Data prevista inicio parada |
-| TJ_HOPPINI | C | 5 | Hora prevista inicio parada |
+| TJ_DTPPINI | D | 8 | Data prevista início parada |
+| TJ_HOPPINI | C | 5 | Hora prevista início parada |
 | TJ_DTPPFIM | D | 8 | Data prevista fim parada |
 | TJ_HOPPFIM | C | 5 | Hora prevista fim parada |
-| TJ_DTPRINI | D | 8 | Data real inicio parada |
-| TJ_HOPRINI | C | 5 | Hora real inicio parada |
+| TJ_DTPRINI | D | 8 | Data real início parada |
+| TJ_HOPRINI | C | 5 | Hora real início parada |
 | TJ_DTPRFIM | D | 8 | Data real fim parada |
 | TJ_HOPRFIM | C | 5 | Hora real fim parada |
-| TJ_DTMPINI | D | 8 | Data prevista inicio manutencao |
-| TJ_HOMPINI | C | 5 | Hora prevista inicio manutencao |
-| TJ_DTMPFIM | D | 8 | Data prevista fim manutencao |
-| TJ_HOMPFIM | C | 5 | Hora prevista fim manutencao |
-| TJ_DTMRINI | D | 8 | Data real inicio manutencao |
-| TJ_HOMRINI | C | 5 | Hora real inicio manutencao |
-| TJ_DTMRFIM | D | 8 | Data real fim manutencao |
-| TJ_HOMRFIM | C | 5 | Hora real fim manutencao |
-| TJ_CUSTMDO | N | 14,2 | Custo total de mao de obra |
-| TJ_CUSTMAT | N | 14,2 | Custo de material de reposicao |
+| TJ_DTMPINI | D | 8 | Data prevista início manutenção |
+| TJ_HOMPINI | C | 5 | Hora prevista início manutenção |
+| TJ_DTMPFIM | D | 8 | Data prevista fim manutenção |
+| TJ_HOMPFIM | C | 5 | Hora prevista fim manutenção |
+| TJ_DTMRINI | D | 8 | Data real início manutenção |
+| TJ_HOMRINI | C | 5 | Hora real início manutenção |
+| TJ_DTMRFIM | D | 8 | Data real fim manutenção |
+| TJ_HOMRFIM | C | 5 | Hora real fim manutenção |
+| TJ_CUSTMDO | N | 14,2 | Custo total de mão de obra |
+| TJ_CUSTMAT | N | 14,2 | Custo de material de reposição |
 | TJ_CUSTMAA | N | 14,2 | Custo de material de apoio |
-| TJ_CUSTMAS | N | 14,2 | Custo de material de substituicao |
-| TJ_CUSTTER | N | 14,2 | Custo de servico terceirizado |
+| TJ_CUSTMAS | N | 14,2 | Custo de material de substituição |
+| TJ_CUSTTER | N | 14,2 | Custo de serviço terceirizado |
 | TJ_CUSTFER | N | 9,2 | Custo de ferramentas |
-| TJ_POSCONT | N | 9 | Posicao do contador no encerramento |
-| TJ_CONTINI | N | 9 | Posicao do contador na abertura |
-| TJ_CONTFIM | N | 9 | Posicao do contador no fechamento |
-| TJ_DTULTMA | D | 8 | Data da ultima manutencao |
-| TJ_COULTMA | N | 12 | Posicao do contador na ultima manutencao |
-| TJ_SOLICI | C | 6 | Numero da solicitacao de servico origem |
-| TJ_ORDEPAI | C | 6 | Numero da O.S. pai |
-| TJ_BEMPAI | C | 16 | Codigo do bem pai |
-| TJ_TERCEIR | C | 1 | Servico terceirizado (S/N) |
-| TJ_STFOLUP | C | 6 | Codigo do status (follow-up) |
-| TJ_DESTFLU | C | 20 | Descricao do status |
-| TJ_IRREGU | C | 3 | Codigo da irregularidade |
+| TJ_POSCONT | N | 9 | Posição do contador no encerramento |
+| TJ_CONTINI | N | 9 | Posição do contador na abertura |
+| TJ_CONTFIM | N | 9 | Posição do contador no fechamento |
+| TJ_DTULTMA | D | 8 | Data da última manutenção |
+| TJ_COULTMA | N | 12 | Posição do contador na última manutenção |
+| TJ_SOLICI | C | 6 | Número da solicitação de serviço origem |
+| TJ_ORDEPAI | C | 6 | Número da O.S. pai |
+| TJ_BEMPAI | C | 16 | Código do bem pai |
+| TJ_TERCEIR | C | 1 | Serviço terceirizado (S/N) |
+| TJ_STFOLUP | C | 6 | Código do status (follow-up) |
+| TJ_DESTFLU | C | 20 | Descrição do status |
+| TJ_IRREGU | C | 3 | Código da irregularidade |
 | TJ_NIRREGU | C | 40 | Nome da irregularidade |
 | TJ_VALATF | C | 1 | Transferido para Ativo Fixo |
-| TJ_LUBRIFI | C | 1 | Plano de lubrificacao |
-| TJ_USUARIO | C | 25 | Usuario responsavel |
-| TJ_USUAINI | C | 25 | Usuario na abertura |
-| TJ_USUAFIM | C | 25 | Usuario no encerramento |
-| TJ_QTDREP | N | 9 | Quantidade de reprogramacoes |
-| TJ_MOTREPR | C | 4 | Motivo da reprogramacao |
+| TJ_LUBRIFI | C | 1 | Plano de lubrificação |
+| TJ_USUARIO | C | 25 | Usuário responsável |
+| TJ_USUAINI | C | 25 | Usuário na abertura |
+| TJ_USUAFIM | C | 25 | Usuário no encerramento |
+| TJ_QTDREP | N | 9 | Quantidade de reprogramações |
+| TJ_MOTREPR | C | 4 | Motivo da reprogramação |
 | TJ_FATURA | C | 1 | Status de faturamento |
-| TJ_APROPRI | C | 1 | Status de apropriacao |
-| TJ_PROJETO | C | 22 | Numero do projeto |
-| TJ_OBSERVA | M | 10 | Observacoes (memo) |
+| TJ_APROPRI | C | 1 | Status de apropriação |
+| TJ_PROJETO | C | 22 | Número do projeto |
+| TJ_OBSERVA | M | 10 | Observações (memo) |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `TJ_FILIAL + TJ_ORDEM`
 - Ordem 2: `TJ_FILIAL + TJ_CODBEM + TJ_ORDEM`
 - Ordem 3: `TJ_FILIAL + TJ_PLANO + TJ_ORDEM`
-- Chave unica: `TJ_FILIAL + TJ_ORDEM + TJ_PLANO + TJ_TIPOOS + TJ_CODBEM + TJ_SERVICO + TJ_SEQRELA`
+- Chave única: `TJ_FILIAL + TJ_ORDEM + TJ_PLANO + TJ_TIPOOS + TJ_CODBEM + TJ_SERVICO + TJ_SEQRELA`
 
 ---
 
-### TQB - Solicitacoes de Servico
+### TQB - Solicitações de Serviço
 
-Armazena as solicitacoes de servico (S.S.) de manutencao. E o ponto de partida para registrar a necessidade de reparo ou melhoria em um ativo, antes da abertura formal de uma Ordem de Servico.
+Armazena as solicitações de serviço (S.S.) de manutenção. É o ponto de partida para registrar a necessidade de reparo ou melhoria em um ativo, antes da abertura formal de uma Ordem de Serviço.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | TQB_FILIAL | C | 2 | Filial |
-| TQB_SOLICI | C | 6 | Numero da solicitacao de servico |
+| TQB_SOLICI | C | 6 | Número da solicitação de serviço |
 | TQB_TIPOSS | C | 1 | Tipo: B=Bem, L=Local |
-| TQB_CODBEM | C | 16 | Codigo do bem/local |
+| TQB_CODBEM | C | 16 | Código do bem/local |
 | TQB_NOMBEM | C | 40 | Nome do bem/local |
 | TQB_CCUSTO | C | 9 | Centro de custo |
 | TQB_NOMCUS | C | 40 | Nome do centro de custo |
 | TQB_CENTRA | C | 6 | Centro de trabalho |
 | TQB_NOMCTR | C | 30 | Nome do centro de trabalho |
-| TQB_LOCALI | C | 6 | Localizacao |
-| TQB_NOMLOC | C | 20 | Nome da localizacao |
+| TQB_LOCALI | C | 6 | Localização |
+| TQB_NOMLOC | C | 20 | Nome da localização |
 | TQB_DTABER | D | 8 | Data de abertura |
 | TQB_HOABER | C | 5 | Hora de abertura |
 | TQB_USUARI | C | 30 | Nome do solicitante |
-| TQB_CDSOLI | C | 6 | Codigo do solicitante |
+| TQB_CDSOLI | C | 6 | Código do solicitante |
 | TQB_NMSOLI | C | 40 | Nome do solicitante |
 | TQB_EMSOLI | C | 50 | E-mail do solicitante |
 | TQB_RAMAL | C | 10 | Ramal do solicitante |
 | TQB_SOLUCA | C | 1 | Status: P=Pendente, D=Distribuida, F=Fechada, C=Cancelada |
-| TQB_CDSERV | C | 6 | Codigo do tipo de servico |
-| TQB_NMSERV | C | 20 | Nome do tipo de servico |
-| TQB_DESCSS | M | 80 | Descricao do problema/servico |
-| TQB_TPSERV | C | 1 | Tipo da solicitacao: 1=Incidente, 2=Melhoria |
-| TQB_PRIORI | C | 1 | Prioridade: A=Alta, M=Media, B=Baixa |
+| TQB_CDSERV | C | 6 | Código do tipo de serviço |
+| TQB_NMSERV | C | 20 | Nome do tipo de serviço |
+| TQB_DESCSS | M | 80 | Descrição do problema/serviço |
+| TQB_TPSERV | C | 1 | Tipo da solicitação: 1=Incidente, 2=Melhoria |
+| TQB_PRIORI | C | 1 | Prioridade: A=Alta, M=Média, B=Baixa |
 | TQB_CRITIC | N | 8 | Criticidade |
-| TQB_FUNEXE | C | 6 | Codigo do supervisor/aprovador |
+| TQB_FUNEXE | C | 6 | Código do supervisor/aprovador |
 | TQB_NOMFUN | C | 40 | Nome do supervisor |
-| TQB_CDEXEC | C | 25 | Codigo do executor |
+| TQB_CDEXEC | C | 25 | Código do executor |
 | TQB_NMEXEC | C | 20 | Nome do executor |
-| TQB_ORDEM | C | 6 | Numero da O.S. gerada |
+| TQB_ORDEM | C | 6 | Número da O.S. gerada |
 | TQB_DTFECH | D | 8 | Data de fechamento |
 | TQB_HOFECH | C | 5 | Hora de fechamento |
 | TQB_TEMPO | C | 10 | Tempo de atendimento (HHH:MM:SS) |
-| TQB_DESCSO | M | 80 | Descricao da solucao |
-| TQB_POSCON | N | 9 | Posicao do contador 1 |
-| TQB_POSCO2 | N | 9 | Posicao do contador 2 |
-| TQB_PSAP | C | 1 | Avaliacao de pontualidade |
-| TQB_PSAN | C | 1 | Avaliacao do atendimento |
+| TQB_DESCSO | M | 80 | Descrição da solução |
+| TQB_POSCON | N | 9 | Posição do contador 1 |
+| TQB_POSCO2 | N | 9 | Posição do contador 2 |
+| TQB_PSAP | C | 1 | Avaliação de pontualidade |
+| TQB_PSAN | C | 1 | Avaliação do atendimento |
 | TQB_DTCANC | D | 8 | Data de cancelamento |
 | TQB_HRCANC | C | 5 | Hora de cancelamento |
-| TQB_CDCANC | C | 6 | Codigo do motivo de cancelamento |
+| TQB_CDCANC | C | 6 | Código do motivo de cancelamento |
 | TQB_FOTO | C | 200 | Caminho da imagem |
 | TQB_ORIGEM | C | 20 | Rotina de origem |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `TQB_FILIAL + TQB_SOLICI`
 - Ordem 2: `TQB_FILIAL + TQB_CODBEM + TQB_SOLICI`
 - Ordem 3: `TQB_FILIAL + TQB_DTABER + TQB_SOLICI`
 
 ---
 
-### STL - Detalhes da Ordem de Servico (Insumos)
+### STL - Detalhes da Ordem de Serviço (Insumos)
 
-Armazena os insumos (materiais, mao de obra, terceiros e ferramentas) previstos e realizados de cada Ordem de Servico. Cada registro representa um recurso consumido ou planejado.
+Armazena os insumos (materiais, mão de obra, terceiros e ferramentas) previstos e realizados de cada Ordem de Serviço. Cada registro representa um recurso consumido ou planejado.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | TL_FILIAL | C | 2 | Filial |
-| TL_ORDEM | C | 6 | Numero da O.S. |
-| TL_PLANO | C | 6 | Numero do plano |
-| TL_SEQRELA | C | 3 | Sequencia (0=previsto, >0=realizado) |
-| TL_TAREFA | C | 6 | Codigo da tarefa |
+| TL_ORDEM | C | 6 | Número da O.S. |
+| TL_PLANO | C | 6 | Número do plano |
+| TL_SEQRELA | C | 3 | Sequência (0=previsto, >0=realizado) |
+| TL_TAREFA | C | 6 | Código da tarefa |
 | TL_NOMTAR | C | 40 | Nome da tarefa |
-| TL_TIPOREG | C | 1 | Tipo do insumo: P=Mao de obra, M=Material reposicao, F=Ferramenta, T=Terceiro, E=Material apoio |
+| TL_TIPOREG | C | 1 | Tipo do insumo: P=Mão de obra, M=Material reposição, F=Ferramenta, T=Terceiro, E=Material apoio |
 | TL_NOMTREG | C | 11 | Nome do tipo |
-| TL_CODIGO | C | 15 | Codigo do insumo (funcionario/produto/ferramenta) |
+| TL_CODIGO | C | 15 | Código do insumo (funcionário/produto/ferramenta) |
 | TL_NOMCODI | C | 40 | Nome do insumo |
 | TL_QUANTID | N | 9,2 | Quantidade consumida |
 | TL_UNIDADE | C | 2 | Unidade de consumo |
 | TL_CUSTO | N | 14,2 | Custo do recurso |
-| TL_DESTINO | C | 1 | Destino do produto: A=Aplicacao, S=Substituicao, T=Terceiro |
-| TL_DTINICI | D | 8 | Data inicio |
-| TL_HOINICI | C | 5 | Hora inicio |
+| TL_DESTINO | C | 1 | Destino do produto: A=Aplicação, S=Substituição, T=Terceiro |
+| TL_DTINICI | D | 8 | Data início |
+| TL_HOINICI | C | 5 | Hora início |
 | TL_DTFIM | D | 8 | Data fim |
 | TL_HOFIM | C | 5 | Hora fim |
-| TL_LOCAL | C | 2 | Armazem origem |
-| TL_LOTECTL | C | 10 | Lote da peca de reposicao |
+| TL_LOCAL | C | 2 | Armazém origem |
+| TL_LOTECTL | C | 10 | Lote da peça de reposição |
 | TL_NUMLOTE | C | 6 | Sublote |
-| TL_NUMSERI | C | 20 | Numero de serie do produto |
+| TL_NUMSERI | C | 20 | Número de série do produto |
 | TL_ETAPA | C | 6 | Etapa de consumo |
 | TL_NOMETAP | C | 20 | Nome da etapa |
 | TL_GARANTI | C | 1 | Em garantia (S/N) |
-| TL_NUMSC | C | 6 | Numero da solicitacao de compra |
-| TL_ITEMSC | C | 4 | Item da solicitacao de compra |
-| TL_NUMSA | C | 6 | Numero da solicitacao de armazem |
-| TL_ITEMSA | C | 2 | Item da solicitacao de armazem |
-| TL_NUMSEQ | C | 6 | Sequencia no SD3 |
-| TL_CODBEM | C | 16 | Codigo do bem |
-| TL_SERVICO | C | 6 | Codigo do servico |
+| TL_NUMSC | C | 6 | Número da solicitação de compra |
+| TL_ITEMSC | C | 4 | Item da solicitação de compra |
+| TL_NUMSA | C | 6 | Número da solicitação de armazém |
+| TL_ITEMSA | C | 2 | Item da solicitação de armazém |
+| TL_NUMSEQ | C | 6 | Sequência no SD3 |
+| TL_CODBEM | C | 16 | Código do bem |
+| TL_SERVICO | C | 6 | Código do serviço |
 | TL_PCTHREX | N | 6,2 | Percentual hora extra |
-| TL_PERMDOE | N | 6,2 | Percentual execucao MDO |
-| TL_NOTFIS | C | 9 | Numero da nota fiscal |
-| TL_SERIE | C | 3 | Serie da nota fiscal |
-| TL_FORNEC | C | 6 | Codigo do fornecedor |
+| TL_PERMDOE | N | 6,2 | Percentual execução MDO |
+| TL_NOTFIS | C | 9 | Número da nota fiscal |
+| TL_SERIE | C | 3 | Série da nota fiscal |
+| TL_FORNEC | C | 6 | Código do fornecedor |
 | TL_LOJA | C | 2 | Loja do fornecedor |
-| TL_REPFIM | C | 1 | Relatorio final (S/N) |
+| TL_REPFIM | C | 1 | Relatório final (S/N) |
 | TL_QUANREC | N | 3 | Quantidade de recursos |
-| TL_USACALE | C | 1 | Usa calendario (S/N) |
-| TL_OBSERVA | M | 10 | Observacoes (memo) |
+| TL_USACALE | C | 1 | Usa calendário (S/N) |
+| TL_OBSERVA | M | 10 | Observações (memo) |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `TL_FILIAL + TL_ORDEM + TL_PLANO + TL_SEQRELA + TL_TIPOREG`
 - Ordem 2: `TL_FILIAL + TL_CODIGO + TL_ORDEM`
 
 ---
 
-### STF - Manutencao (Cadastro de Manutencao)
+### STF - Manutenção (Cadastro de Manutenção)
 
-Armazena o cadastro de manutencoes vinculadas a cada bem. Define o que deve ser feito (servico), a periodicidade (tempo ou contador) e os insumos necessarios. E a base para geracao de planos preventivos.
+Armazena o cadastro de manutenções vinculadas a cada bem. Define o que deve ser feito (serviço), a periodicidade (tempo ou contador) e os insumos necessários. É a base para geração de planos preventivos.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | TF_FILIAL | C | 2 | Filial |
-| TF_CODBEM | C | 16 | Codigo do bem |
-| TF_SERVICO | C | 6 | Codigo do servico |
-| TF_SEQRELA | C | 3 | Sequencia da manutencao |
+| TF_CODBEM | C | 16 | Código do bem |
+| TF_SERVICO | C | 6 | Código do serviço |
+| TF_SEQRELA | C | 3 | Sequência da manutenção |
 | TF_TIPACOM | C | 1 | Tipo de acompanhamento: T=Tempo, C=Contador, A=Ambos |
-| TF_PERACOM | N | 3 | Periodo de acompanhamento |
-| TF_UNIACOM | C | 1 | Unidade do periodo: D=Dia, S=Semana, M=Mes |
+| TF_PERACOM | N | 3 | Período de acompanhamento |
+| TF_UNIACOM | C | 1 | Unidade do período: D=Dia, S=Semana, M=Mês |
 | TF_INTCONT | N | 9 | Intervalo por contador |
-| TF_TIPO | C | 3 | Tipo de manutencao |
-| TF_CODAREA | C | 6 | Area de manutencao |
+| TF_TIPO | C | 3 | Tipo de manutenção |
+| TF_CODAREA | C | 6 | Área de manutenção |
 | TF_PRIORID | C | 3 | Prioridade |
 | TF_CENTRAB | C | 6 | Centro de trabalho |
 | TF_CCUSTO | C | 9 | Centro de custo |
-| TF_DTULTMA | D | 8 | Data da ultima manutencao |
-| TF_COULTMA | N | 12 | Contador na ultima manutencao |
-| TF_DTPROXI | D | 8 | Data da proxima manutencao |
-| TF_COPROXI | N | 9 | Contador da proxima manutencao |
+| TF_DTULTMA | D | 8 | Data da última manutenção |
+| TF_COULTMA | N | 12 | Contador na última manutenção |
+| TF_DTPROXI | D | 8 | Data da próxima manutenção |
+| TF_COPROXI | N | 9 | Contador da próxima manutenção |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `TF_FILIAL + TF_CODBEM + TF_SERVICO + TF_SEQRELA`
 
 ---
 
-### STG - Detalhes da Manutencao (Insumos do Cadastro)
+### STG - Detalhes da Manutenção (Insumos do Cadastro)
 
-Armazena os insumos previstos para cada manutencao cadastrada (STF). Sao os materiais, mao de obra, ferramentas e terceiros necessarios para executar a manutencao. Quando a O.S. e gerada, esses insumos sao copiados para a STL.
+Armazena os insumos previstos para cada manutenção cadastrada (STF). São os materiais, mão de obra, ferramentas e terceiros necessários para executar a manutenção. Quando a O.S. é gerada, esses insumos são copiados para a STL.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | TG_FILIAL | C | 2 | Filial |
-| TG_CODBEM | C | 16 | Codigo do bem |
-| TG_SERVICO | C | 6 | Codigo do servico |
-| TG_SEQRELA | C | 3 | Sequencia da manutencao |
-| TG_TAREFA | C | 6 | Codigo da tarefa |
+| TG_CODBEM | C | 16 | Código do bem |
+| TG_SERVICO | C | 6 | Código do serviço |
+| TG_SEQRELA | C | 3 | Sequência da manutenção |
+| TG_TAREFA | C | 6 | Código da tarefa |
 | TG_TIPOREG | C | 1 | Tipo: P=MDO, M=Material, F=Ferramenta, T=Terceiro, E=Apoio |
-| TG_CODIGO | C | 15 | Codigo do insumo |
+| TG_CODIGO | C | 15 | Código do insumo |
 | TG_NOMCODI | C | 40 | Nome do insumo |
 | TG_QUANTID | N | 9,2 | Quantidade prevista |
 | TG_UNIDADE | C | 2 | Unidade |
 | TG_CUSTO | N | 14,2 | Custo estimado |
-| TG_LOCAL | C | 2 | Armazem de origem |
-| TG_FORNECE | C | 6 | Codigo do fornecedor |
+| TG_LOCAL | C | 2 | Armazém de origem |
+| TG_FORNECE | C | 6 | Código do fornecedor |
 | TG_LOJA | C | 2 | Loja do fornecedor |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `TG_FILIAL + TG_CODBEM + TG_SERVICO + TG_SEQRELA + TG_TIPOREG`
 
 ---
 
-### SN1 - Ativo Imobilizado (referencia)
+### SN1 - Ativo Imobilizado (referência)
 
-Cadastro mestre do Ativo Fixo/Imobilizado (modulo SIGAATF), consultado quando ha integracao entre Manutencao de Ativos e Ativo Fixo para controle patrimonial e depreciacao.
+Cadastro mestre do Ativo Fixo/Imobilizado (módulo SIGAATF), consultado quando há integração entre Manutenção de Ativos e Ativo Fixo para controle patrimonial e depreciação.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | N1_FILIAL | C | 2 | Filial |
-| N1_CBASE | C | 10 | Codigo base do ativo |
+| N1_CBASE | C | 10 | Código base do ativo |
 | N1_ITEM | C | 4 | Item do ativo |
-| N1_DESCRIC | C | 40 | Descricao sintetica do bem |
+| N1_DESCRIC | C | 40 | Descrição sintética do bem |
 | N1_GRUPO | C | 4 | Grupo do ativo |
-| N1_PATRIM | C | 1 | Classificacao patrimonial |
-| N1_LOCAL | C | 6 | Localizacao do ativo |
-| N1_AQUISIC | D | 8 | Data de aquisicao |
-| N1_VLAQUIS | N | 14,2 | Valor de aquisicao |
+| N1_PATRIM | C | 1 | Classificação patrimonial |
+| N1_LOCAL | C | 6 | Localização do ativo |
+| N1_AQUISIC | D | 8 | Data de aquisição |
+| N1_VLAQUIS | N | 14,2 | Valor de aquisição |
 | N1_QUANTD | N | 11,3 | Quantidade |
-| N1_CHAPA | C | 20 | Chapa de identificacao |
-| N1_NFISCAL | C | 9 | Nota fiscal de aquisicao |
-| N1_NSERIE | C | 3 | Serie da nota fiscal |
+| N1_CHAPA | C | 20 | Chapa de identificação |
+| N1_NFISCAL | C | 9 | Nota fiscal de aquisição |
+| N1_NSERIE | C | 3 | Série da nota fiscal |
 | N1_STATUS | C | 1 | Status do ativo |
 | N1_BAIXA | D | 8 | Data de baixa |
-| N1_TPDEPR | C | 1 | Tipo de depreciacao |
-| N1_CONSAB | C | 1 | Metodo de depreciacao |
+| N1_TPDEPR | C | 1 | Tipo de depreciação |
+| N1_CONSAB | C | 1 | Método de depreciação |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `N1_FILIAL + N1_CBASE + N1_ITEM`
 - Ordem 2: `N1_FILIAL + N1_CHAPA`
 
 ---
 
-### SN3 - Movimentacoes do Ativo Imobilizado (referencia)
+### SN3 - Movimentações do Ativo Imobilizado (referência)
 
-Registra as movimentacoes do ativo fixo: depreciacao, amortizacao, correcao monetaria, baixa, transferencia, reavaliacao. Gerada automaticamente pelos processos de calculo de depreciacao (ATFA050).
+Registra as movimentações do ativo fixo: depreciação, amortização, correção monetária, baixa, transferência, reavaliação. Gerada automaticamente pelos processos de cálculo de depreciação (ATFA050).
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | N3_FILIAL | C | 2 | Filial |
-| N3_CBASE | C | 10 | Codigo base do ativo |
+| N3_CBASE | C | 10 | Código base do ativo |
 | N3_ITEM | C | 4 | Item do ativo |
-| N3_TIPO | C | 2 | Tipo de movimentacao: 01=Aquisicao, 02=Depreciacao, 03=Baixa, etc. |
-| N3_DATA | D | 8 | Data da movimentacao |
+| N3_TIPO | C | 2 | Tipo de movimentação: 01=Aquisição, 02=Depreciação, 03=Baixa, etc. |
+| N3_DATA | D | 8 | Data da movimentação |
 | N3_VORIG1 | N | 14,2 | Valor original (moeda 1) |
-| N3_VRDACM1 | N | 14,2 | Depreciacao acumulada (moeda 1) |
-| N3_PERDEPR | N | 6,4 | Percentual de depreciacao |
+| N3_VRDACM1 | N | 14,2 | Depreciação acumulada (moeda 1) |
+| N3_PERDEPR | N | 6,4 | Percentual de depreciação |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `N3_FILIAL + N3_CBASE + N3_ITEM + N3_TIPO + N3_DATA`
 
 ---
@@ -405,172 +405,172 @@ Registra as movimentacoes do ativo fixo: depreciacao, amortizacao, correcao mone
 
 ### MNTA080 - Cadastro de Bens (Ativos)
 
-**O que faz:** Permite incluir, alterar, excluir e visualizar bens/equipamentos no cadastro de ativos para manutencao. E a rotina central para registrar as informacoes tecnicas, de localizacao, contadores, garantia e vinculo com o ativo imobilizado (SN1). Utiliza arquitetura MVC.
+**O que faz:** Permite incluir, alterar, excluir e visualizar bens/equipamentos no cadastro de ativos para manutenção. É a rotina central para registrar as informações técnicas, de localização, contadores, garantia e vínculo com o ativo imobilizado (SN1). Utiliza arquitetura MVC.
 
-**Menu:** Atualizacoes > Controle de Oficina > Ativos > Ativos
+**Menu:** Atualizações > Controle de Oficina > Ativos > Ativos
 
 **Tabelas envolvidas:**
 - ST9 (escrita) - Bens/Ativos
 - STC (leitura/escrita) - Estrutura de Bens (pai-filho)
-- SN1 (leitura) - Ativo Imobilizado (vinculo)
-- SB1 (leitura) - Cadastro de Produtos (vinculo estoque)
+- SN1 (leitura) - Ativo Imobilizado (vínculo)
+- SB1 (leitura) - Cadastro de Produtos (vínculo estoque)
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| MNTA080 | Ponto de entrada padrao MVC - chamado em diversos momentos do ciclo de vida do registro (MODELCOMMITTTS, MODELCOMMITNTTS, MODELPOS, MODELPRE, etc.) |
-| MNTA084 | Ponto de entrada especifico para veiculos |
+| MNTA080 | Ponto de entrada padrão MVC - chamado em diversos momentos do ciclo de vida do registro (MODELCOMMITTTS, MODELCOMMITNTTS, MODELPOS, MODELPRE, etc.) |
+| MNTA084 | Ponto de entrada específico para veículos |
 
 ---
 
-### MNTA120 - Cadastro de Manutencao
+### MNTA120 - Cadastro de Manutenção
 
-**O que faz:** Cadastra e mantem as manutencoes associadas a cada bem. Define o servico a ser executado, a periodicidade (por tempo, por contador ou ambos), os insumos necessarios (materiais, mao de obra, ferramentas, terceiros) e as etapas de execucao. E a base para a geracao de planos preventivos.
+**O que faz:** Cadastra e mantém as manutenções associadas a cada bem. Define o serviço a ser executado, a periodicidade (por tempo, por contador ou ambos), os insumos necessários (materiais, mão de obra, ferramentas, terceiros) e as etapas de execução. É a base para a geração de planos preventivos.
 
-**Menu:** Atualizacoes > Controle de Oficina > Manutencao > Manutencao
+**Menu:** Atualizações > Controle de Oficina > Manutenção > Manutenção
 
 **Tabelas envolvidas:**
-- STF (escrita) - Manutencao (cabecalho)
-- STG (escrita) - Detalhes da Manutencao (insumos previstos)
-- STH (escrita) - Etapas da Manutencao
+- STF (escrita) - Manutenção (cabeçalho)
+- STG (escrita) - Detalhes da Manutenção (insumos previstos)
+- STH (escrita) - Etapas da Manutenção
 - ST9 (leitura) - Bens/Ativos
-- SRA (leitura) - Funcionarios (para mao de obra)
+- SRA (leitura) - Funcionários (para mão de obra)
 - SB1 (leitura) - Produtos (para materiais)
 
 ---
 
-### MNTA280 - Solicitacao de Servico
+### MNTA280 - Solicitação de Serviço
 
-**O que faz:** Permite incluir, distribuir, encerrar e cancelar solicitacoes de servico (S.S.) de manutencao. A S.S. e o registro formal de uma necessidade de reparo, melhoria ou incidente em um ativo. Pode ser aberta por qualquer usuario e, apos distribuicao/aprovacao, pode gerar uma Ordem de Servico (STJ). Suporta integracao com o aplicativo mobile MNT NG.
+**O que faz:** Permite incluir, distribuir, encerrar e cancelar solicitações de serviço (S.S.) de manutenção. A S.S. é o registro formal de uma necessidade de reparo, melhoria ou incidente em um ativo. Pode ser aberta por qualquer usuário e, após distribuição/aprovação, pode gerar uma Ordem de Serviço (STJ). Suporta integração com o aplicativo mobile MNT NG.
 
-**Menu:** Atualizacoes > Controle de Oficina > Solicitacao de Servico > Solicitacao de Servico
+**Menu:** Atualizações > Controle de Oficina > Solicitação de Serviço > Solicitação de Serviço
 
 **Tabelas envolvidas:**
-- TQB (escrita) - Solicitacoes de Servico
+- TQB (escrita) - Solicitações de Serviço
 - ST9 (leitura) - Bens/Ativos
-- STJ (escrita) - Ordens de Servico (quando gera O.S. a partir da S.S.)
+- STJ (escrita) - Ordens de Serviço (quando gera O.S. a partir da S.S.)
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| MNTA280I | Permite adicionar validacoes nos processos de solicitacao de servico |
+| MNTA280I | Permite adicionar validações nos processos de solicitação de serviço |
 
 ---
 
-### MNTA330 - Plano de Manutencao Preventiva (Geracao)
+### MNTA330 - Plano de Manutenção Preventiva (Geração)
 
-**O que faz:** Gera o plano de manutencao preventiva a partir dos cadastros de manutencao (STF). O sistema calcula as datas previstas de execucao com base na periodicidade definida (tempo ou contador) e gera as Ordens de Servico preventivas (STJ) com seus respectivos insumos previstos (STL). O plano pode considerar manutencoes atrasadas.
+**O que faz:** Gera o plano de manutenção preventiva a partir dos cadastros de manutenção (STF). O sistema calcula as datas previstas de execução com base na periodicidade definida (tempo ou contador) e gera as Ordens de Serviço preventivas (STJ) com seus respectivos insumos previstos (STL). O plano pode considerar manutenções atrasadas.
 
-**Menu:** Atualizacoes > Controle de Oficina > Ordem de Servico > Plano de Manutencao
+**Menu:** Atualizações > Controle de Oficina > Ordem de Serviço > Plano de Manutenção
 
 **Tabelas envolvidas:**
-- STF (leitura) - Cadastro de Manutencao (origem)
-- STG (leitura) - Detalhes da Manutencao (insumos modelo)
-- STH (leitura) - Etapas da Manutencao (modelo)
-- STI (escrita) - Plano de Manutencao (cabecalho)
-- STJ (escrita) - Ordens de Servico (geradas)
+- STF (leitura) - Cadastro de Manutenção (origem)
+- STG (leitura) - Detalhes da Manutenção (insumos modelo)
+- STH (leitura) - Etapas da Manutenção (modelo)
+- STI (escrita) - Plano de Manutenção (cabeçalho)
+- STJ (escrita) - Ordens de Serviço (geradas)
 - STL (escrita) - Detalhes da O.S. (insumos copiados de STG)
 - ST9 (leitura) - Bens/Ativos (contador, datas)
 
 ---
 
-### MNTA340 - Confirmacao do Plano de Manutencao
+### MNTA340 - Confirmação do Plano de Manutenção
 
-**O que faz:** Confirma o plano de manutencao preventiva gerado pela MNTA330. Ao confirmar, as Ordens de Servico pendentes do plano sao liberadas para execucao, gerando empenhos e solicitacoes de armazem para os materiais previstos. O sistema verifica saldo disponivel em estoque e gera bloqueios/empenhos de material.
+**O que faz:** Confirma o plano de manutenção preventiva gerado pela MNTA330. Ao confirmar, as Ordens de Serviço pendentes do plano são liberadas para execução, gerando empenhos e solicitações de armazém para os materiais previstos. O sistema verifica saldo disponível em estoque e gera bloqueios/empenhos de material.
 
-**Menu:** Atualizacoes > Controle de Oficina > Ordem de Servico > Confirmacao
+**Menu:** Atualizações > Controle de Oficina > Ordem de Serviço > Confirmação
 
 **Tabelas envolvidas:**
-- STI (leitura/escrita) - Plano de Manutencao
-- STJ (leitura/escrita) - Ordens de Servico (atualiza status)
+- STI (leitura/escrita) - Plano de Manutenção
+- STJ (leitura/escrita) - Ordens de Serviço (atualiza status)
 - STL (leitura) - Detalhes da O.S. (insumos para empenho)
 - SD4 (escrita) - Empenhos de Material
-- SB2 (leitura) - Saldos por Armazem
+- SB2 (leitura) - Saldos por Armazém
 
 ---
 
-### MNTA410 - Ordem de Servico Manual (Preventiva)
+### MNTA410 - Ordem de Serviço Manual (Preventiva)
 
-**O que faz:** Permite incluir manualmente uma Ordem de Servico preventiva, fora do fluxo automatico do Plano de Manutencao (MNTA330/MNTA331). Utilizada quando ha necessidade de executar uma manutencao preventiva avulsa que nao esta no periodo de monitoramento do cadastro de manutencao (MNTA120). As O.S. incluidas por esta rotina sao consideradas do Plano 000001.
+**O que faz:** Permite incluir manualmente uma Ordem de Serviço preventiva, fora do fluxo automático do Plano de Manutenção (MNTA330/MNTA331). Utilizada quando há necessidade de executar uma manutenção preventiva avulsa que não está no período de monitoramento do cadastro de manutenção (MNTA120). As O.S. incluídas por esta rotina são consideradas do Plano 000001.
 
-**Menu:** Atualizacoes > Controle de Oficina > Ordem de Servico > Manual
+**Menu:** Atualizações > Controle de Oficina > Ordem de Serviço > Manual
 
 **Tabelas envolvidas:**
-- STJ (escrita) - Ordens de Servico
+- STJ (escrita) - Ordens de Serviço
 - STL (escrita) - Detalhes da O.S. (insumos)
-- STF (leitura) - Cadastro de Manutencao
-- STG (leitura) - Detalhes da Manutencao
+- STF (leitura) - Cadastro de Manutenção
+- STG (leitura) - Detalhes da Manutenção
 - ST9 (leitura) - Bens/Ativos
 - SD4 (escrita) - Empenhos de Material
-- SB2 (leitura) - Saldos por Armazem
+- SB2 (leitura) - Saldos por Armazém
 
 ---
 
-### MNTA420 - Ordem de Servico Corretiva
+### MNTA420 - Ordem de Serviço Corretiva
 
-**O que faz:** Permite incluir, alterar, executar e encerrar Ordens de Servico corretivas, que sao geradas para atender falhas ou quebras nao previstas. A O.S. corretiva recebe maxima urgencia de atendimento. Permite o apontamento de insumos (mao de obra, materiais, terceiros, ferramentas), registro de etapas executadas, controle de parada do equipamento e encerramento com historico.
+**O que faz:** Permite incluir, alterar, executar e encerrar Ordens de Serviço corretivas, que são geradas para atender falhas ou quebras não previstas. A O.S. corretiva recebe máxima urgência de atendimento. Permite o apontamento de insumos (mão de obra, materiais, terceiros, ferramentas), registro de etapas executadas, controle de parada do equipamento e encerramento com histórico.
 
-**Menu:** Atualizacoes > Controle de Oficina > Ordem de Servico > Corretiva
+**Menu:** Atualizações > Controle de Oficina > Ordem de Serviço > Corretiva
 
 **Tabelas envolvidas:**
-- STJ (escrita) - Ordens de Servico
+- STJ (escrita) - Ordens de Serviço
 - STL (escrita) - Detalhes da O.S. (insumos realizados)
 - ST9 (leitura/escrita) - Bens (atualiza contador, status)
-- SD3 (escrita) - Movimentacoes de Estoque (requisicao de materiais)
-- SB2 (leitura/escrita) - Saldos por Armazem
+- SD3 (escrita) - Movimentações de Estoque (requisição de materiais)
+- SB2 (leitura/escrita) - Saldos por Armazém
 - SD4 (leitura/escrita) - Empenhos de Material
-- SC2 (escrita) - Ordens de Producao (quando gera OP para terceiros)
+- SC2 (escrita) - Ordens de Produção (quando gera OP para terceiros)
 
-**Parametros relevantes:**
-| Parametro | Descricao |
+**Parâmetros relevantes:**
+| Parâmetro | Descrição |
 |-----------|-----------|
-| MV_MNTREQ | Tipo de movimento (SF5) para requisicoes de estoque originadas pelo SIGAMNT |
-| MV_MNTDEV | Tipo de movimento (SF5) para devolucoes de estoque originadas pelo SIGAMNT |
-| MV_PRODMNT | Codigo do produto para gerar Ordem de Producao a partir da O.S. |
-| MV_PRODTER | Codigo do produto para gerar Solicitacao de Armazem para terceiros |
+| MV_MNTREQ | Tipo de movimento (SF5) para requisições de estoque originadas pelo SIGAMNT |
+| MV_MNTDEV | Tipo de movimento (SF5) para devoluções de estoque originadas pelo SIGAMNT |
+| MV_PRODMNT | Código do produto para gerar Ordem de Produção a partir da O.S. |
+| MV_PRODTER | Código do produto para gerar Solicitação de Armazém para terceiros |
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
 | MNTA420A | Inclui/altera campos no browse da O.S. Corretiva |
-| MNTA420B | Recupera posicao e hora de leitura do contador na rotina de O.S. |
-| MNTA420C | Adiciona opcoes ao menu da rotina de O.S. Corretiva |
-| MNTA420D | Validacoes ao incluir, alterar ou excluir O.S. Corretiva |
-| MNTA420E | Validacoes apos incluir insumo previsto na O.S. |
-| MNTA420F | Validacao antes de excluir O.S. Corretiva |
-| MNTA420G | Execucao apos exclusao de O.S. Corretiva |
-| MNTA420X | Validacoes apos insercao de Ordem de Producao |
-| MNTA4106 | Validacoes adicionais no processo de gravacao de O.S. manual |
-| MNT40012 | Execucao na finalizacao de Ordem de Servico |
+| MNTA420B | Recupera posição e hora de leitura do contador na rotina de O.S. |
+| MNTA420C | Adiciona opções ao menu da rotina de O.S. Corretiva |
+| MNTA420D | Validações ao incluir, alterar ou excluir O.S. Corretiva |
+| MNTA420E | Validações após incluir insumo previsto na O.S. |
+| MNTA420F | Validação antes de excluir O.S. Corretiva |
+| MNTA420G | Execução após exclusão de O.S. Corretiva |
+| MNTA420X | Validações após inserção de Ordem de Produção |
+| MNTA4106 | Validações adicionais no processo de gravação de O.S. manual |
+| MNT40012 | Execução na finalização de Ordem de Serviço |
 
 ---
 
-### ATFA010 - Cadastro de Ativo Fixo (referencia - SIGAATF)
+### ATFA010 - Cadastro de Ativo Fixo (referência - SIGAATF)
 
-**O que faz:** Cadastro e manutencao dos bens do ativo imobilizado no modulo Ativo Fixo (SIGAATF). Registra dados contabeis, patrimoniais, de localizacao e depreciacao de cada bem. A integracao com o SIGAMNT se da pelo campo T9_CODIMOB na ST9, que vincula o bem de manutencao ao ativo imobilizado.
+**O que faz:** Cadastro e manutenção dos bens do ativo imobilizado no módulo Ativo Fixo (SIGAATF). Registra dados contábeis, patrimoniais, de localização e depreciação de cada bem. A integração com o SIGAMNT se da pelo campo T9_CODIMOB na ST9, que vincula o bem de manutenção ao ativo imobilizado.
 
-**Menu:** Atualizacoes > Cadastros > Ativos (SIGAATF)
+**Menu:** Atualizações > Cadastros > Ativos (SIGAATF)
 
 **Tabelas envolvidas:**
 - SN1 (escrita) - Ativo Imobilizado
-- SN3 (escrita) - Movimentacoes do Ativo
+- SN3 (escrita) - Movimentações do Ativo
 
 ---
 
-### ATFA012 / ATFA050 - Depreciacao (referencia - SIGAATF)
+### ATFA012 / ATFA050 - Depreciação (referência - SIGAATF)
 
-**O que faz:** ATFA012 exibe e mantem as fichas do ativo com informacoes de depreciacao. ATFA050 executa o calculo mensal de depreciacao, gerando movimentacoes na SN3 e lancamentos contabeis (CT2). A depreciacao pode ser linear, por soma de digitos ou personalizada. Os custos de manutencao podem ser capitalizados (transferidos para o ativo fixo) quando o parametro TJ_VALATF estiver habilitado na O.S.
+**O que faz:** ATFA012 exibe e mantém as fichas do ativo com informações de depreciação. ATFA050 executa o cálculo mensal de depreciação, gerando movimentações na SN3 e lançamentos contábeis (CT2). A depreciação pode ser linear, por soma de dígitos ou personalizada. Os custos de manutenção podem ser capitalizados (transferidos para o ativo fixo) quando o parâmetro TJ_VALATF estiver habilitado na O.S.
 
 **Tabelas envolvidas:**
 - SN1 (leitura/escrita) - Ativo Imobilizado
-- SN3 (escrita) - Movimentacoes do Ativo
-- CT2 (escrita) - Lancamentos Contabeis
+- SN3 (escrita) - Movimentações do Ativo
+- CT2 (escrita) - Lançamentos Contábeis
 
 ---
 
-## Processos de Negocio
+## Processos de Negócio
 
-### Fluxo Completo de Manutencao Preventiva
+### Fluxo Completo de Manutenção Preventiva
 
 ```
 ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
@@ -592,61 +592,61 @@ Registra as movimentacoes do ativo fixo: depreciacao, amortizacao, correcao mone
 |---------|---------|
 | **Rotina** | MNTA080 |
 | **Tabelas** | ST9 (escrita), STC (escrita) |
-| **O que acontece** | O usuario cadastra o bem informando codigo, nome, familia, fabricante, centro de custo, centro de trabalho, dados do contador (tipo, posicao, variacao diaria), dados de garantia, vinculo com ativo imobilizado (SN1) e vinculo com estoque (SB1). Para bens com estrutura hierarquica, define-se a relacao pai-filho na STC. |
-| **Resultado** | Registro na ST9 com todas as informacoes tecnicas e de localizacao do ativo |
+| **O que acontece** | O usuário cadastra o bem informando código, nome, família, fabricante, centro de custo, centro de trabalho, dados do contador (tipo, posição, variação diária), dados de garantia, vínculo com ativo imobilizado (SN1) e vínculo com estoque (SB1). Para bens com estrutura hierárquica, define-se a relação pai-filho na STC. |
+| **Resultado** | Registro na ST9 com todas as informações técnicas e de localização do ativo |
 
-#### Passo 2: Cadastro de Manutencao (MNTA120)
+#### Passo 2: Cadastro de Manutenção (MNTA120)
 
 | Aspecto | Detalhe |
 |---------|---------|
 | **Rotina** | MNTA120 |
 | **Tabelas** | STF (escrita), STG (escrita), STH (escrita) |
-| **O que acontece** | Para cada bem, o usuario cadastra as manutencoes necessarias, definindo: servico, tipo de acompanhamento (tempo, contador ou ambos), periodicidade, tipo de manutencao, area responsavel, prioridade e insumos previstos (materiais, mao de obra, ferramentas, terceiros) na STG. As etapas de execucao sao registradas na STH. |
-| **Resultado** | Registros na STF (manutencao), STG (insumos) e STH (etapas) |
+| **O que acontece** | Para cada bem, o usuário cadastra as manutenções necessárias, definindo: serviço, tipo de acompanhamento (tempo, contador ou ambos), periodicidade, tipo de manutenção, área responsável, prioridade e insumos previstos (materiais, mão de obra, ferramentas, terceiros) na STG. As etapas de execução são registradas na STH. |
+| **Resultado** | Registros na STF (manutenção), STG (insumos) e STH (etapas) |
 
-#### Passo 3: Geracao do Plano Preventivo (MNTA330)
+#### Passo 3: Geração do Plano Preventivo (MNTA330)
 
 | Aspecto | Detalhe |
 |---------|---------|
 | **Rotina** | MNTA330 |
 | **Tabelas** | STF (leitura), STG (leitura), STI (escrita), STJ (escrita), STL (escrita) |
-| **O que acontece** | O sistema varre os cadastros de manutencao (STF) e calcula as datas previstas de execucao com base na periodicidade definida (tempo ou contador) e nas datas/contadores da ultima manutencao. Gera um plano (STI) com as Ordens de Servico (STJ) e seus insumos previstos (STL), que sao copias fieis dos cadastros de manutencao no momento da geracao. |
+| **O que acontece** | O sistema varre os cadastros de manutenção (STF) e calcula as datas previstas de execução com base na periodicidade definida (tempo ou contador) e nas datas/contadores da última manutenção. Gera um plano (STI) com as Ordens de Serviço (STJ) e seus insumos previstos (STL), que são cópias fiéis dos cadastros de manutenção no momento da geração. |
 | **Resultado** | Plano na STI, O.S. na STJ (status Pendente), insumos na STL |
 
-#### Passo 4: Confirmacao do Plano (MNTA340)
+#### Passo 4: Confirmação do Plano (MNTA340)
 
 | Aspecto | Detalhe |
 |---------|---------|
 | **Rotina** | MNTA340 |
 | **Tabelas** | STI (escrita), STJ (escrita), STL (leitura), SD4 (escrita), SB2 (leitura) |
-| **O que acontece** | O responsavel confirma as O.S. do plano. Ao confirmar, o sistema verifica saldo de materiais em estoque (SB2), gera empenhos (SD4) para os materiais previstos e libera as O.S. para execucao (TJ_SITUACA = "L"). |
+| **O que acontece** | O responsável confirma as O.S. do plano. Ao confirmar, o sistema verifica saldo de materiais em estoque (SB2), gera empenhos (SD4) para os materiais previstos e libera as O.S. para execução (TJ_SITUACA = "L"). |
 | **Resultado** | O.S. liberadas, empenhos de material gerados |
 
-#### Passo 5: Execucao e Encerramento da O.S. (MNTA420)
+#### Passo 5: Execução e Encerramento da O.S. (MNTA420)
 
 | Aspecto | Detalhe |
 |---------|---------|
 | **Rotina** | MNTA420 (ou MNTA410 para preventiva manual) |
 | **Tabelas** | STJ (escrita), STL (escrita), ST9 (escrita), SD3 (escrita), SB2 (escrita), SD4 (escrita) |
-| **O que acontece** | O executante registra os insumos realizados (mao de obra, materiais consumidos, servicos terceirizados, ferramentas), as datas/horas reais de inicio e fim da parada e da manutencao, e a posicao do contador no momento do servico. Materiais consumidos geram movimentacao de estoque (SD3) usando o tipo de movimento configurado em MV_MNTREQ. Ao encerrar (TJ_TERMINO = "S"), o sistema atualiza o contador do bem na ST9 e registra a data da ultima manutencao. |
+| **O que acontece** | O executante registra os insumos realizados (mão de obra, materiais consumidos, serviços terceirizados, ferramentas), as datas/horas reais de início e fim da parada e da manutenção, e a posição do contador no momento do serviço. Materiais consumidos geram movimentação de estoque (SD3) usando o tipo de movimento configurado em MV_MNTREQ. Ao encerrar (TJ_TERMINO = "S"), o sistema atualiza o contador do bem na ST9 e registra a data da última manutenção. |
 | **Resultado** | O.S. encerrada, custos apurados (TJ_CUSTMDO, TJ_CUSTMAT, etc.), estoque atualizado, contador do bem atualizado |
 
-#### Passo 6: Historico e Custos (MNTC510/MNTC840)
+#### Passo 6: Histórico e Custos (MNTC510/MNTC840)
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Rotina** | MNTC510 (Historico de O.S.), MNTC840 (Custos por Bem) |
+| **Rotina** | MNTC510 (Histórico de O.S.), MNTC840 (Custos por Bem) |
 | **Tabelas** | STJ (leitura), STL (leitura), ST9 (leitura) |
-| **O que acontece** | Consulta do historico completo de ordens de servico executadas por bem, com detalhamento de custos (mao de obra, materiais, terceiros, ferramentas), tempos de parada e tempos de manutencao. Permite analise de indicadores como MTBF (Mean Time Between Failures) e MTTR (Mean Time To Repair). |
-| **Resultado** | Informacoes gerenciais para tomada de decisao sobre manutencao |
+| **O que acontece** | Consulta do histórico completo de ordens de serviço executadas por bem, com detalhamento de custos (mão de obra, materiais, terceiros, ferramentas), tempos de parada e tempos de manutenção. Permite análise de indicadores como MTBF (Mean Time Between Failures) e MTTR (Mean Time To Repair). |
+| **Resultado** | Informações gerenciais para tomada de decisão sobre manutenção |
 
-### Fluxo de Manutencao Corretiva (Demanda)
+### Fluxo de Manutenção Corretiva (Demanda)
 
 ```
 Solicitacao de Servico (TQB) → Abertura de O.S. Corretiva (STJ) → Execucao (STL/SD3) → Encerramento → Historico
 ```
 
-Quando ocorre uma falha ou quebra inesperada, o usuario registra uma Solicitacao de Servico (MNTA280/TQB). Apos distribuicao e aprovacao, a S.S. pode gerar diretamente uma O.S. Corretiva (MNTA420/STJ), que e executada com maxima prioridade.
+Quando ocorre uma falha ou quebra inesperada, o usuário registra uma Solicitação de Serviço (MNTA280/TQB). Após distribuição e aprovação, a S.S. pode gerar diretamente uma O.S. Corretiva (MNTA420/STJ), que é executada com máxima prioridade.
 
 ### Fluxo Simplificado (Corretiva Direta)
 
@@ -654,155 +654,155 @@ Quando ocorre uma falha ou quebra inesperada, o usuario registra uma Solicitacao
 Abertura de O.S. Corretiva (MNTA420) → Apontamento de Insumos → Encerramento → Historico
 ```
 
-O operador pode abrir diretamente uma O.S. Corretiva sem necessidade de Solicitacao de Servico previa.
+O operador pode abrir diretamente uma O.S. Corretiva sem necessidade de Solicitação de Serviço prévia.
 
 ---
 
-## Regras de Negocio
+## Regras de Negócio
 
-### Campos obrigatorios por rotina
+### Campos obrigatórios por rotina
 
 **Cadastro de Bens (MNTA080 - ST9):**
-- T9_CODBEM (Codigo do bem)
+- T9_CODBEM (Código do bem)
 - T9_NOME (Nome do bem)
 - T9_CATBEM (Categoria do bem)
 - T9_CCUSTO (Centro de custo)
 
-**Cadastro de Manutencao (MNTA120 - STF):**
-- TF_CODBEM (Codigo do bem)
-- TF_SERVICO (Codigo do servico)
+**Cadastro de Manutenção (MNTA120 - STF):**
+- TF_CODBEM (Código do bem)
+- TF_SERVICO (Código do serviço)
 - TF_TIPACOM (Tipo de acompanhamento: T/C/A)
 - TF_PERACOM ou TF_INTCONT (Periodicidade por tempo ou por contador)
 
-**Solicitacao de Servico (MNTA280 - TQB):**
-- TQB_CODBEM (Codigo do bem)
-- TQB_DESCSS (Descricao do problema/servico)
+**Solicitação de Serviço (MNTA280 - TQB):**
+- TQB_CODBEM (Código do bem)
+- TQB_DESCSS (Descrição do problema/serviço)
 - TQB_TPSERV (Tipo: 1=Incidente, 2=Melhoria)
 
-**Ordem de Servico Corretiva (MNTA420 - STJ):**
-- TJ_CODBEM (Codigo do bem)
-- TJ_SERVICO (Codigo do servico)
-- TJ_TIPO (Tipo de manutencao)
-- TJ_CODAREA (Area de manutencao)
+**Ordem de Serviço Corretiva (MNTA420 - STJ):**
+- TJ_CODBEM (Código do bem)
+- TJ_SERVICO (Código do serviço)
+- TJ_TIPO (Tipo de manutenção)
+- TJ_CODAREA (Área de manutenção)
 - TJ_PRIORID (Prioridade)
 
 **Insumos da O.S. (STL):**
-- TL_ORDEM (Numero da O.S.)
+- TL_ORDEM (Número da O.S.)
 - TL_TIPOREG (Tipo do insumo: P/M/F/T/E)
-- TL_CODIGO (Codigo do insumo)
+- TL_CODIGO (Código do insumo)
 - TL_QUANTID (Quantidade)
 
-### Validacoes principais
+### Validações principais
 
-| Validacao | Descricao |
+| Validação | Descrição |
 |-----------|-----------|
-| Bem ativo | Somente bens com T9_SITMAN = "A" (Ativo) podem receber ordens de servico |
-| Contador valido | A posicao informada do contador na O.S. deve ser >= posicao anterior, exceto em caso de virada (T9_VIRADAS) |
-| Saldo de estoque | Ao consumir material na O.S., o sistema verifica saldo disponivel no armazem (SB2). Se nao houver saldo, pode gerar solicitacao de armazem (SA) |
-| Empenho de material | Materiais empenhados (SD4) ficam reservados para a O.S. e nao podem ser consumidos por outra operacao |
-| Encerramento de O.S. | Para encerrar a O.S. (TJ_TERMINO = "S"), todas as datas reais (inicio/fim) devem ser preenchidas |
-| Status da O.S. | O.S. com TJ_SITUACA = "C" (Cancelada) ou TJ_TERMINO = "S" (Encerrada) nao podem ser alteradas |
-| Plano confirmado | Apos confirmacao do plano (MNTA340), alteracoes no cadastro de manutencao (STF) nao sao refletidas nas O.S. ja geradas |
-| Vinculo S.S. -> O.S. | Uma S.S. (TQB) so pode gerar uma O.S.; ao gerar, o campo TQB_ORDEM e preenchido |
-| Tipo de movimento | Requisicoes de estoque usam o tipo de movimento definido em MV_MNTREQ; devolucoes usam MV_MNTDEV |
+| Bem ativo | Somente bens com T9_SITMAN = "A" (Ativo) podem receber ordens de serviço |
+| Contador válido | A posição informada do contador na O.S. deve ser >= posição anterior, exceto em caso de virada (T9_VIRADAS) |
+| Saldo de estoque | Ao consumir material na O.S., o sistema verifica saldo disponível no armazém (SB2). Se não houver saldo, pode gerar solicitação de armazém (SA) |
+| Empenho de material | Materiais empenhados (SD4) ficam reservados para a O.S. e não podem ser consumidos por outra operação |
+| Encerramento de O.S. | Para encerrar a O.S. (TJ_TERMINO = "S"), todas as datas reais (início/fim) devem ser preenchidas |
+| Status da O.S. | O.S. com TJ_SITUACA = "C" (Cancelada) ou TJ_TERMINO = "S" (Encerrada) não podem ser alteradas |
+| Plano confirmado | Após confirmação do plano (MNTA340), alterações no cadastro de manutenção (STF) não são refletidas nas O.S. já geradas |
+| Vínculo S.S. -> O.S. | Uma S.S. (TQB) só pode gerar uma O.S.; ao gerar, o campo TQB_ORDEM é preenchido |
+| Tipo de movimento | Requisições de estoque usam o tipo de movimento definido em MV_MNTREQ; devoluções usam MV_MNTDEV |
 
 ### Gatilhos SX7 relevantes
 
 | Campo origem | Campo destino | Regra | Tabela lookup |
 |-------------|---------------|-------|---------------|
-| T9_CODFAMI | T9_NOMFAMI | Busca nome da familia | Tabela de familias |
+| T9_CODFAMI | T9_NOMFAMI | Busca nome da família | Tabela de famílias |
 | T9_FABRICA | T9_NOMFABR | Busca nome do fabricante | Tabela de fabricantes |
 | T9_CCUSTO | T9_NOMCUST | CTT->CTT_DESC01 | CTT |
 | T9_CENTRAB | T9_NOMTRAB | Busca nome do centro de trabalho | Tabela centros de trabalho |
 | T9_FORNECE | T9_NOMFORN | SA2->A2_NOME | SA2 |
 | TJ_CODBEM | TJ_NOMBEM | ST9->T9_NOME | ST9 |
-| TJ_SERVICO | TJ_NOMSERV | Busca nome do servico | Tabela de servicos |
-| TJ_CODAREA | TJ_NOMAREA | Busca nome da area | Tabela de areas |
+| TJ_SERVICO | TJ_NOMSERV | Busca nome do serviço | Tabela de serviços |
+| TJ_CODAREA | TJ_NOMAREA | Busca nome da área | Tabela de áreas |
 | TJ_CCUSTO | TJ_NOMCUST | CTT->CTT_DESC01 | CTT |
 | TL_CODIGO | TL_NOMCODI | Busca nome do insumo conforme TL_TIPOREG | SRA/SB1/ST9 |
 | TQB_CODBEM | TQB_NOMBEM | ST9->T9_NOME | ST9 |
 
-### Pontos de entrada mais utilizados no modulo
+### Pontos de entrada mais utilizados no módulo
 
-| Ponto de Entrada | Rotina | Descricao |
+| Ponto de Entrada | Rotina | Descrição |
 |------------------|--------|-----------|
-| MNTA080 | MNTA080 | PE padrao MVC no cadastro de bens (MODELCOMMITTTS, MODELPOS, MODELPRE, etc.) |
-| MNTA084 | MNTA084 | PE especifico para cadastro de veiculos |
-| MNTA280I | MNTA280 | Validacoes nos processos de solicitacao de servico |
+| MNTA080 | MNTA080 | PE padrão MVC no cadastro de bens (MODELCOMMITTTS, MODELPOS, MODELPRE, etc.) |
+| MNTA084 | MNTA084 | PE específico para cadastro de veículos |
+| MNTA280I | MNTA280 | Validações nos processos de solicitação de serviço |
 | MNTA420A | MNTA420 | Inclui/altera campos no browse da O.S. Corretiva |
-| MNTA420B | MNTA420 | Recupera posicao e hora do contador na O.S. |
-| MNTA420C | MNTA420 | Adiciona opcoes ao menu da O.S. Corretiva |
-| MNTA420D | MNTA420 | Validacoes ao incluir/alterar/excluir O.S. Corretiva |
-| MNTA420E | MNTA420 | Validacoes apos incluir insumo previsto na O.S. |
-| MNTA420F | MNTA420 | Validacao antes de excluir O.S. Corretiva |
-| MNTA420G | MNTA420 | Execucao apos exclusao de O.S. Corretiva |
-| MNTA420X | MNTA420 | Validacoes apos insercao de Ordem de Producao |
-| MNTA4106 | MNTA410 | Validacoes na gravacao de O.S. manual |
-| MNT40012 | MNTA420 | Execucao na finalizacao de O.S. |
-| MNTC5101 | MNTC510 | Legenda no browse de O.S. do Historico da Manutencao |
+| MNTA420B | MNTA420 | Recupera posição e hora do contador na O.S. |
+| MNTA420C | MNTA420 | Adiciona opções ao menu da O.S. Corretiva |
+| MNTA420D | MNTA420 | Validações ao incluir/alterar/excluir O.S. Corretiva |
+| MNTA420E | MNTA420 | Validações após incluir insumo previsto na O.S. |
+| MNTA420F | MNTA420 | Validação antes de excluir O.S. Corretiva |
+| MNTA420G | MNTA420 | Execução após exclusão de O.S. Corretiva |
+| MNTA420X | MNTA420 | Validações após inserção de Ordem de Produção |
+| MNTA4106 | MNTA410 | Validações na gravação de O.S. manual |
+| MNT40012 | MNTA420 | Execução na finalização de O.S. |
+| MNTC5101 | MNTC510 | Legenda no browse de O.S. do Histórico da Manutenção |
 
 ---
 
-## Integracoes
+## Integrações
 
-### Manutencao → Estoque (SIGAEST)
+### Manutenção → Estoque (SIGAEST)
 
 | Aspecto | Detalhe |
 |---------|---------|
 | **Quando** | No apontamento de insumos do tipo Material (TL_TIPOREG = "M" ou "E") na O.S. (MNTA420) |
-| **O que acontece** | Gera movimentacao de estoque na SD3 (tipo de movimento conforme MV_MNTREQ para requisicoes e MV_MNTDEV para devolucoes). Atualiza saldo do produto no armazem (SB2). Materiais previstos na O.S. geram empenhos (SD4) que reservam o saldo. Quando da confirmacao do plano (MNTA340), solicitacoes de armazem (SA) podem ser geradas automaticamente. |
-| **Tabelas afetadas** | SD3 (movimentacao), SB2 (saldo por armazem), SD4 (empenhos) |
-| **Controles** | Se o material possui controle de lote/serie (B1_RASTRO), exige informacao de lote (TL_LOTECTL) e serie (TL_NUMSERI) no apontamento |
+| **O que acontece** | Gera movimentação de estoque na SD3 (tipo de movimento conforme MV_MNTREQ para requisições e MV_MNTDEV para devoluções). Atualiza saldo do produto no armazém (SB2). Materiais previstos na O.S. geram empenhos (SD4) que reservam o saldo. Quando da confirmação do plano (MNTA340), solicitações de armazém (SA) podem ser geradas automaticamente. |
+| **Tabelas afetadas** | SD3 (movimentação), SB2 (saldo por armazém), SD4 (empenhos) |
+| **Controles** | Se o material possui controle de lote/série (B1_RASTRO), exige informação de lote (TL_LOTECTL) e série (TL_NUMSERI) no apontamento |
 
-### Manutencao → Compras (SIGACOM)
-
-| Aspecto | Detalhe |
-|---------|---------|
-| **Quando** | Quando insumos previstos na O.S. nao possuem saldo em estoque ou quando servicos terceirizados precisam ser contratados |
-| **O que acontece** | Gera Solicitacao de Compra (SC1) para materiais sem saldo disponivel. Para servicos terceirizados (TL_TIPOREG = "T"), pode gerar Solicitacao de Armazem usando o produto definido em MV_PRODTER. A nota fiscal de entrada do fornecedor terceirizado atualiza o custo na O.S. |
-| **Tabelas afetadas** | SC1 (Solicitacao de Compra), SD3 (movimentacao via NF entrada) |
-
-### Manutencao → PCP (SIGAPCP)
+### Manutenção → Compras (SIGACOM)
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Quando** | Na inclusao de O.S. com insumos de terceiros ou quando ha necessidade de producao de pecas |
-| **O que acontece** | Gera Ordem de Producao (SC2) automaticamente, usando o produto definido em MV_PRODMNT. A OP e vinculada a O.S. para rastreamento de custos |
-| **Tabelas afetadas** | SC2 (Ordens de Producao) |
+| **Quando** | Quando insumos previstos na O.S. não possuem saldo em estoque ou quando serviços terceirizados precisam ser contratados |
+| **O que acontece** | Gera Solicitação de Compra (SC1) para materiais sem saldo disponível. Para serviços terceirizados (TL_TIPOREG = "T"), pode gerar Solicitação de Armazém usando o produto definido em MV_PRODTER. A nota fiscal de entrada do fornecedor terceirizado atualiza o custo na O.S. |
+| **Tabelas afetadas** | SC1 (Solicitação de Compra), SD3 (movimentação via NF entrada) |
 
-### Manutencao → Ativo Fixo (SIGAATF)
-
-| Aspecto | Detalhe |
-|---------|---------|
-| **Quando** | No cadastro do bem (T9_CODIMOB vincula ST9 a SN1) e no encerramento de O.S. com capitalizacao (TJ_VALATF) |
-| **O que acontece** | O campo T9_CODIMOB na ST9 vincula o bem de manutencao ao ativo imobilizado (SN1). Quando TJ_VALATF = "S" na O.S., os custos de manutencao sao transferidos/capitalizados para o ativo fixo, incrementando seu valor patrimonial. A depreciacao mensal (ATFA050) calcula o desgaste do ativo ao longo do tempo |
-| **Tabelas afetadas** | SN1 (Ativo Imobilizado), SN3 (Movimentacoes do Ativo), CT2 (Lancamentos Contabeis) |
-
-### Manutencao → Contabilidade (SIGACTB)
+### Manutenção → PCP (SIGAPCP)
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Quando** | No apontamento de custos de manutencao (materiais, mao de obra, terceiros) e na depreciacao do ativo |
-| **O que acontece** | Custos de manutencao sao contabilizados por centro de custo do bem (T9_CCUSTO / TJ_CCUSTO). A depreciacao mensal gera lancamentos contabeis (CT2), debitando despesa de depreciacao e creditando depreciacao acumulada. Custos capitalizados (TJ_VALATF) incrementam o valor do ativo |
-| **Tabelas afetadas** | CT2 (Lancamentos Contabeis) |
+| **Quando** | Na inclusão de O.S. com insumos de terceiros ou quando há necessidade de produção de peças |
+| **O que acontece** | Gera Ordem de Produção (SC2) automaticamente, usando o produto definido em MV_PRODMNT. A OP é vinculada à O.S. para rastreamento de custos |
+| **Tabelas afetadas** | SC2 (Ordens de Produção) |
 
-### Manutencao → RH (SIGAGPE)
-
-| Aspecto | Detalhe |
-|---------|---------|
-| **Quando** | No apontamento de mao de obra na O.S. (TL_TIPOREG = "P") |
-| **O que acontece** | Consulta o cadastro de funcionarios (SRA) para validar o executor. O custo-hora do funcionario e utilizado para calcular o custo de mao de obra da O.S. (TJ_CUSTMDO). Percentuais de hora extra (TL_PCTHREX) sao aplicados quando a manutencao ocorre fora do turno normal |
-| **Tabelas afetadas** | SRA (Funcionarios - leitura) |
-
-### Manutencao → TMS (SIGATMS)
+### Manutenção → Ativo Fixo (SIGAATF)
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Quando** | Para bens do tipo veiculo (T9_CATBEM = "2") com vinculo TMS (T9_CODTMS) |
-| **O que acontece** | Integra com o modulo de Gestao de Transportes para controle de frota. Viagens podem ser bloqueadas quando o veiculo esta em manutencao. Informacoes de odometro/horimetro sao compartilhadas entre os modulos |
+| **Quando** | No cadastro do bem (T9_CODIMOB vincula ST9 a SN1) e no encerramento de O.S. com capitalização (TJ_VALATF) |
+| **O que acontece** | O campo T9_CODIMOB na ST9 vincula o bem de manutenção ao ativo imobilizado (SN1). Quando TJ_VALATF = "S" na O.S., os custos de manutenção são transferidos/capitalizados para o ativo fixo, incrementando seu valor patrimonial. A depreciação mensal (ATFA050) calcula o desgaste do ativo ao longo do tempo |
+| **Tabelas afetadas** | SN1 (Ativo Imobilizado), SN3 (Movimentações do Ativo), CT2 (Lançamentos Contábeis) |
+
+### Manutenção → Contabilidade (SIGACTB)
+
+| Aspecto | Detalhe |
+|---------|---------|
+| **Quando** | No apontamento de custos de manutenção (materiais, mão de obra, terceiros) e na depreciação do ativo |
+| **O que acontece** | Custos de manutenção são contabilizados por centro de custo do bem (T9_CCUSTO / TJ_CCUSTO). A depreciação mensal gera lançamentos contábeis (CT2), debitando despesa de depreciação e creditando depreciação acumulada. Custos capitalizados (TJ_VALATF) incrementam o valor do ativo |
+| **Tabelas afetadas** | CT2 (Lançamentos Contábeis) |
+
+### Manutenção → RH (SIGAGPE)
+
+| Aspecto | Detalhe |
+|---------|---------|
+| **Quando** | No apontamento de mão de obra na O.S. (TL_TIPOREG = "P") |
+| **O que acontece** | Consulta o cadastro de funcionários (SRA) para validar o executor. O custo-hora do funcionário é utilizado para calcular o custo de mão de obra da O.S. (TJ_CUSTMDO). Percentuais de hora extra (TL_PCTHREX) são aplicados quando a manutenção ocorre fora do turno normal |
+| **Tabelas afetadas** | SRA (Funcionários - leitura) |
+
+### Manutenção → TMS (SIGATMS)
+
+| Aspecto | Detalhe |
+|---------|---------|
+| **Quando** | Para bens do tipo veículo (T9_CATBEM = "2") com vínculo TMS (T9_CODTMS) |
+| **O que acontece** | Integra com o módulo de Gestão de Transportes para controle de frota. Viagens podem ser bloqueadas quando o veículo está em manutenção. Informações de odômetro/horímetro são compartilhadas entre os módulos |
 | **Tabelas afetadas** | Tabelas do SIGATMS |
 
-### Resumo das integracoes na Ordem de Servico
+### Resumo das integrações na Ordem de Serviço
 
 ```
                           MNTA420 - Ordem de Servico
@@ -824,17 +824,17 @@ O operador pode abrir diretamente uma O.S. Corretiva sem necessidade de Solicita
 
 ## Cadastros Auxiliares
 
-| Rotina | Descricao | Tabela |
+| Rotina | Descrição | Tabela |
 |--------|-----------|--------|
-| MNTA010 | Especialidades de Manutencao | Tabela de especialidades |
-| MNTA020 | Funcionarios de Manutencao | Vinculo funcionario-especialidade |
-| MNTA030 | Areas de Manutencao | Tabela de areas |
-| MNTA040 | Servicos de Manutencao | Tabela de servicos |
-| MNTA050 | Tarefas de Manutencao | Tabela de tarefas |
-| MNTA060 | Tipos de Manutencao | Tabela de tipos |
-| MNTA070 | Familias de Bens | Tabela de familias |
+| MNTA010 | Especialidades de Manutenção | Tabela de especialidades |
+| MNTA020 | Funcionários de Manutenção | Vínculo funcionário-especialidade |
+| MNTA030 | Áreas de Manutenção | Tabela de áreas |
+| MNTA040 | Serviços de Manutenção | Tabela de serviços |
+| MNTA050 | Tarefas de Manutenção | Tabela de tarefas |
+| MNTA060 | Tipos de Manutenção | Tabela de tipos |
+| MNTA070 | Famílias de Bens | Tabela de famílias |
 | MNTA080 | Cadastro de Bens/Ativos | ST9 |
-| MNTA084 | Cadastro de Veiculos | ST9 (categoria veiculo) |
+| MNTA084 | Cadastro de Veículos | ST9 (categoria veículo) |
 | MNTA090 | Centros de Trabalho | Tabela de centros |
 | MNTA100 | Fabricantes | Tabela de fabricantes |
 | MNTA110 | Irregularidades | Tabela de irregularidades |
@@ -843,11 +843,11 @@ O operador pode abrir diretamente uma O.S. Corretiva sem necessidade de Solicita
 
 ---
 
-## Parametros Globais do Modulo (MV_*)
+## Parâmetros Globais do Módulo (MV_*)
 
-| Parametro | Tipo | Descricao |
+| Parâmetro | Tipo | Descrição |
 |-----------|------|-----------|
-| MV_MNTREQ | C | Tipo de movimento (SF5) para requisicoes de estoque do SIGAMNT |
-| MV_MNTDEV | C | Tipo de movimento (SF5) para devolucoes de estoque do SIGAMNT |
-| MV_PRODMNT | C | Codigo do produto para gerar Ordem de Producao (SC2) a partir da O.S. |
-| MV_PRODTER | C | Codigo do produto para gerar Solicitacao de Armazem para terceiros |
+| MV_MNTREQ | C | Tipo de movimento (SF5) para requisições de estoque do SIGAMNT |
+| MV_MNTDEV | C | Tipo de movimento (SF5) para devoluções de estoque do SIGAMNT |
+| MV_PRODMNT | C | Código do produto para gerar Ordem de Produção (SC2) a partir da O.S. |
+| MV_PRODTER | C | Código do produto para gerar Solicitação de Armazém para terceiros |

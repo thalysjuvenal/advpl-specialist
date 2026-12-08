@@ -1,15 +1,15 @@
 ---
-title: Modulo Financeiro (FIN)
-description: Documentacao completa do modulo Financeiro (SIGAFIN) do TOTVS Protheus - contas a pagar, contas a receber, borderos, CNAB, conciliacao e integracoes
+title: Módulo Financeiro (FIN)
+description: Documentação completa do módulo Financeiro (SIGAFIN) do TOTVS Protheus - contas a pagar, contas a receber, borderôs, CNAB, conciliação e integrações
 ---
 
-# Modulo Financeiro (FIN)
+# Módulo Financeiro (FIN)
 
-## Visao Geral
+## Visão Geral
 
-O modulo Financeiro (SIGAFIN) do TOTVS Protheus gerencia todo o ciclo financeiro da empresa, abrangendo contas a pagar, contas a receber, movimentacoes bancarias, borderos, CNAB, compensacoes e conciliacao bancaria. Ele controla os titulos que representam obrigacoes de pagamento e direitos de recebimento, integrando-se diretamente com os modulos de Compras, Faturamento, Fiscal e Contabilidade.
+O módulo Financeiro (SIGAFIN) do TOTVS Protheus gerencia todo o ciclo financeiro da empresa, abrangendo contas a pagar, contas a receber, movimentações bancárias, borderôs, CNAB, compensações e conciliação bancária. Ele controla os títulos que representam obrigações de pagamento e direitos de recebimento, integrando-se diretamente com os módulos de Compras, Faturamento, Fiscal e Contabilidade.
 
-**Prefixo do modulo:** FIN
+**Prefixo do módulo:** FIN
 **Sigla do ambiente:** SIGAFIN
 **Prefixo das rotinas:** FINAx0x (ex: FINA010, FINA040, FINA050, FINA060, FINA070, FINA080, FINA090, FINA100, FINA110, FINA200, FINA240, FINA330, FINA340, FINA450)
 
@@ -19,43 +19,43 @@ O modulo Financeiro (SIGAFIN) do TOTVS Protheus gerencia todo o ciclo financeiro
 Inclusao de Titulo → Aprovacao → Bordero/CNAB → Baixa → Compensacao → Conciliacao Bancaria
 ```
 
-O modulo permite tanto a inclusao manual de titulos quanto a geracao automatica a partir de documentos de entrada (Compras) e notas de saida (Faturamento). Os titulos passam por processos de agrupamento (bordero), comunicacao bancaria (CNAB), baixa (manual ou automatica), compensacao e conciliacao.
+O módulo permite tanto a inclusão manual de títulos quanto a geração automática a partir de documentos de entrada (Compras) e notas de saída (Faturamento). Os títulos passam por processos de agrupamento (borderô), comunicação bancária (CNAB), baixa (manual ou automática), compensação e conciliação.
 
 ---
 
 ## Tabelas Principais
 
-### SE1 - Titulos a Receber
+### SE1 - Títulos a Receber
 
-Armazena os titulos que representam receitas da empresa: duplicatas, cheques, notas promissorias, adiantamentos, entre outros. Cada registro representa um titulo ou parcela a receber de um cliente.
+Armazena os títulos que representam receitas da empresa: duplicatas, cheques, notas promissórias, adiantamentos, entre outros. Cada registro representa um título ou parcela a receber de um cliente.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | E1_FILIAL | C | 2 | Filial |
-| E1_PREFIXO | C | 3 | Prefixo do titulo |
-| E1_NUM | C | 9 | Numero do titulo |
-| E1_PARCELA | C | 2 | Parcela do titulo |
-| E1_TIPO | C | 3 | Tipo do titulo (NF, DP, CH, NCC, RA, etc.) |
-| E1_CLIENTE | C | 6 | Codigo do cliente |
+| E1_PREFIXO | C | 3 | Prefixo do título |
+| E1_NUM | C | 9 | Número do título |
+| E1_PARCELA | C | 2 | Parcela do título |
+| E1_TIPO | C | 3 | Tipo do título (NF, DP, CH, NCC, RA, etc.) |
+| E1_CLIENTE | C | 6 | Código do cliente |
 | E1_LOJA | C | 2 | Loja do cliente |
 | E1_NOMCLI | C | 20 | Nome reduzido do cliente |
 | E1_NATUREZ | C | 10 | Natureza financeira |
-| E1_EMISSAO | D | 8 | Data de emissao |
+| E1_EMISSAO | D | 8 | Data de emissão |
 | E1_VENCTO | D | 8 | Data de vencimento |
 | E1_VENCREA | D | 8 | Data de vencimento real |
-| E1_VALOR | N | 16,2 | Valor do titulo |
+| E1_VALOR | N | 16,2 | Valor do título |
 | E1_SALDO | N | 16,2 | Saldo em aberto |
 | E1_DESCONT | N | 16,2 | Valor do desconto |
 | E1_JUROS | N | 16,2 | Valor de juros |
 | E1_MULTA | N | 16,2 | Valor de multa |
-| E1_CORREC | N | 16,2 | Valor de correcao monetaria |
-| E1_HIST | C | 40 | Historico do titulo |
-| E1_PORTADO | C | 3 | Codigo do banco portador |
-| E1_AGEDEP | C | 5 | Agencia depositaria |
+| E1_CORREC | N | 16,2 | Valor de correção monetária |
+| E1_HIST | C | 40 | Histórico do título |
+| E1_PORTADO | C | 3 | Código do banco portador |
+| E1_AGEDEP | C | 5 | Agência depositária |
 | E1_CONTA | C | 10 | Conta corrente |
-| E1_NUMBCO | C | 15 | Numero bancario do documento |
-| E1_SITUACA | C | 1 | Situacao do titulo |
-| E1_MOEDA | N | 2 | Moeda do titulo |
+| E1_NUMBCO | C | 15 | Número bancário do documento |
+| E1_SITUACA | C | 1 | Situação do título |
+| E1_MOEDA | N | 2 | Moeda do título |
 | E1_BAIXA | D | 8 | Data da baixa |
 | E1_IRRF | N | 14,2 | Valor IRRF |
 | E1_ISS | N | 14,2 | Valor ISS |
@@ -63,11 +63,11 @@ Armazena os titulos que representam receitas da empresa: duplicatas, cheques, no
 | E1_CSLL | N | 14,2 | Valor CSLL |
 | E1_COFINS | N | 14,2 | Valor COFINS |
 | E1_PIS | N | 14,2 | Valor PIS |
-| E1_VEND1 | C | 6 | Codigo do vendedor 1 |
-| E1_COMIS1 | N | 6,2 | Percentual de comissao 1 |
-| E1_NUMBOR | C | 6 | Numero do bordero |
+| E1_VEND1 | C | 6 | Código do vendedor 1 |
+| E1_COMIS1 | N | 6,2 | Percentual de comissão 1 |
+| E1_NUMBOR | C | 6 | Número do borderô |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `E1_FILIAL + E1_PREFIXO + E1_NUM + E1_PARCELA + E1_TIPO`
 - Ordem 2: `E1_FILIAL + E1_CLIENTE + E1_LOJA + E1_PREFIXO + E1_NUM`
 - Ordem 3: `E1_FILIAL + E1_EMISSAO + E1_PREFIXO + E1_NUM`
@@ -75,34 +75,34 @@ Armazena os titulos que representam receitas da empresa: duplicatas, cheques, no
 
 ---
 
-### SE2 - Titulos a Pagar
+### SE2 - Títulos a Pagar
 
-Armazena os titulos que representam obrigacoes de pagamento da empresa: duplicatas de fornecedores, impostos, alugueis, salarios, emprestimos, entre outros. Pode ser gerado manualmente ou automaticamente via documento de entrada (Compras).
+Armazena os títulos que representam obrigações de pagamento da empresa: duplicatas de fornecedores, impostos, aluguéis, salários, empréstimos, entre outros. Pode ser gerado manualmente ou automaticamente via documento de entrada (Compras).
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | E2_FILIAL | C | 2 | Filial |
-| E2_PREFIXO | C | 3 | Prefixo do titulo |
-| E2_NUM | C | 9 | Numero do titulo |
-| E2_PARCELA | C | 2 | Parcela do titulo |
-| E2_TIPO | C | 3 | Tipo do titulo (NF, DP, TX, PA, etc.) |
-| E2_FORNECE | C | 6 | Codigo do fornecedor |
+| E2_PREFIXO | C | 3 | Prefixo do título |
+| E2_NUM | C | 9 | Número do título |
+| E2_PARCELA | C | 2 | Parcela do título |
+| E2_TIPO | C | 3 | Tipo do título (NF, DP, TX, PA, etc.) |
+| E2_FORNECE | C | 6 | Código do fornecedor |
 | E2_LOJA | C | 2 | Loja do fornecedor |
 | E2_NOMFOR | C | 20 | Nome reduzido do fornecedor |
 | E2_NATUREZ | C | 10 | Natureza financeira |
-| E2_EMISSAO | D | 8 | Data de emissao |
+| E2_EMISSAO | D | 8 | Data de emissão |
 | E2_VENCTO | D | 8 | Data de vencimento |
 | E2_VENCREA | D | 8 | Data de vencimento real |
-| E2_VALOR | N | 16,2 | Valor do titulo |
+| E2_VALOR | N | 16,2 | Valor do título |
 | E2_SALDO | N | 16,2 | Saldo em aberto |
 | E2_DESCONT | N | 16,2 | Valor do desconto |
 | E2_JUROS | N | 16,2 | Valor de juros |
 | E2_MULTA | N | 16,2 | Valor de multa |
-| E2_HIST | C | 40 | Historico do titulo |
-| E2_PORTADO | C | 3 | Codigo do banco portador |
-| E2_NUMBOR | C | 6 | Numero do bordero |
-| E2_SITUACA | C | 1 | Situacao do titulo |
-| E2_MOEDA | N | 2 | Moeda do titulo |
+| E2_HIST | C | 40 | Histórico do título |
+| E2_PORTADO | C | 3 | Código do banco portador |
+| E2_NUMBOR | C | 6 | Número do borderô |
+| E2_SITUACA | C | 1 | Situação do título |
+| E2_MOEDA | N | 2 | Moeda do título |
 | E2_IRRF | N | 14,2 | Valor IRRF |
 | E2_ISS | N | 14,2 | Valor ISS |
 | E2_INSS | N | 14,2 | Valor INSS |
@@ -111,9 +111,9 @@ Armazena os titulos que representam obrigacoes de pagamento da empresa: duplicat
 | E2_PIS | N | 14,2 | Valor PIS |
 | E2_RATEIO | C | 1 | Rateio por centro de custo (S/N) |
 | E2_CC | C | 9 | Centro de custo |
-| E2_CONTA | C | 20 | Conta contabil |
+| E2_CONTA | C | 20 | Conta contábil |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `E2_FILIAL + E2_PREFIXO + E2_NUM + E2_PARCELA + E2_TIPO + E2_FORNECE + E2_LOJA`
 - Ordem 2: `E2_FILIAL + E2_FORNECE + E2_LOJA + E2_PREFIXO + E2_NUM`
 - Ordem 3: `E2_FILIAL + E2_EMISSAO + E2_PREFIXO + E2_NUM`
@@ -121,130 +121,130 @@ Armazena os titulos que representam obrigacoes de pagamento da empresa: duplicat
 
 ---
 
-### SE5 - Movimentacao Bancaria
+### SE5 - Movimentação Bancária
 
-Registra todas as movimentacoes bancarias do sistema: baixas de titulos, transferencias entre contas, depositos, saques, pagamentos e recebimentos. E a tabela central de rastreamento financeiro.
+Registra todas as movimentações bancárias do sistema: baixas de títulos, transferências entre contas, depósitos, saques, pagamentos e recebimentos. É a tabela central de rastreamento financeiro.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | E5_FILIAL | C | 2 | Filial |
-| E5_DATA | D | 8 | Data da movimentacao |
-| E5_BANCO | C | 3 | Codigo do banco |
-| E5_AGENCIA | C | 5 | Agencia bancaria |
+| E5_DATA | D | 8 | Data da movimentação |
+| E5_BANCO | C | 3 | Código do banco |
+| E5_AGENCIA | C | 5 | Agência bancária |
 | E5_CONTA | C | 10 | Conta corrente |
-| E5_PREFIXO | C | 3 | Prefixo do titulo |
-| E5_NUMERO | C | 9 | Numero do titulo |
-| E5_PARCELA | C | 2 | Parcela do titulo |
-| E5_TIPO | C | 3 | Tipo do titulo |
-| E5_TIPODOC | C | 2 | Tipo da movimentacao (controle interno) |
+| E5_PREFIXO | C | 3 | Prefixo do título |
+| E5_NUMERO | C | 9 | Número do título |
+| E5_PARCELA | C | 2 | Parcela do título |
+| E5_TIPO | C | 3 | Tipo do título |
+| E5_TIPODOC | C | 2 | Tipo da movimentação (controle interno) |
 | E5_NATUREZ | C | 10 | Natureza financeira |
-| E5_VALOR | N | 16,2 | Valor da movimentacao |
+| E5_VALOR | N | 16,2 | Valor da movimentação |
 | E5_RECPAG | C | 1 | Recebimento (R) ou Pagamento (P) |
-| E5_CLIFOR | C | 6 | Codigo do cliente/fornecedor |
+| E5_CLIFOR | C | 6 | Código do cliente/fornecedor |
 | E5_LOJA | C | 2 | Loja do cliente/fornecedor |
-| E5_HISTOR | C | 40 | Historico do movimento |
+| E5_HISTOR | C | 40 | Histórico do movimento |
 | E5_MOTBX | C | 3 | Motivo da baixa |
-| E5_SITUACA | C | 1 | Situacao (vazio=ativo, E=estorno) |
-| E5_DTDISPO | D | 8 | Data de disponibilizacao |
-| E5_MOEDA | C | 2 | Numerario/moeda |
-| E5_NUMCHEQ | C | 15 | Numero do cheque |
-| E5_DOCUMEN | C | 50 | Numero do documento |
+| E5_SITUACA | C | 1 | Situação (vazio=ativo, E=estorno) |
+| E5_DTDISPO | D | 8 | Data de disponibilização |
+| E5_MOEDA | C | 2 | Numerário/moeda |
+| E5_NUMCHEQ | C | 15 | Número do cheque |
+| E5_DOCUMEN | C | 50 | Número do documento |
 | E5_VLJUROS | N | 16,2 | Valor de juros |
 | E5_VLMULTA | N | 16,2 | Valor de multa |
-| E5_VLCORRE | N | 16,2 | Valor de correcao monetaria |
+| E5_VLCORRE | N | 16,2 | Valor de correção monetária |
 | E5_VLDESCO | N | 16,2 | Valor do desconto |
-| E5_VLACRES | N | 16,2 | Valor do acrescimo |
-| E5_VLDECRE | N | 16,2 | Valor do decrescimo |
+| E5_VLACRES | N | 16,2 | Valor do acréscimo |
+| E5_VLDECRE | N | 16,2 | Valor do decréscimo |
 | E5_RECONC | C | 1 | Documento reconciliado (S/N) |
-| E5_LA | C | 2 | Identificador de lancamento/deposito |
+| E5_LA | C | 2 | Identificador de lançamento/depósito |
 | E5_LOTE | C | 4 | Lote da baixa |
-| E5_SEQ | C | 2 | Sequencia da baixa |
-| E5_DEBITO | C | 20 | Conta contabil debito |
-| E5_CREDITO | C | 20 | Conta contabil credito |
-| E5_ORIGEM | C | 8 | Origem do movimento bancario |
+| E5_SEQ | C | 2 | Sequência da baixa |
+| E5_DEBITO | C | 20 | Conta contábil débito |
+| E5_CREDITO | C | 20 | Conta contábil crédito |
+| E5_ORIGEM | C | 8 | Origem do movimento bancário |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `E5_FILIAL + E5_DATA + E5_BANCO + E5_AGENCIA + E5_CONTA`
 - Ordem 2: `E5_FILIAL + E5_NUMERO + E5_PREFIXO + E5_PARCELA + E5_TIPO`
 - Ordem 3: `E5_FILIAL + E5_BANCO + E5_AGENCIA + E5_CONTA + E5_DATA`
 
-**Nota sobre reestruturacao:** A tabela SE5 foi reestruturada na familia de tabelas FKx (FK5, FKA, FKD, etc.) para normalizacao e melhoria de performance. Dependendo da versao do Protheus, as movimentacoes podem estar distribuidas entre SE5 e as tabelas FKx.
+**Nota sobre reestruturação:** A tabela SE5 foi reestruturada na família de tabelas FKx (FK5, FKA, FKD, etc.) para normalização e melhoria de performance. Dependendo da versão do Protheus, as movimentações podem estar distribuidas entre SE5 e as tabelas FKx.
 
 ---
 
 ### SA6 - Bancos
 
-Cadastro mestre de bancos (contas correntes da empresa), utilizado em todo o ciclo financeiro para identificar as contas de origem/destino de movimentacoes.
+Cadastro mestre de bancos (contas correntes da empresa), utilizado em todo o ciclo financeiro para identificar as contas de origem/destino de movimentações.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | A6_FILIAL | C | 2 | Filial |
-| A6_COD | C | 3 | Codigo do banco |
-| A6_AGENCIA | C | 5 | Agencia |
-| A6_NUMCON | C | 10 | Numero da conta corrente |
+| A6_COD | C | 3 | Código do banco |
+| A6_AGENCIA | C | 5 | Agência |
+| A6_NUMCON | C | 10 | Número da conta corrente |
 | A6_NOME | C | 30 | Nome do banco |
 | A6_NREDUZ | C | 20 | Nome reduzido |
-| A6_DVCTA | C | 1 | Digito verificador da conta |
-| A6_DVAGE | C | 1 | Digito verificador da agencia |
+| A6_DVCTA | C | 1 | Dígito verificador da conta |
+| A6_DVAGE | C | 1 | Dígito verificador da agência |
 | A6_MOEDA | N | 2 | Moeda da conta |
-| A6_BCOOFI | C | 3 | Codigo oficial do banco (FEBRABAN) |
-| A6_TIPOCTA | C | 1 | Tipo de conta (C=Corrente, P=Poupanca, I=Investimento) |
+| A6_BCOOFI | C | 3 | Código oficial do banco (FEBRABAN) |
+| A6_TIPOCTA | C | 1 | Tipo de conta (C=Corrente, P=Poupança, I=Investimento) |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `A6_FILIAL + A6_COD + A6_AGENCIA + A6_NUMCON`
 - Ordem 2: `A6_FILIAL + A6_NOME`
 
 ---
 
-### SE8 - Saldos Bancarios
+### SE8 - Saldos Bancários
 
-Armazena os saldos diarios de cada conta bancaria. Atualizada automaticamente pelas movimentacoes registradas na SE5.
+Armazena os saldos diários de cada conta bancária. Atualizada automaticamente pelas movimentações registradas na SE5.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | E8_FILIAL | C | 2 | Filial |
-| E8_BANCO | C | 3 | Codigo do banco |
-| E8_AGENCIA | C | 5 | Agencia |
+| E8_BANCO | C | 3 | Código do banco |
+| E8_AGENCIA | C | 5 | Agência |
 | E8_CONTA | C | 10 | Conta corrente |
 | E8_DATA | D | 8 | Data do saldo |
 | E8_MOEDA | N | 2 | Moeda |
 | E8_SAINI | N | 16,2 | Saldo inicial do dia |
 | E8_SAIFIM | N | 16,2 | Saldo final do dia |
 | E8_ENTRADA | N | 16,2 | Total de entradas no dia |
-| E8_SAIDA | N | 16,2 | Total de saidas no dia |
+| E8_SAIDA | N | 16,2 | Total de saídas no dia |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `E8_FILIAL + E8_BANCO + E8_AGENCIA + E8_CONTA + E8_DATA + E8_MOEDA`
 
 ---
 
-### SEA - Titulos em Bordero (Controle de Bordero)
+### SEA - Títulos em Borderô (Controle de Borderô)
 
-Registra os titulos enviados ao banco via bordero, mantendo o historico de transferencias, situacoes de cobranca e comunicacao bancaria.
+Registra os títulos enviados ao banco via borderô, mantendo o histórico de transferências, situações de cobrança e comunicação bancária.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | EA_FILIAL | C | 2 | Filial |
-| EA_PREFIXO | C | 3 | Prefixo do titulo |
-| EA_NUM | C | 9 | Numero do titulo |
-| EA_PARCELA | C | 2 | Parcela do titulo |
-| EA_TIPO | C | 3 | Tipo do titulo |
-| EA_PORTADO | C | 3 | Codigo do banco portador |
-| EA_AGEDEP | C | 5 | Agencia depositaria |
-| EA_NUMBOR | C | 6 | Numero do bordero |
-| EA_DATABOR | D | 8 | Data do bordero |
-| EA_CART | C | 1 | Carteira de cobranca |
-| EA_FORNECE | C | 6 | Codigo do fornecedor |
+| EA_PREFIXO | C | 3 | Prefixo do título |
+| EA_NUM | C | 9 | Número do título |
+| EA_PARCELA | C | 2 | Parcela do título |
+| EA_TIPO | C | 3 | Tipo do título |
+| EA_PORTADO | C | 3 | Código do banco portador |
+| EA_AGEDEP | C | 5 | Agência depositária |
+| EA_NUMBOR | C | 6 | Número do borderô |
+| EA_DATABOR | D | 8 | Data do borderô |
+| EA_CART | C | 1 | Carteira de cobrança |
+| EA_FORNECE | C | 6 | Código do fornecedor |
 | EA_LOJA | C | 2 | Loja do fornecedor |
 | EA_NUMCON | C | 10 | Conta corrente |
-| EA_SITUACA | C | 1 | Situacao do bordero |
-| EA_SALDO | N | 16,2 | Saldo do titulo |
-| EA_OCORR | C | 2 | Ocorrencia CNAB |
-| EA_TRANSF | C | 1 | Status de transferencia |
-| EA_MODELO | C | 2 | Modelo do bordero |
+| EA_SITUACA | C | 1 | Situação do borderô |
+| EA_SALDO | N | 16,2 | Saldo do título |
+| EA_OCORR | C | 2 | Ocorrência CNAB |
+| EA_TRANSF | C | 1 | Status de transferência |
+| EA_MODELO | C | 2 | Modelo do borderô |
 | EA_TIPOPAG | C | 2 | Tipo de pagamento |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `EA_FILIAL + EA_PREFIXO + EA_NUM + EA_PARCELA + EA_TIPO`
 - Ordem 2: `EA_FILIAL + EA_NUMBOR + EA_PREFIXO + EA_NUM`
 
@@ -252,14 +252,14 @@ Registra os titulos enviados ao banco via bordero, mantendo o historico de trans
 
 ### SED - Naturezas Financeiras
 
-Cadastro de naturezas financeiras que classificam as operacoes a pagar e a receber, controlando tambem o calculo de retencoes tributarias.
+Cadastro de naturezas financeiras que classificam as operações a pagar e a receber, controlando também o cálculo de retenções tributárias.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | ED_FILIAL | C | 2 | Filial |
-| ED_CODIGO | C | 10 | Codigo da natureza |
-| ED_DESCRIC | C | 30 | Descricao da natureza |
-| ED_TIPO | C | 1 | Tipo: S=Sintetica, A=Analitica |
+| ED_CODIGO | C | 10 | Código da natureza |
+| ED_DESCRIC | C | 30 | Descrição da natureza |
+| ED_TIPO | C | 1 | Tipo: S=Sintética, A=Analítica |
 | ED_CLASSE | C | 1 | Classe: R=Receita, D=Despesa |
 | ED_CALCIRF | C | 1 | Calcula IRRF (S/N) |
 | ED_CALCINR | C | 1 | Calcula INSS retido (S/N) |
@@ -268,7 +268,7 @@ Cadastro de naturezas financeiras que classificam as operacoes a pagar e a receb
 | ED_CALCCOF | C | 1 | Calcula COFINS retida (S/N) |
 | ED_CALCPIS | C | 1 | Calcula PIS retido (S/N) |
 
-**Indices principais:**
+**Índices principais:**
 - Ordem 1: `ED_FILIAL + ED_CODIGO`
 - Ordem 2: `ED_FILIAL + ED_DESCRIC`
 
@@ -276,17 +276,17 @@ Cadastro de naturezas financeiras que classificam as operacoes a pagar e a receb
 
 ### FI9 - Controle CNAB
 
-Armazena as informacoes de controle dos arquivos CNAB (remessa e retorno), vinculando titulos aos arquivos gerados e processados.
+Armazena as informações de controle dos arquivos CNAB (remessa e retorno), vinculando títulos aos arquivos gerados e processados.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | FI9_FILIAL | C | 2 | Filial |
-| FI9_BANCO | C | 3 | Codigo do banco |
-| FI9_AGENCI | C | 5 | Agencia |
+| FI9_BANCO | C | 3 | Código do banco |
+| FI9_AGENCI | C | 5 | Agência |
 | FI9_CONTA | C | 10 | Conta corrente |
 | FI9_LAYOUT | C | 6 | Layout CNAB |
 | FI9_TIPO | C | 1 | Tipo: R=Remessa, T=Retorno |
-| FI9_DTGER | D | 8 | Data de geracao |
+| FI9_DTGER | D | 8 | Data de geração |
 | FI9_ARQCNB | C | 50 | Nome do arquivo CNAB |
 | FI9_STATUS | C | 1 | Status do processamento |
 
@@ -294,9 +294,9 @@ Armazena as informacoes de controle dos arquivos CNAB (remessa e retorno), vincu
 
 ### FK2 - Faturas
 
-Armazena os cabecalhos de faturas que agrupam titulos a pagar ou a receber para cobranca ou pagamento consolidado.
+Armazena os cabeçalhos de faturas que agrupam títulos a pagar ou a receber para cobrança ou pagamento consolidado.
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
 | FK2_FILIAL | C | 2 | Filial |
 | FK2_IDFATU | C | 9 | Identificador da fatura |
@@ -305,7 +305,7 @@ Armazena os cabecalhos de faturas que agrupam titulos a pagar ou a receber para 
 | FK2_CLIFOR | C | 6 | Cliente/fornecedor |
 | FK2_LOJA | C | 2 | Loja |
 | FK2_VALOR | N | 16,2 | Valor total da fatura |
-| FK2_EMISSA | D | 8 | Data de emissao |
+| FK2_EMISSA | D | 8 | Data de emissão |
 | FK2_VENCTO | D | 8 | Data de vencimento |
 
 ---
@@ -314,380 +314,380 @@ Armazena os cabecalhos de faturas que agrupam titulos a pagar ou a receber para 
 
 ### FINA010 - Naturezas Financeiras
 
-**O que faz:** Cadastro e manutencao das naturezas financeiras na tabela SED. As naturezas funcionam como classificadores das operacoes financeiras (a pagar ou a receber) e sao responsaveis por definir o calculo de retencoes tributarias (IRRF, PIS, COFINS, CSLL, ISS, INSS). Devem ser agrupadas por tipo de operacao (receita ou despesa) para facilitar filtros em consultas e relatorios.
+**O que faz:** Cadastro e manutenção das naturezas financeiras na tabela SED. As naturezas funcionam como classificadores das operações financeiras (a pagar ou a receber) e são responsáveis por definir o cálculo de retenções tributárias (IRRF, PIS, COFINS, CSLL, ISS, INSS). Devem ser agrupadas por tipo de operação (receita ou despesa) para facilitar filtros em consultas e relatórios.
 
 **Tabelas envolvidas:**
 - SED (escrita) - Naturezas Financeiras
-- SX5 (leitura) - Tabelas Genericas
+- SX5 (leitura) - Tabelas Genéricas
 
-**Parametros relevantes:**
-| Parametro | Descricao |
+**Parâmetros relevantes:**
+| Parâmetro | Descrição |
 |-----------|-----------|
-| MV_MASCNAT | Mascara do codigo da natureza do titulo financeiro |
+| MV_MASCNAT | Máscara do código da natureza do título financeiro |
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| FA010INC | Validacoes customizadas na inclusao de natureza |
+| FA010INC | Validações customizadas na inclusão de natureza |
 
 ---
 
 ### FINA040 - Contas a Receber
 
-**O que faz:** Permite incluir, alterar, excluir e visualizar titulos a receber (SE1). Controla todos os documentos que geram receita para a empresa: duplicatas, cheques, notas promissorias, adiantamentos de clientes, entre outros. A inclusao pode ser manual (digitacao individual) ou automatica (a partir de notas de saida do Faturamento).
+**O que faz:** Permite incluir, alterar, excluir e visualizar títulos a receber (SE1). Controla todos os documentos que geram receita para a empresa: duplicatas, cheques, notas promissórias, adiantamentos de clientes, entre outros. A inclusão pode ser manual (digitação individual) ou automática (a partir de notas de saída do Faturamento).
 
 **Tabelas envolvidas:**
-- SE1 (escrita) - Titulos a Receber
-- SE5 (escrita) - Movimentacao Bancaria (na baixa)
+- SE1 (escrita) - Títulos a Receber
+- SE5 (escrita) - Movimentação Bancária (na baixa)
 - SA1 (leitura) - Cadastro de Clientes
 - SED (leitura) - Naturezas Financeiras
-- SE4 (leitura) - Condicoes de Pagamento
+- SE4 (leitura) - Condições de Pagamento
 - SA6 (leitura) - Bancos
 
-**Parametros relevantes:**
-| Parametro | Descricao |
+**Parâmetros relevantes:**
+| Parâmetro | Descrição |
 |-----------|-----------|
-| MV_1DUP | Numero inicial da primeira duplicata |
+| MV_1DUP | Número inicial da primeira duplicata |
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| FA040INC | Validacoes customizadas na inclusao do titulo a receber |
-| M040SE1 | Gravacao auxiliar de registros na SE1 (pos-gravacao) |
-| F040VLDEX | Validacao na exclusao do titulo a receber |
-| FA040GRV | Manipula dados antes da gravacao do titulo |
+| FA040INC | Validações customizadas na inclusão do título a receber |
+| M040SE1 | Gravação auxiliar de registros na SE1 (pós-gravação) |
+| F040VLDEX | Validação na exclusão do título a receber |
+| FA040GRV | Manipula dados antes da gravação do título |
 | FA040TRB | Customiza toolbar da rotina |
 
 ---
 
 ### FINA050 - Contas a Pagar
 
-**O que faz:** Permite incluir, alterar, excluir e visualizar titulos a pagar (SE2). Controla os compromissos de pagamento da empresa: duplicatas de fornecedores, impostos, alugueis, salarios, emprestimos, insumos de producao, entre outros. A inclusao pode ser manual ou automatica (via documento de entrada do modulo Compras/Estoque).
+**O que faz:** Permite incluir, alterar, excluir e visualizar títulos a pagar (SE2). Controla os compromissos de pagamento da empresa: duplicatas de fornecedores, impostos, aluguéis, salários, empréstimos, insumos de produção, entre outros. A inclusão pode ser manual ou automática (via documento de entrada do módulo Compras/Estoque).
 
 **Tabelas envolvidas:**
-- SE2 (escrita) - Titulos a Pagar
-- SE5 (escrita) - Movimentacao Bancaria (na baixa)
+- SE2 (escrita) - Títulos a Pagar
+- SE5 (escrita) - Movimentação Bancária (na baixa)
 - SA2 (leitura) - Cadastro de Fornecedores
 - SED (leitura) - Naturezas Financeiras
-- SE4 (leitura) - Condicoes de Pagamento
+- SE4 (leitura) - Condições de Pagamento
 - SA6 (leitura) - Bancos
 
-**Parametros relevantes:**
+**Parâmetros relevantes:**
 
-> Nenhum parametro MV_* confirmado no TDN para esta rotina especifica. Os parametros de impostos e retencoes sao configurados na natureza financeira (SED).
+> Nenhum parâmetro MV_* confirmado no TDN para esta rotina específica. Os parâmetros de impostos e retenções são configurados na natureza financeira (SED).
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| F050BROW | Pre-validacao de dados no browse do Contas a Pagar |
-| F050PERGUNT | Altera configuracao de perguntas na rotina automatica |
-| F050MCP | Adiciona campos na alteracao do Contas a Pagar |
-| FA050GRV | Manipula dados antes da gravacao do titulo |
-| F050VLDEX | Validacao na exclusao do titulo a pagar |
+| F050BROW | Pré-validação de dados no browse do Contas a Pagar |
+| F050PERGUNT | Altera configuração de perguntas na rotina automática |
+| F050MCP | Adiciona campos na alteração do Contas a Pagar |
+| FA050GRV | Manipula dados antes da gravação do título |
+| F050VLDEX | Validação na exclusão do título a pagar |
 
 ---
 
-### FINA060 - Transferencias / Bordero de Recebimento
+### FINA060 - Transferências / Borderô de Recebimento
 
-**O que faz:** Permite transferir titulos a receber para carteiras de cobranca (simples, descontada, caucionada, vinculada). Realiza transferencias manuais (titulo a titulo) ou via bordero (multiplos titulos de uma vez). O bordero pode ser utilizado para gerar arquivos de remessa CNAB para envio ao banco. Calcula IOF em transferencias para situacao de cobranca descontada.
+**O que faz:** Permite transferir títulos a receber para carteiras de cobrança (simples, descontada, caucionada, vinculada). Realiza transferências manuais (título a título) ou via borderô (múltiplos títulos de uma vez). O borderô pode ser utilizado para gerar arquivos de remessa CNAB para envio ao banco. Calcula IOF em transferências para situação de cobrança descontada.
 
 **Tabelas envolvidas:**
-- SE1 (leitura/escrita) - Titulos a Receber (atualiza situacao/portador)
-- SEA (escrita) - Titulos em Bordero
-- SE5 (escrita) - Movimentacao Bancaria
+- SE1 (leitura/escrita) - Títulos a Receber (atualiza situação/portador)
+- SEA (escrita) - Títulos em Borderô
+- SE5 (escrita) - Movimentação Bancária
 - SA6 (leitura) - Bancos
 
-**Parametros relevantes:**
-| Parametro | Descricao |
+**Parâmetros relevantes:**
+| Parâmetro | Descrição |
 |-----------|-----------|
-| MV_NUMBORR | Numeracao sequencial do bordero a receber |
+| MV_NUMBORR | Numeração sequencial do borderô a receber |
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| F060FILSE1 | Filtro customizado na selecao de titulos para bordero |
-| F060BORDE | Manipula dados do bordero antes da gravacao |
-| F060IMPTIT | Impostos na transferencia de titulo |
+| F060FILSE1 | Filtro customizado na seleção de títulos para borderô |
+| F060BORDE | Manipula dados do borderô antes da gravação |
+| F060IMPTIT | Impostos na transferência de título |
 
 ---
 
 ### FINA070 - Baixas a Receber (Manual)
 
-**O que faz:** Registra o recebimento individual de titulos a receber. Permite informar o valor efetivamente recebido, acrescimos (juros, multa, correcao) e descontos. O valor recebido, parcial ou total, nunca pode ser maior que o saldo liquido do titulo. Gera movimentacao na SE5 e atualiza saldo na SE1.
+**O que faz:** Registra o recebimento individual de títulos a receber. Permite informar o valor efetivamente recebido, acréscimos (juros, multa, correção) e descontos. O valor recebido, parcial ou total, nunca pode ser maior que o saldo líquido do título. Gera movimentação na SE5 e atualiza saldo na SE1.
 
 **Tabelas envolvidas:**
-- SE1 (leitura/escrita) - Titulos a Receber (atualiza E1_SALDO, E1_BAIXA)
-- SE5 (escrita) - Movimentacao Bancaria
+- SE1 (leitura/escrita) - Títulos a Receber (atualiza E1_SALDO, E1_BAIXA)
+- SE5 (escrita) - Movimentação Bancária
 - SA6 (leitura) - Bancos
-- FKD (escrita) - Valores Acessorios (se aplicavel)
+- FKD (escrita) - Valores Acessórios (se aplicável)
 
-**Parametros relevantes:**
+**Parâmetros relevantes:**
 
-> Nenhum parametro MV_* confirmado no TDN para esta rotina especifica. Os parametros de juros, multa e desconto sao configurados via MV_JURTIPO, MV_TXPER e na natureza financeira.
+> Nenhum parâmetro MV_* confirmado no TDN para esta rotina específica. Os parâmetros de juros, multa e desconto são configurados via MV_JURTIPO, MV_TXPER e na natureza financeira.
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| F070VDATA | Validacao de dados da baixa a receber |
+| F070VDATA | Validação de dados da baixa a receber |
 | F070INCSE5 | Manipula dados da SE5 gerada pela baixa |
-| F070BXCR | Pos-gravacao da baixa a receber |
-| F070ACRE | Altera valor de acrescimo/decrescimo na baixa |
+| F070BXCR | Pós-gravação da baixa a receber |
+| F070ACRE | Altera valor de acréscimo/decréscimo na baixa |
 
 ---
 
 ### FINA080 - Baixas a Pagar (Manual)
 
-**O que faz:** Registra o pagamento individual de titulos a pagar. Permite definir o motivo da baixa (tabela de motivos previamente cadastrada), que pode gerar movimentacao bancaria ou emitir cheque. Para titulos em bordero, somente a baixa total e permitida na FINA080.
+**O que faz:** Registra o pagamento individual de títulos a pagar. Permite definir o motivo da baixa (tabela de motivos previamente cadastrada), que pode gerar movimentação bancária ou emitir cheque. Para títulos em borderô, somente a baixa total é permitida na FINA080.
 
 **Tabelas envolvidas:**
-- SE2 (leitura/escrita) - Titulos a Pagar (atualiza E2_SALDO)
-- SE5 (escrita) - Movimentacao Bancaria
+- SE2 (leitura/escrita) - Títulos a Pagar (atualiza E2_SALDO)
+- SE5 (escrita) - Movimentação Bancária
 - SA6 (leitura) - Bancos
-- FKD (escrita) - Valores Acessorios (se aplicavel)
+- FKD (escrita) - Valores Acessórios (se aplicável)
 
-**Parametros relevantes:**
+**Parâmetros relevantes:**
 
-> Nenhum parametro MV_* confirmado no TDN para esta rotina especifica. Os parametros de juros, multa e desconto sao configurados via MV_JURTIPO, MV_TXPER e na natureza financeira.
+> Nenhum parâmetro MV_* confirmado no TDN para esta rotina específica. Os parâmetros de juros, multa e desconto são configurados via MV_JURTIPO, MV_TXPER e na natureza financeira.
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| F080ACRE | Altera valor de acrescimo/decrescimo na baixa a pagar |
-| F080VDATA | Validacao de dados da baixa a pagar |
+| F080ACRE | Altera valor de acréscimo/decréscimo na baixa a pagar |
+| F080VDATA | Validação de dados da baixa a pagar |
 | F080INCSE5 | Manipula dados da SE5 gerada pela baixa |
-| F080BXCP | Pos-gravacao da baixa a pagar |
+| F080BXCP | Pós-gravação da baixa a pagar |
 
 ---
 
-### FINA090 - Baixas a Pagar (Automatica)
+### FINA090 - Baixas a Pagar (Automática)
 
-**O que faz:** Executa a baixa automatica de multiplos titulos a pagar simultaneamente. Seleciona titulos por faixa de fornecedor, natureza, vencimento, prefixo, entre outros filtros. A partir de abril/2022, as rotinas FINA090 e FINA091 foram unificadas na FINA090 (a FINA091, que era multi-filial, foi descontinuada).
+**O que faz:** Executa a baixa automática de múltiplos títulos a pagar simultaneamente. Seleciona títulos por faixa de fornecedor, natureza, vencimento, prefixo, entre outros filtros. A partir de abril/2022, as rotinas FINA090 e FINA091 foram unificadas na FINA090 (a FINA091, que era multi-filial, foi descontinuada).
 
 **Tabelas envolvidas:**
-- SE2 (leitura/escrita) - Titulos a Pagar
-- SE5 (escrita) - Movimentacao Bancaria
+- SE2 (leitura/escrita) - Títulos a Pagar
+- SE5 (escrita) - Movimentação Bancária
 - SA6 (leitura) - Bancos
 
-**Parametros relevantes:**
+**Parâmetros relevantes:**
 
-> Nenhum parametro MV_* confirmado no TDN para esta rotina especifica.
+> Nenhum parâmetro MV_* confirmado no TDN para esta rotina específica.
 
 ---
 
-### FINA100 - Movimentos Bancarios
+### FINA100 - Movimentos Bancários
 
-**O que faz:** Permite realizar transferencias entre contas bancarias, alimentando o saldo na SE8 e registrando a movimentacao na SE5. Caracteristica principal: nao gera receitas ou despesas para a empresa, controlando apenas entradas e saidas de valores entre contas. Ao cancelar um movimento, gera registro na SE5 com E5_SITUACA = 'E' (estorno).
+**O que faz:** Permite realizar transferências entre contas bancárias, alimentando o saldo na SE8 e registrando a movimentação na SE5. Característica principal: não gera receitas ou despesas para a empresa, controlando apenas entradas e saídas de valores entre contas. Ao cancelar um movimento, gera registro na SE5 com E5_SITUACA = 'E' (estorno).
 
 **Tabelas envolvidas:**
-- SE5 (escrita) - Movimentacao Bancaria
-- SE8 (escrita) - Saldos Bancarios
+- SE5 (escrita) - Movimentação Bancária
+- SE8 (escrita) - Saldos Bancários
 - SA6 (leitura) - Bancos
 
-**Parametros relevantes:**
+**Parâmetros relevantes:**
 
-> Nenhum parametro MV_* confirmado no TDN para esta rotina especifica. O numero do documento bancario e armazenado no campo E1_NUMBCO/E5_NUMBCO, nao em um parametro MV_.
+> Nenhum parâmetro MV_* confirmado no TDN para esta rotina específica. O número do documento bancário é armazenado no campo E1_NUMBCO/E5_NUMBCO, não em um parâmetro MV_.
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| F100FILBCO | Filtro de bancos disponiveis na movimentacao |
-| F100HIST | Manipula historico do movimento bancario |
-| F110SE5 | Manipulacao de titulos processados na SE5 |
+| F100FILBCO | Filtro de bancos disponíveis na movimentação |
+| F100HIST | Manipula histórico do movimento bancário |
+| F110SE5 | Manipulação de títulos processados na SE5 |
 
 ---
 
-### FINA110 - Baixa Automatica de Titulos a Receber
+### FINA110 - Baixa Automática de Títulos a Receber
 
-**O que faz:** Executa a baixa automatica de multiplos titulos a receber simultaneamente. Similar a FINA090 para o lado de recebimentos. Processa titulos por faixa de cliente, vencimento, prefixo, entre outros criterios.
+**O que faz:** Executa a baixa automática de múltiplos títulos a receber simultaneamente. Similar à FINA090 para o lado de recebimentos. Processa títulos por faixa de cliente, vencimento, prefixo, entre outros critérios.
 
 **Tabelas envolvidas:**
-- SE1 (leitura/escrita) - Titulos a Receber
-- SE5 (escrita) - Movimentacao Bancaria
+- SE1 (leitura/escrita) - Títulos a Receber
+- SE5 (escrita) - Movimentação Bancária
 - SA6 (leitura) - Bancos
 
-**Parametros relevantes:**
+**Parâmetros relevantes:**
 
-> Nenhum parametro MV_* confirmado no TDN para esta rotina especifica.
+> Nenhum parâmetro MV_* confirmado no TDN para esta rotina específica.
 
 ---
 
-### FINA200 - Retorno de Cobrancas (CNAB Receber)
+### FINA200 - Retorno de Cobranças (CNAB Receber)
 
-**O que faz:** Processa os arquivos de retorno CNAB enviados pelo banco para contas a receber. Realiza a baixa automatica dos titulos conforme as ocorrencias informadas no arquivo (confirmacao de pagamento, rejeicao, protesto, etc.). Cada ocorrencia do banco deve estar vinculada a uma ocorrencia do sistema (cadastrada via FINA140).
+**O que faz:** Processa os arquivos de retorno CNAB enviados pelo banco para contas a receber. Realiza a baixa automática dos títulos conforme as ocorrências informadas no arquivo (confirmação de pagamento, rejeição, protesto, etc.). Cada ocorrência do banco deve estar vinculada a uma ocorrência do sistema (cadastrada via FINA140).
 
 **Tabelas envolvidas:**
-- SE1 (leitura/escrita) - Titulos a Receber (atualiza situacao/baixa)
-- SE5 (escrita) - Movimentacao Bancaria
-- SEA (leitura/escrita) - Titulos em Bordero
+- SE1 (leitura/escrita) - Títulos a Receber (atualiza situação/baixa)
+- SE5 (escrita) - Movimentação Bancária
+- SEA (leitura/escrita) - Títulos em Borderô
 - FI9 (escrita) - Controle CNAB
 - SA6 (leitura) - Bancos
 
-**Parametros relevantes:**
+**Parâmetros relevantes:**
 
-> Nenhum parametro MV_* confirmado no TDN para esta rotina especifica. A configuracao de layout CNAB e feita nas tabelas EE*/SEE.
+> Nenhum parâmetro MV_* confirmado no TDN para esta rotina específica. A configuração de layout CNAB é feita nas tabelas EE*/SEE.
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
 | F200FILCNAB | Filtro de arquivos CNAB para processamento |
 | FA200RET | Manipula dados do retorno antes da baixa |
-| NGFPOSE1 | Posiciona SE1 para baixa do titulo no retorno |
+| NGFPOSE1 | Posiciona SE1 para baixa do título no retorno |
 
 ---
 
-### FINA240 - Bordero de Pagamentos
+### FINA240 - Borderô de Pagamentos
 
-**O que faz:** Agrupa titulos a pagar em borderos para envio ao banco com instrucoes sobre a forma de pagamento. O bordero pode ser impresso ou gerado em arquivo TXT (mesmo mecanismo do CNAB). Apos a geracao do bordero de pagamento, os titulos sao automaticamente baixados. Inclui opcoes de cancelamento de bordero.
+**O que faz:** Agrupa títulos a pagar em borderôs para envio ao banco com instruções sobre a forma de pagamento. O borderô pode ser impresso ou gerado em arquivo TXT (mesmo mecanismo do CNAB). Após a geração do borderô de pagamento, os títulos são automaticamente baixados. Inclui opções de cancelamento de borderô.
 
 **Tabelas envolvidas:**
-- SE2 (leitura/escrita) - Titulos a Pagar
-- SEA (escrita) - Titulos em Bordero
-- SE5 (escrita) - Movimentacao Bancaria
+- SE2 (leitura/escrita) - Títulos a Pagar
+- SEA (escrita) - Títulos em Borderô
+- SE5 (escrita) - Movimentação Bancária
 - SA6 (leitura) - Bancos
 
-**Parametros relevantes:**
-| Parametro | Descricao |
+**Parâmetros relevantes:**
+| Parâmetro | Descrição |
 |-----------|-----------|
-| MV_NUMBORP | Numeracao sequencial do bordero a pagar |
+| MV_NUMBORP | Numeração sequencial do borderô a pagar |
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| F240MARK | Altera MarkBrowse do bordero de pagamentos |
-| F240PCB | Validacao do cancelamento de bordero |
-| F240SE2 | Manipula titulos antes da inclusao no bordero |
+| F240MARK | Altera MarkBrowse do borderô de pagamentos |
+| F240PCB | Validação do cancelamento de borderô |
+| F240SE2 | Manipula títulos antes da inclusão no borderô |
 
 ---
 
-### FINA241 - Bordero de Impostos
+### FINA241 - Borderô de Impostos
 
-**O que faz:** Variacao do bordero de pagamentos que agrupa titulos a pagar com retencao de impostos (IRRF, PIS, COFINS, CSLL, ISS, INSS). Realiza as deducoes tributarias no momento do pagamento e gera o arquivo de remessa CNAB incluindo os valores liquidos.
+**O que faz:** Variação do borderô de pagamentos que agrupa títulos a pagar com retenção de impostos (IRRF, PIS, COFINS, CSLL, ISS, INSS). Realiza as deduções tributárias no momento do pagamento e gera o arquivo de remessa CNAB incluindo os valores líquidos.
 
 **Tabelas envolvidas:**
-- SE2 (leitura/escrita) - Titulos a Pagar
-- SEA (escrita) - Titulos em Bordero
-- SE5 (escrita) - Movimentacao Bancaria
+- SE2 (leitura/escrita) - Títulos a Pagar
+- SEA (escrita) - Títulos em Borderô
+- SE5 (escrita) - Movimentação Bancária
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| F241MARK | Altera MarkBrowse do bordero de impostos |
-| F241IRAN | Customizacao na conclusao do bordero com impostos |
+| F241MARK | Altera MarkBrowse do borderô de impostos |
+| F241IRAN | Customização na conclusão do borderô com impostos |
 
 ---
 
 ### FINA290 - Faturas a Pagar
 
-**O que faz:** Agrupa titulos a pagar em uma unica fatura para pagamento consolidado. Permite a selecao de titulos do mesmo fornecedor para composicao de uma fatura unificada.
+**O que faz:** Agrupa títulos a pagar em uma única fatura para pagamento consolidado. Permite a seleção de títulos do mesmo fornecedor para composição de uma fatura unificada.
 
 **Tabelas envolvidas:**
-- SE2 (leitura/escrita) - Titulos a Pagar
+- SE2 (leitura/escrita) - Títulos a Pagar
 - FK2 (escrita) - Faturas
 
 ---
 
-### FINA330 - Compensacao Contas a Receber
+### FINA330 - Compensação Contas a Receber
 
-**O que faz:** Permite compensar titulos a receber entre si. Seleciona um titulo de referencia (normalmente tipo NF) e compensa com outros titulos do mesmo cliente (adiantamentos, notas de credito, etc.). Suporta compensacao com titulos em moeda estrangeira, realizando a conversao pela taxa contratada.
+**O que faz:** Permite compensar títulos a receber entre si. Seleciona um título de referência (normalmente tipo NF) e compensa com outros títulos do mesmo cliente (adiantamentos, notas de crédito, etc.). Suporta compensação com títulos em moeda estrangeira, realizando a conversão pela taxa contratada.
 
 **Tabelas envolvidas:**
-- SE1 (leitura/escrita) - Titulos a Receber
-- SE5 (escrita) - Movimentacao Bancaria
+- SE1 (leitura/escrita) - Títulos a Receber
+- SE5 (escrita) - Movimentação Bancária
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| F330COMP | Manipula dados da compensacao a receber |
+| F330COMP | Manipula dados da compensação a receber |
 
 ---
 
-### FINA340 - Compensacao Contas a Pagar
+### FINA340 - Compensação Contas a Pagar
 
-**O que faz:** Permite compensar titulos a pagar entre si. Funciona de forma similar a FINA330, porem para o lado das obrigacoes. Aceita apenas juros, multa e descontos registrados junto com o titulo (sem vinculo com valores acessorios). Permite tambem o estorno da compensacao.
+**O que faz:** Permite compensar títulos a pagar entre si. Funciona de forma similar à FINA330, porém para o lado das obrigações. Aceita apenas juros, multa e descontos registrados junto com o título (sem vínculo com valores acessórios). Permite também o estorno da compensação.
 
 **Tabelas envolvidas:**
-- SE2 (leitura/escrita) - Titulos a Pagar
-- SE5 (escrita) - Movimentacao Bancaria
+- SE2 (leitura/escrita) - Títulos a Pagar
+- SE5 (escrita) - Movimentação Bancária
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| F340COMP | Manipula dados da compensacao a pagar |
+| F340COMP | Manipula dados da compensação a pagar |
 
 ---
 
 ### FINA430 - Retorno CNAB a Pagar
 
-**O que faz:** Processa os arquivos de retorno CNAB enviados pelo banco para contas a pagar. Confirma ou rejeita pagamentos conforme ocorrencias do arquivo de retorno, de acordo com o layout configurado no CNAB a Pagar (CFGX043).
+**O que faz:** Processa os arquivos de retorno CNAB enviados pelo banco para contas a pagar. Confirma ou rejeita pagamentos conforme ocorrências do arquivo de retorno, de acordo com o layout configurado no CNAB a Pagar (CFGX043).
 
 **Tabelas envolvidas:**
-- SE2 (leitura/escrita) - Titulos a Pagar
-- SE5 (escrita) - Movimentacao Bancaria
-- SEA (leitura/escrita) - Titulos em Bordero
+- SE2 (leitura/escrita) - Títulos a Pagar
+- SE5 (escrita) - Movimentação Bancária
+- SEA (leitura/escrita) - Títulos em Borderô
 - SA6 (leitura) - Bancos
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
 | FA430SE2 | Posiciona tabela SE2 para baixa no retorno CNAB a pagar |
 
 ---
 
-### FINA450 - Compensacao entre Carteiras
+### FINA450 - Compensação entre Carteiras
 
-**O que faz:** Permite compensar titulos a pagar com titulos a receber do mesmo cliente/fornecedor. Requer um titulo a pagar e um titulo a receber disponiveis para compensacao. Zera (total ou parcialmente) os saldos de ambos os titulos de forma cruzada.
+**O que faz:** Permite compensar títulos a pagar com títulos a receber do mesmo cliente/fornecedor. Requer um título a pagar e um título a receber disponíveis para compensação. Zera (total ou parcialmente) os saldos de ambos os títulos de forma cruzada.
 
 **Tabelas envolvidas:**
-- SE1 (leitura/escrita) - Titulos a Receber
-- SE2 (leitura/escrita) - Titulos a Pagar
-- SE5 (escrita) - Movimentacao Bancaria
+- SE1 (leitura/escrita) - Títulos a Receber
+- SE2 (leitura/escrita) - Títulos a Pagar
+- SE5 (escrita) - Movimentação Bancária
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| F450GRAVA | Manipulacao dos arquivos temporarios SE1/SE2 na compensacao |
-| F450OWN1 | Filtro da tabela SE2 na compensacao entre carteiras |
+| F450GRAVA | Manipulação dos arquivos temporários SE1/SE2 na compensação |
+| F450OWN1 | Filtro da tabela SE2 na compensação entre carteiras |
 
 ---
 
-### FINA473 - Conciliacao Bancaria Automatica
+### FINA473 - Conciliação Bancária Automática
 
-**O que faz:** Realiza a conciliacao automatica entre os movimentos registrados no sistema (SE5) e o extrato bancario importado. Compara valores, datas e identificadores para conciliar os registros automaticamente. Complementa a conciliacao manual (FINA380).
+**O que faz:** Realiza a conciliação automática entre os movimentos registrados no sistema (SE5) e o extrato bancário importado. Compara valores, datas e identificadores para conciliar os registros automaticamente. Complementa a conciliação manual (FINA380).
 
 **Tabelas envolvidas:**
-- SE5 (leitura/escrita) - Movimentacao Bancaria (marca E5_RECONC)
-- SIG (leitura) - Extrato Bancario Importado
+- SE5 (leitura/escrita) - Movimentação Bancária (marca E5_RECONC)
+- SIG (leitura) - Extrato Bancário Importado
 - SA6 (leitura) - Bancos
 
 ---
 
-### FINA210 - Recalculo de Saldos Bancarios
+### FINA210 - Recálculo de Saldos Bancários
 
-**O que faz:** Reprocessa os saldos bancarios na SE8 com base nas movimentacoes registradas na SE5. Utilizada para corrigir eventuais inconsistencias entre movimentacoes e saldos.
+**O que faz:** Reprocessa os saldos bancários na SE8 com base nas movimentações registradas na SE5. Utilizada para corrigir eventuais inconsistências entre movimentações e saldos.
 
 **Tabelas envolvidas:**
-- SE5 (leitura) - Movimentacao Bancaria
-- SE8 (escrita) - Saldos Bancarios
+- SE5 (leitura) - Movimentação Bancária
+- SE8 (escrita) - Saldos Bancários
 - SA6 (leitura) - Bancos
 
 ---
 
-### FINA750 - Funcoes Contas a Pagar
+### FINA750 - Funções Contas a Pagar
 
-**O que faz:** Painel centralizado de funcoes para contas a pagar. Oferece acesso rapido as principais operacoes: inclusao de titulos, bordero, baixa automatica, CNAB, compensacao e consultas. Funciona como ponto de entrada unificado para as rotinas de pagamento.
+**O que faz:** Painel centralizado de funções para contas a pagar. Oferece acesso rápido às principais operações: inclusão de títulos, borderô, baixa automática, CNAB, compensação e consultas. Funciona como ponto de entrada unificado para as rotinas de pagamento.
 
 **Tabelas envolvidas:**
-- SE2 (leitura) - Titulos a Pagar
+- SE2 (leitura) - Títulos a Pagar
 - SA6 (leitura) - Bancos
 
 **Pontos de entrada:**
-| Ponto de Entrada | Descricao |
+| Ponto de Entrada | Descrição |
 |------------------|-----------|
-| F750BROW | Manipula opcoes do menu da rotina |
+| F750BROW | Manipula opções do menu da rotina |
 
 ---
 
-## Processos de Negocio
+## Processos de Negócio
 
 ### Fluxo Completo de Contas a Pagar
 
@@ -705,31 +705,31 @@ Armazena os cabecalhos de faturas que agrupam titulos a pagar ou a receber para 
 └─────────────────┘     └─────────────────┘     └─────────────────┘
 ```
 
-#### Passo 1: Inclusao do Titulo a Pagar (FINA050 ou automatico)
+#### Passo 1: Inclusão do Título a Pagar (FINA050 ou automático)
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Rotina** | FINA050 (manual) ou MATA103 (automatico via documento de entrada) |
+| **Rotina** | FINA050 (manual) ou MATA103 (automático via documento de entrada) |
 | **Tabelas** | SE2 (escrita), SED (leitura), SA2 (leitura) |
-| **O que acontece** | Titulo e incluido com fornecedor, valor, vencimento, natureza financeira e condicao de pagamento. Se originado do Compras, o titulo e gerado automaticamente na classificacao do documento de entrada, desdobrado conforme condicao de pagamento (SE4). |
+| **O que acontece** | Título é incluído com fornecedor, valor, vencimento, natureza financeira e condição de pagamento. Se originado do Compras, o título é gerado automaticamente na classificação do documento de entrada, desdobrado conforme condição de pagamento (SE4). |
 | **Resultado** | Registro(s) na SE2 com saldo em aberto |
 
-#### Passo 2: Aprovacao (opcional)
+#### Passo 2: Aprovação (opcional)
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Rotina** | Alcadas/aprovacao configuradas por parametro |
-| **O que acontece** | Se controle de alcada estiver ativo, titulos acima de determinados valores podem exigir aprovacao antes de seguir para pagamento. |
-| **Resultado** | Titulo liberado para pagamento |
+| **Rotina** | Alçadas/aprovação configuradas por parâmetro |
+| **O que acontece** | Se controle de alçada estiver ativo, títulos acima de determinados valores podem exigir aprovação antes de seguir para pagamento. |
+| **Resultado** | Título liberado para pagamento |
 
-#### Passo 3: Bordero de Pagamento (FINA240)
+#### Passo 3: Borderô de Pagamento (FINA240)
 
 | Aspecto | Detalhe |
 |---------|---------|
 | **Rotina** | FINA240 |
 | **Tabelas** | SE2 (leitura), SEA (escrita), SE5 (escrita) |
-| **O que acontece** | Titulos sao agrupados em bordero por banco/agencia/conta. O bordero pode ser impresso ou gerar arquivo TXT para envio ao banco. Os titulos sao marcados com numero do bordero (E2_NUMBOR). |
-| **Resultado** | Bordero gerado, titulos vinculados na SEA, baixa automatica dos titulos |
+| **O que acontece** | Títulos são agrupados em borderô por banco/agência/conta. O borderô pode ser impresso ou gerar arquivo TXT para envio ao banco. Os títulos são marcados com número do borderô (E2_NUMBOR). |
+| **Resultado** | Borderô gerado, títulos vinculados na SEA, baixa automática dos títulos |
 
 #### Passo 4: Remessa CNAB (CFGX043)
 
@@ -737,8 +737,8 @@ Armazena os cabecalhos de faturas que agrupam titulos a pagar ou a receber para 
 |---------|---------|
 | **Rotina** | Configurador CNAB a Pagar (CFGX043) |
 | **Tabelas** | SEA (leitura), FI9 (escrita) |
-| **O que acontece** | Arquivo de remessa (.txt) e gerado conforme layout CNAB configurado (240 ou 400 posicoes). Enviado ao banco com instrucoes de pagamento (tipo, data, valor, favorecido). |
-| **Resultado** | Arquivo CNAB gerado e registrado para controle |
+| **O que acontece** | Arquivo de remessa (.txt) é gerado conforme layout CNAB configurado (240 ou 400 posições). Enviado ao banco com instruções de pagamento (tipo, data, valor, favorecido). |
+| **Resultado** | Arquivo CNAB gerado é registrado para controle |
 
 #### Passo 5: Retorno CNAB (FINA430)
 
@@ -746,17 +746,17 @@ Armazena os cabecalhos de faturas que agrupam titulos a pagar ou a receber para 
 |---------|---------|
 | **Rotina** | FINA430 |
 | **Tabelas** | SE2 (escrita), SE5 (escrita), SEA (escrita) |
-| **O que acontece** | Arquivo de retorno do banco e processado. Ocorrencias confirmam ou rejeitam pagamentos. Titulos confirmados tem a baixa efetivada; rejeitados retornam ao status anterior. |
-| **Resultado** | Titulos baixados ou devolvidos conforme retorno bancario |
+| **O que acontece** | Arquivo de retorno do banco é processado. Ocorrências confirmam ou rejeitam pagamentos. Títulos confirmados têm a baixa efetivada; rejeitados retornam ao status anterior. |
+| **Resultado** | Títulos baixados ou devolvidos conforme retorno bancário |
 
-#### Passo 6: Conciliacao Bancaria (FINA473/FINA380)
+#### Passo 6: Conciliação Bancária (FINA473/FINA380)
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Rotina** | FINA473 (automatica) / FINA380 (manual) |
+| **Rotina** | FINA473 (automática) / FINA380 (manual) |
 | **Tabelas** | SE5 (escrita - marca E5_RECONC), SIG (leitura) |
-| **O que acontece** | Movimentos do sistema (SE5) sao confrontados com o extrato bancario importado (SIG). Movimentos conciliados sao marcados como reconciliados. Divergencias sao sinalizadas para tratamento manual. |
-| **Resultado** | Movimentacoes conciliadas entre sistema e banco |
+| **O que acontece** | Movimentos do sistema (SE5) são confrontados com o extrato bancário importado (SIG). Movimentos conciliados são marcados como reconciliados. Divergências são sinalizadas para tratamento manual. |
+| **Resultado** | Movimentações conciliadas entre sistema e banco |
 
 ### Fluxo Completo de Contas a Receber
 
@@ -774,30 +774,30 @@ Armazena os cabecalhos de faturas que agrupam titulos a pagar ou a receber para 
 └─────────────────┘     └─────────────────┘     └─────────────────┘
 ```
 
-#### Passo 1: Inclusao do Titulo a Receber (FINA040 ou automatico)
+#### Passo 1: Inclusão do Título a Receber (FINA040 ou automático)
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Rotina** | FINA040 (manual) ou MATA461/MATA468 (automatico via faturamento) |
+| **Rotina** | FINA040 (manual) ou MATA461/MATA468 (automático via faturamento) |
 | **Tabelas** | SE1 (escrita), SED (leitura), SA1 (leitura) |
-| **O que acontece** | Titulo e incluido com cliente, valor, vencimento e natureza. Se originado do Faturamento, e gerado automaticamente ao emitir nota fiscal de saida, desdobrado conforme condicao de pagamento. |
+| **O que acontece** | Título é incluído com cliente, valor, vencimento e natureza. Se originado do Faturamento, é gerado automaticamente ao emitir nota fiscal de saída, desdobrado conforme condição de pagamento. |
 | **Resultado** | Registro(s) na SE1 com saldo em aberto |
 
-#### Passo 2: Bordero de Recebimento / Transferencia (FINA060)
+#### Passo 2: Borderô de Recebimento / Transferência (FINA060)
 
 | Aspecto | Detalhe |
 |---------|---------|
 | **Rotina** | FINA060 |
 | **Tabelas** | SE1 (escrita), SEA (escrita) |
-| **O que acontece** | Titulos sao transferidos para carteira de cobranca (simples, descontada, caucionada). Podem ser agrupados em bordero para envio ao banco. |
-| **Resultado** | Titulos vinculados na SEA com situacao de cobranca definida |
+| **O que acontece** | Títulos são transferidos para carteira de cobrança (simples, descontada, caucionada). Podem ser agrupados em borderô para envio ao banco. |
+| **Resultado** | Títulos vinculados na SEA com situação de cobrança definida |
 
-#### Passo 3: Remessa CNAB (cobranca)
+#### Passo 3: Remessa CNAB (cobrança)
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **O que acontece** | Arquivo de remessa CNAB de cobranca e gerado com instrucoes ao banco (cobrar, protestar, alterar vencimento, etc.). |
-| **Resultado** | Arquivo CNAB enviado ao banco para cobranca |
+| **O que acontece** | Arquivo de remessa CNAB de cobrança é gerado com instruções ao banco (cobrar, protestar, alterar vencimento, etc.). |
+| **Resultado** | Arquivo CNAB enviado ao banco para cobrança |
 
 #### Passo 4: Retorno CNAB (FINA200)
 
@@ -805,8 +805,8 @@ Armazena os cabecalhos de faturas que agrupam titulos a pagar ou a receber para 
 |---------|---------|
 | **Rotina** | FINA200 |
 | **Tabelas** | SE1 (escrita), SE5 (escrita), SEA (escrita) |
-| **O que acontece** | Arquivo de retorno do banco e processado. Ocorrencias indicam: confirmacao de pagamento, rejeicao, protesto, alteracao de vencimento. Titulos pagos sao baixados automaticamente. |
-| **Resultado** | Titulos baixados ou com instrucoes processadas |
+| **O que acontece** | Arquivo de retorno do banco é processado. Ocorrências indicam: confirmação de pagamento, rejeição, protesto, alteração de vencimento. Títulos pagos são baixados automaticamente. |
+| **Resultado** | Títulos baixados ou com instruções processadas |
 
 ### Fluxo de Baixa Manual
 
@@ -814,7 +814,7 @@ Armazena os cabecalhos de faturas que agrupam titulos a pagar ou a receber para 
 Titulo em aberto (SE1/SE2) → Baixa Manual (FINA070/FINA080) → Movimentacao Bancaria (SE5) → Saldo Bancario (SE8)
 ```
 
-### Fluxo de Compensacao
+### Fluxo de Compensação
 
 ```
 Titulo a Receber (SE1) + Titulo a Pagar (SE2) → Compensacao entre Carteiras (FINA450) → Abatimento mutuo de saldos
@@ -822,145 +822,145 @@ Titulo a Receber (SE1) + Titulo a Pagar (SE2) → Compensacao entre Carteiras (F
 
 ---
 
-## Regras de Negocio
+## Regras de Negócio
 
-### Campos obrigatorios por rotina
+### Campos obrigatórios por rotina
 
 **Contas a Receber (FINA040 - SE1):**
-- E1_PREFIXO (Prefixo do titulo)
-- E1_NUM (Numero do titulo)
-- E1_TIPO (Tipo do titulo)
+- E1_PREFIXO (Prefixo do título)
+- E1_NUM (Número do título)
+- E1_TIPO (Tipo do título)
 - E1_CLIENTE + E1_LOJA (Cliente)
 - E1_NATUREZ (Natureza financeira)
-- E1_EMISSAO (Data de emissao)
+- E1_EMISSAO (Data de emissão)
 - E1_VENCTO (Data de vencimento)
-- E1_VALOR (Valor do titulo)
+- E1_VALOR (Valor do título)
 
 **Contas a Pagar (FINA050 - SE2):**
-- E2_PREFIXO (Prefixo do titulo)
-- E2_NUM (Numero do titulo)
-- E2_TIPO (Tipo do titulo)
+- E2_PREFIXO (Prefixo do título)
+- E2_NUM (Número do título)
+- E2_TIPO (Tipo do título)
 - E2_FORNECE + E2_LOJA (Fornecedor)
 - E2_NATUREZ (Natureza financeira)
-- E2_EMISSAO (Data de emissao)
+- E2_EMISSAO (Data de emissão)
 - E2_VENCTO (Data de vencimento)
-- E2_VALOR (Valor do titulo)
+- E2_VALOR (Valor do título)
 
 **Baixa Manual a Pagar (FINA080 - SE5):**
-- Banco/Agencia/Conta de pagamento
+- Banco/Agência/Conta de pagamento
 - Data da baixa
 - Valor da baixa
 - Motivo da baixa
 
 **Baixa Manual a Receber (FINA070 - SE5):**
-- Banco/Agencia/Conta de recebimento
+- Banco/Agência/Conta de recebimento
 - Data da baixa
 - Valor recebido
 - Motivo da baixa
 
-### Validacoes principais
+### Validações principais
 
-| Validacao | Descricao |
+| Validação | Descrição |
 |-----------|-----------|
-| Saldo do titulo | O valor da baixa (parcial ou total) nunca pode ultrapassar o saldo em aberto do titulo (E1_SALDO ou E2_SALDO) |
-| Titulo em bordero | Titulos vinculados a bordero somente podem ser baixados totalmente na FINA080; baixa parcial nao e permitida |
-| Duplicidade de titulo | Verifica duplicidade de numero de titulo por cliente/fornecedor (chave unica: FILIAL + PREFIXO + NUM + PARCELA + TIPO + CLIFOR + LOJA) |
-| Data da baixa | Data da baixa nao pode ser anterior a data de emissao do titulo (exceto se parametro permitir) |
-| Natureza obrigatoria | Todo titulo deve ter natureza financeira valida cadastrada na SED |
-| Retencoes tributarias | Se a natureza configurar calculo de retencoes (IRRF, PIS, COFINS, CSLL, ISS, INSS), os valores sao calculados automaticamente e deduzidos do titulo |
-| Motivo de baixa | Na baixa manual, e obrigatorio informar motivo de baixa previamente cadastrado na tabela de motivos |
-| Fornecedor/Cliente valido | Fornecedor (SE2→SA2) ou cliente (SE1→SA1) deve existir e nao estar bloqueado |
-| Estorno de baixa | Ao estornar uma baixa, e gerado registro na SE5 com E5_SITUACA = 'E' (estorno), recompondo o saldo do titulo |
+| Saldo do título | O valor da baixa (parcial ou total) nunca pode ultrapassar o saldo em aberto do título (E1_SALDO ou E2_SALDO) |
+| Título em borderô | Títulos vinculados a borderô somente podem ser baixados totalmente na FINA080; baixa parcial não é permitida |
+| Duplicidade de título | Verifica duplicidade de número de título por cliente/fornecedor (chave única: FILIAL + PREFIXO + NUM + PARCELA + TIPO + CLIFOR + LOJA) |
+| Data da baixa | Data da baixa não pode ser anterior à data de emissão do título (exceto se parâmetro permitir) |
+| Natureza obrigatória | Todo título deve ter natureza financeira válida cadastrada na SED |
+| Retenções tributárias | Se a natureza configurar cálculo de retenções (IRRF, PIS, COFINS, CSLL, ISS, INSS), os valores são calculados automaticamente e deduzidos do título |
+| Motivo de baixa | Na baixa manual, é obrigatório informar motivo de baixa previamente cadastrado na tabela de motivos |
+| Fornecedor/Cliente válido | Fornecedor (SE2→SA2) ou cliente (SE1→SA1) deve existir e não estar bloqueado |
+| Estorno de baixa | Ao estornar uma baixa, é gerado registro na SE5 com E5_SITUACA = 'E' (estorno), recompondo o saldo do título |
 
 ### Gatilhos SX7 relevantes
 
 | Campo origem | Campo destino | Regra | Tabela lookup |
 |-------------|---------------|-------|---------------|
 | E1_CLIENTE | E1_NOMCLI | SA1->A1_NREDUZ | SA1 |
-| E1_NATUREZ | (retencoes) | SED->ED_CALCIRF, ED_CALCPIS, etc. | SED |
+| E1_NATUREZ | (retenções) | SED->ED_CALCIRF, ED_CALCPIS, etc. | SED |
 | E2_FORNECE | E2_NOMFOR | SA2->A2_NREDUZ | SA2 |
-| E2_NATUREZ | (retencoes) | SED->ED_CALCIRF, ED_CALCPIS, etc. | SED |
-| E1_VENCTO | E1_VENCREA | Calcula vencimento real (dias uteis) | - |
-| E2_VENCTO | E2_VENCREA | Calcula vencimento real (dias uteis) | - |
+| E2_NATUREZ | (retenções) | SED->ED_CALCIRF, ED_CALCPIS, etc. | SED |
+| E1_VENCTO | E1_VENCREA | Calcula vencimento real (dias úteis) | - |
+| E2_VENCTO | E2_VENCREA | Calcula vencimento real (dias úteis) | - |
 
-### Tipos de titulo mais comuns
+### Tipos de título mais comuns
 
-| Tipo | Descricao | Carteira |
+| Tipo | Descrição | Carteira |
 |------|-----------|----------|
 | NF | Nota Fiscal / Duplicata | CP e CR |
 | DP | Duplicata | CP e CR |
 | CH | Cheque | CR |
-| NCC | Nota de Credito ao Cliente | CR (credito) |
+| NCC | Nota de Crédito ao Cliente | CR (crédito) |
 | RA | Recebimento Antecipado (adiantamento) | CR |
 | PA | Pagamento Antecipado (adiantamento) | CP |
 | TX | Impostos/Taxas | CP |
-| PR | Provisao | CP |
+| PR | Provisão | CP |
 | AB | Abatimento | CP e CR |
-| NC | Nota de Credito ao Fornecedor | CP (credito) |
+| NC | Nota de Crédito ao Fornecedor | CP (crédito) |
 
-### Pontos de entrada mais utilizados no modulo
+### Pontos de entrada mais utilizados no módulo
 
-| Ponto de Entrada | Rotina | Descricao |
+| Ponto de Entrada | Rotina | Descrição |
 |------------------|--------|-----------|
-| FA040INC | FINA040 | Validacao customizada na inclusao do titulo a receber |
-| M040SE1 | FINA040 | Pos-gravacao do titulo a receber |
-| F050BROW | FINA050 | Pre-validacao no browse do contas a pagar |
-| FA050GRV | FINA050 | Manipula dados antes da gravacao do titulo a pagar |
-| F070VDATA | FINA070 | Validacao de dados da baixa a receber |
+| FA040INC | FINA040 | Validação customizada na inclusão do título a receber |
+| M040SE1 | FINA040 | Pós-gravação do título a receber |
+| F050BROW | FINA050 | Pré-validação no browse do contas a pagar |
+| FA050GRV | FINA050 | Manipula dados antes da gravação do título a pagar |
+| F070VDATA | FINA070 | Validação de dados da baixa a receber |
 | F070INCSE5 | FINA070 | Manipula SE5 gerada pela baixa a receber |
-| F080ACRE | FINA080 | Altera acrescimo/decrescimo na baixa a pagar |
+| F080ACRE | FINA080 | Altera acréscimo/decréscimo na baixa a pagar |
 | F080INCSE5 | FINA080 | Manipula SE5 gerada pela baixa a pagar |
-| F060BORDE | FINA060 | Manipula dados do bordero de recebimento |
-| F240MARK | FINA240 | Altera MarkBrowse do bordero de pagamento |
-| F240PCB | FINA240 | Validacao do cancelamento de bordero |
-| F241IRAN | FINA241 | Customizacao no bordero de impostos |
+| F060BORDE | FINA060 | Manipula dados do borderô de recebimento |
+| F240MARK | FINA240 | Altera MarkBrowse do borderô de pagamento |
+| F240PCB | FINA240 | Validação do cancelamento de borderô |
+| F241IRAN | FINA241 | Customização no borderô de impostos |
 | FA200RET | FINA200 | Manipula dados do retorno CNAB a receber |
 | FA430SE2 | FINA430 | Posiciona SE2 no retorno CNAB a pagar |
-| F450GRAVA | FINA450 | Manipula SE1/SE2 na compensacao entre carteiras |
-| FINALEG | Varias | Manipula legendas de cores no browse financeiro |
+| F450GRAVA | FINA450 | Manipula SE1/SE2 na compensação entre carteiras |
+| FINALEG | Várias | Manipula legendas de cores no browse financeiro |
 
 ---
 
-## Integracoes
+## Integrações
 
 ### Financeiro - Compras
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Quando** | Na classificacao do Documento de Entrada (MATA103) |
-| **O que acontece** | O modulo de Compras gera automaticamente titulos a pagar (SE2) ao classificar um documento de entrada. Os titulos sao desdobrados conforme a condicao de pagamento (SE4). O prefixo e numero do titulo sao baseados no numero da NF. A natureza financeira e determinada pela TES. |
-| **Tabelas afetadas** | SE2 (Titulos a Pagar gerados automaticamente) |
-| **Observacao** | O titulo fica disponivel no SIGAFIN para bordero, pagamento e baixa. Alteracoes no titulo via FINA050 nao retroagem ao documento de entrada |
+| **Quando** | Na classificação do Documento de Entrada (MATA103) |
+| **O que acontece** | O módulo de Compras gera automaticamente títulos a pagar (SE2) ao classificar um documento de entrada. Os títulos são desdobrados conforme a condição de pagamento (SE4). O prefixo e número do título são baseados no número da NF. A natureza financeira é determinada pela TES. |
+| **Tabelas afetadas** | SE2 (Títulos a Pagar gerados automaticamente) |
+| **Observação** | O título fica disponível no SIGAFIN para borderô, pagamento e baixa. Alterações no título via FINA050 não retroagem ao documento de entrada |
 
 ### Financeiro - Faturamento
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Quando** | Na emissao da Nota Fiscal de Saida (MATA461/MATA468) |
-| **O que acontece** | O modulo de Faturamento gera automaticamente titulos a receber (SE1) ao emitir nota fiscal de saida. Os titulos sao desdobrados conforme a condicao de pagamento (SE4). O prefixo, numero e tipo do titulo sao baseados nos dados da NF de saida. |
-| **Tabelas afetadas** | SE1 (Titulos a Receber gerados automaticamente) |
-| **Observacao** | Comissoes de vendedores (E1_VEND1..5 / E1_COMIS1..5) sao herdadas do pedido de venda ou configuracao do cadastro de clientes |
+| **Quando** | Na emissão da Nota Fiscal de Saída (MATA461/MATA468) |
+| **O que acontece** | O módulo de Faturamento gera automaticamente títulos a receber (SE1) ao emitir nota fiscal de saída. Os títulos são desdobrados conforme a condição de pagamento (SE4). O prefixo, número e tipo do título são baseados nos dados da NF de saída. |
+| **Tabelas afetadas** | SE1 (Títulos a Receber gerados automaticamente) |
+| **Observação** | Comissões de vendedores (E1_VEND1..5 / E1_COMIS1..5) são herdadas do pedido de venda ou configuração do cadastro de clientes |
 
 ### Financeiro -> Contabilidade
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Quando** | Na inclusao de titulos (SE1/SE2), na baixa (FINA070/FINA080/FINA090/FINA110), na movimentacao bancaria (FINA100) e na compensacao |
-| **O que acontece** | Gera lancamentos contabeis na CT2 conforme Lancamento Padrao (CT5) configurado. Na inclusao: debita contas de clientes/fornecedores e credita contas de receita/despesa. Na baixa: debita/credita contas de banco e abate o titulo. |
-| **Tabelas afetadas** | CT2 (Lancamentos Contabeis) |
-| **Parametro** | A contabilizacao e controlada pelo Lancamento Padrao (CT5) e pela flag MV_CTBFLAG |
-| **Observacao** | A contabilizacao pode ser online (no momento da operacao) ou offline (via rotina CTBAFIN em lote) |
+| **Quando** | Na inclusão de títulos (SE1/SE2), na baixa (FINA070/FINA080/FINA090/FINA110), na movimentação bancária (FINA100) e na compensação |
+| **O que acontece** | Gera lançamentos contábeis na CT2 conforme Lançamento Padrão (CT5) configurado. Na inclusão: debita contas de clientes/fornecedores e credita contas de receita/despesa. Na baixa: debita/credita contas de banco e abate o título. |
+| **Tabelas afetadas** | CT2 (Lançamentos Contábeis) |
+| **Parâmetro** | A contabilização é controlada pelo Lançamento Padrão (CT5) e pela flag MV_CTBFLAG |
+| **Observação** | A contabilização pode ser online (no momento da operação) ou offline (via rotina CTBAFIN em lote) |
 
-### Financeiro -> Fiscal (Retencoes)
+### Financeiro -> Fiscal (Retenções)
 
 | Aspecto | Detalhe |
 |---------|---------|
-| **Quando** | Na inclusao e/ou baixa de titulos a pagar e a receber |
-| **O que acontece** | Com base na natureza financeira (SED), o sistema calcula automaticamente as retencoes tributarias: IRRF, PIS, COFINS, CSLL, ISS e INSS. Os valores sao deduzidos do titulo e podem gerar titulos de imposto separados (tipo TX). As retencoes sao consideradas nas obrigacoes acessorias (EFD-REINF, DIRF, etc.). |
-| **Tabelas afetadas** | SE2 (titulos de imposto gerados), SFT (escrituracao fiscal quando aplicavel) |
-| **Observacao** | A configuracao de retencoes e feita na natureza financeira (SED) e nos parametros MV_ALIQIRF, MV_VLRETIR, MV_VRETPIS, MV_VRETCOF, MV_VRETCSL |
+| **Quando** | Na inclusão e/ou baixa de títulos a pagar e a receber |
+| **O que acontece** | Com base na natureza financeira (SED), o sistema calcula automaticamente as retenções tributárias: IRRF, PIS, COFINS, CSLL, ISS e INSS. Os valores são deduzidos do título e podem gerar títulos de imposto separados (tipo TX). As retenções são consideradas nas obrigações acessórias (EFD-REINF, DIRF, etc.). |
+| **Tabelas afetadas** | SE2 (títulos de imposto gerados), SFT (escrituração fiscal quando aplicável) |
+| **Observação** | A configuração de retenções é feita na natureza financeira (SED) e nos parâmetros MV_ALIQIRF, MV_VLRETIR, MV_VRETPIS, MV_VRETCOF, MV_VRETCSL |
 
-### Resumo das integracoes do Financeiro
+### Resumo das integrações do Financeiro
 
 ```
                     Compras (MATA103)              Faturamento (MATA461/468)
@@ -989,32 +989,32 @@ Titulo a Receber (SE1) + Titulo a Pagar (SE2) → Compensacao entre Carteiras (F
 
 ## Cadastros Auxiliares
 
-| Rotina | Descricao | Tabela |
+| Rotina | Descrição | Tabela |
 |--------|-----------|--------|
 | FINA010 | Naturezas Financeiras | SED |
 | FINA020 | Bancos | SA6 |
 | FINA030 | Moedas | CTO |
-| FINA140 | Ocorrencias CNAB | FI2 |
+| FINA140 | Ocorrências CNAB | FI2 |
 | CFGX043 | Configurador CNAB a Pagar | SX1/Tabelas CNAB |
 | CFGX042 | Configurador CNAB a Receber | SX1/Tabelas CNAB |
-| FINA986 | Complemento do Titulo (Pagar/Receber) | FKD |
-| FINA250 | Rastreamento de Titulos | SE1/SE2/SE5 |
-| FINA210 | Recalculo de Saldos Bancarios | SE8/SE5 |
-| FINA380 | Conciliacao Bancaria Manual | SE5/SIG |
-| FINA473 | Conciliacao Bancaria Automatica | SE5/SIG |
+| FINA986 | Complemento do Título (Pagar/Receber) | FKD |
+| FINA250 | Rastreamento de Títulos | SE1/SE2/SE5 |
+| FINA210 | Recálculo de Saldos Bancários | SE8/SE5 |
+| FINA380 | Conciliação Bancária Manual | SE5/SIG |
+| FINA473 | Conciliação Bancária Automática | SE5/SIG |
 | FINA710 | Novo Gestor Financeiro | F75/F76/SE1/SE2 |
 
 ---
 
-## Parametros Globais do Modulo (MV_*)
+## Parâmetros Globais do Módulo (MV_*)
 
-| Parametro | Tipo | Descricao |
+| Parâmetro | Tipo | Descrição |
 |-----------|------|-----------|
-| MV_1DUP | C | Numero inicial da primeira duplicata |
-| MV_ALIQIRF | N | Aliquota padrao de IRRF |
-| MV_MASCNAT | C | Mascara do codigo da natureza do titulo financeiro (tipo C, padrao "19") |
-| MV_VLRETIR | N | Valor minimo para retencao de IRRF (padrao 10.00) |
-| MV_NUMBORP | C | Numeracao sequencial de borderos a pagar |
-| MV_NUMBORR | C | Numeracao sequencial de borderos a receber |
+| MV_1DUP | C | Número inicial da primeira duplicata |
+| MV_ALIQIRF | N | Alíquota padrão de IRRF |
+| MV_MASCNAT | C | Máscara do código da natureza do título financeiro (tipo C, padrão "19") |
+| MV_VLRETIR | N | Valor mínimo para retenção de IRRF (padrão 10.00) |
+| MV_NUMBORP | C | Numeração sequencial de borderôs a pagar |
+| MV_NUMBORR | C | Numeração sequencial de borderôs a receber |
 
-> **Nota:** Esta tabela contem apenas parametros confirmados no TDN e nos fontes do Protheus. Existem centenas de outros parametros MV_* utilizados pelo modulo Financeiro (impostos, retencoes, contabilizacao, integracao, etc.) que podem ser consultados diretamente na tabela SX6 do ambiente Protheus.
+> **Nota:** Esta tabela contém apenas parâmetros confirmados no TDN e nos fontes do Protheus. Existem centenas de outros parâmetros MV_* utilizados pelo módulo Financeiro (impostos, retenções, contabilização, integração, etc.) que podem ser consultados diretamente na tabela SX6 do ambiente Protheus.
