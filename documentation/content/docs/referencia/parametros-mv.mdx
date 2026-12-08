@@ -106,7 +106,7 @@ PutMV("MV_ESTADO", "RJ")  // Altera o parametro de estado para "RJ"
 
 ## Leitura Direta da SX6 (não recomendada)
 
-> **Aviso**: o acesso direto a SX6 via `DbSelectArea`/`DbSeek` e o padrão desencorajado (bloqueado pelas regras SonarQube da TOTVS). Para ler ou gravar um parâmetro, use `SuperGetMV()`, `GetMV()` e `PutMV()`; para checar existência, `FWSX6Util():ExistsParam()`. Não há API documentada para listar parâmetros por prefixo, então o exemplo abaixo serve apenas para ilustrar a estrutura da tabela.
+> **Aviso**: o acesso direto a SX6 via `DbSelectArea`/`DbSeek` é o padrão desencorajado (bloqueado pelas regras SonarQube da TOTVS). Para ler ou gravar um parâmetro, use `SuperGetMV()`, `GetMV()` e `PutMV()`; para checar existência, `FWSX6Util():ExistsParam()`. Não há API documentada para listar parâmetros por prefixo, então o exemplo abaixo serve apenas para ilustrar a estrutura da tabela.
 
 {/* advpl-lint: anti-exemplo */}
 ```c
@@ -138,7 +138,7 @@ Return
 Um parâmetro pode ter valores diferentes por filial. O campo `X6_FIL` determina o escopo:
 
 - **Vazio**: O parâmetro se aplica a todas as filiais
-- **Código da filial**: O parâmetro se aplica apenas aquela filial
+- **Código da filial**: O parâmetro se aplica apenas àquela filial
 
 Isso permite que ambientes multi-filial se comportem de forma diferente conforme a filial ativa.
 
