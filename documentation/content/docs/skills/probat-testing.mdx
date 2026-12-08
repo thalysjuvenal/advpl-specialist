@@ -1,15 +1,15 @@
 ---
 title: ProBat Testing
-description: Geracao de testes unitarios ProBat para classes e funcoes TLPP no TOTVS Protheus
+description: Geração de testes unitários ProBat para classes e funções TLPP no TOTVS Protheus
 ---
 
 # ProBat Testing
 
-ProBat e o motor de testes unitarios nativo do tlppCore para criar e executar testes em programas TLPP no TOTVS Protheus. O nome vem do Latim e significa "prova/testes". Suporta testes unitarios, funcionais e de integracao, analise de cobertura de codigo, workflows TDD e integracao CI/CD.
+ProBat é o motor de testes unitários nativo do tlppCore para criar e executar testes em programas TLPP no TOTVS Protheus. O nome vem do Latim e significa "prova/testes". Suporta testes unitários, funcionais e de integração, análise de cobertura de código, workflows TDD e integração CI/CD.
 
-> **ProBat so funciona com TLPP.** Testes para fontes ADVPL tambem devem ser escritos em TLPP. Se o codigo alvo e `.prw`, o arquivo de teste ainda e `.tlpp`.
+> **ProBat só funciona com TLPP.** Testes para fontes ADVPL também devem ser escritos em TLPP. Se o código alvo é `.prw`, o arquivo de teste ainda é `.tlpp`.
 
-## Include Obrigatorio
+## Include Obrigatório
 
 Todo arquivo de teste deve incluir o header ProBat:
 
@@ -17,27 +17,27 @@ Todo arquivo de teste deve incluir o header ProBat:
 #include "tlpp-probat.th"
 ```
 
-Se usar features do tlppCore (JsonObject, REST, etc.), incluir tambem:
+Se usar features do tlppCore (JsonObject, REST, etc.), incluir também:
 
 ```c
 #include "tlpp-core.th"
 #include "tlpp-probat.th"
 ```
 
-## Convencao de Namespace
+## Convenção de Namespace
 
-Namespaces de teste seguem o padrao `test.<module>` ou `custom.tests.<module>`:
+Namespaces de teste seguem o padrão `test.<module>` ou `custom.tests.<module>`:
 
 ```c
 namespace test.financeiro
 namespace custom.tests.faturamento
 ```
 
-## Anotacoes
+## Anotações
 
 ### @TestFixture
 
-Marca uma funcao ou classe como fixture de teste. Esta e a **unica** forma do ProBat descobrir codigo de teste.
+Marca uma função ou classe como fixture de teste. Esta é a **única** forma do ProBat descobrir código de teste.
 
 ```c
 // Minimo
@@ -52,28 +52,28 @@ Marca uma funcao ou classe como fixture de teste. Esta e a **unica** forma do Pr
 @TestFixture(rwa=.F.)        // Alias curto para runWithAll
 ```
 
-| Propriedade | Tipo | Descricao |
+| Propriedade | Tipo | Descrição |
 |-------------|------|-----------|
 | `owner` | Character | Identificador do time ou autor |
 | `target` | Character | Arquivo fonte sendo testado (para rastreabilidade) |
-| `suite` | Character | Nome da suite (para execucao agrupada) |
-| `priority` | Numeric | Ordem de execucao (menor = primeiro) |
-| `runWithAll` / `rwa` | Logical | Se `.F.`, teste e excluido do modo "executar todos" |
+| `suite` | Character | Nome da suite (para execução agrupada) |
+| `priority` | Numeric | Ordem de execução (menor = primeiro) |
+| `runWithAll` / `rwa` | Logical | Se `.F.`, teste é excluído do modo "executar todos" |
 
 ### @Test
 
-Marca um metodo em uma classe `@TestFixture` como um teste a executar. O parametro de descricao e **obrigatorio**.
+Marca um método em uma classe `@TestFixture` como um teste a executar. O parâmetro de descrição é **obrigatório**.
 
 ```c
 @Test('descricao do que esta sendo testado')
 public method myTestMethod()
 ```
 
-> Se uma classe tem `@TestFixture` mas nenhum metodo com `@Test`, o resultado sera SKIPPED.
+> Se uma classe tem `@TestFixture` mas nenhum método com `@Test`, o resultado será SKIPPED.
 
 ### @OneTimeSetUp (executa uma vez antes de todos os testes)
 
-Marca um metodo para executar **uma vez** antes de todos os metodos `@Test` na classe.
+Marca um método para executar **uma vez** antes de todos os métodos `@Test` na classe.
 
 ```c
 @OneTimeSetUp()
@@ -82,25 +82,25 @@ public method initDatabase()
 
 ### @Setup (executa antes de cada teste)
 
-Marca um metodo para executar **antes de cada** metodo `@Test`.
+Marca um método para executar **antes de cada** método `@Test`.
 
 ```c
 @Setup()
 public method resetState()
 ```
 
-### @TearDown (executa apos cada teste)
+### @TearDown (executa após cada teste)
 
-Marca um metodo para executar **apos cada** metodo `@Test`.
+Marca um método para executar **após cada** método `@Test`.
 
 ```c
 @TearDown()
 public method cleanupState()
 ```
 
-### @OneTimeTearDown (executa uma vez apos todos os testes)
+### @OneTimeTearDown (executa uma vez após todos os testes)
 
-Marca um metodo para executar **uma vez** apos todos os metodos `@Test` na classe.
+Marca um método para executar **uma vez** após todos os métodos `@Test` na classe.
 
 ```c
 @OneTimeTearDown()
@@ -109,7 +109,7 @@ public method closeConnections()
 
 ### @Skip
 
-Pula uma fixture de teste inteira (funcao ou classe) ou um metodo especifico. Suporta filtros condicionais.
+Pula uma fixture de teste inteira (função ou classe) ou um método específico. Suporta filtros condicionais.
 
 ```c
 // Pular incondicionalmente
@@ -134,7 +134,7 @@ public method testExpectedError()
 
 ### SKIPASSERT (comando inline)
 
-Pula apenas a proxima assertion. Util para skip condicional dentro de um teste.
+Pula apenas a próxima assertion. Útil para skip condicional dentro de um teste.
 
 ```c
 SKIPASSERT
@@ -146,7 +146,7 @@ SKIPASSERT SYSTEM "windows"
 SKIPASSERT APPSERVERNAME "HARPIA"
 ```
 
-## Funcoes de Assertion
+## Funções de Assertion
 
 Todas as assertions pertencem ao namespace `tlpp.probat`. Podem ser chamadas usando a diretiva de namespace ou com o nome completo qualificado.
 
@@ -159,9 +159,9 @@ assertEquals(xValue, xExpected, 'descricao')
 tlpp.probat.assertEquals(xValue, xExpected, 'descricao')
 ```
 
-### Referencia Completa de Assertions
+### Referência Completa de Assertions
 
-| Funcao | Assinatura | Descricao |
+| Função | Assinatura | Descrição |
 |--------|-----------|-----------|
 | `assertEquals` | `(xValue, xExpected [, cDesc])` | Valores devem ser iguais |
 | `assertNotEquals` | `(xValue, xExpected [, cDesc])` | Valores devem ser diferentes |
@@ -181,7 +181,7 @@ tlpp.probat.assertEquals(xValue, xExpected, 'descricao')
 | `assertError` | `(cDesc)` | Registra um resultado negativo (sempre falha) |
 | `assertWarning` | `(cDesc)` | Registra um aviso (sem impacto em passa/falha) |
 
-## Ciclo de Vida de Execucao (Baseado em Classe)
+## Ciclo de Vida de Execução (Baseado em Classe)
 
 ```
 Constructor (new)
@@ -203,24 +203,24 @@ Constructor (new)
         +-- @OneTimeTearDown methods (uma vez)
 ```
 
-## Execucao de Testes
+## Execução de Testes
 
-### Via REST API (programatico)
+### Via REST API (programático)
 
-Testes podem ser descobertos e executados usando a REST API do ProBat ou pelo runner principal. Consulte o repositorio oficial `tlpp-probat-samples` para exemplos de execucao baseada em script.
+Testes podem ser descobertos e executados usando a REST API do ProBat ou pelo runner principal. Consulte o repositório oficial `tlpp-probat-samples` para exemplos de execução baseada em script.
 
-### Via Extensao VSCode
+### Via Extensão VSCode
 
-TOTVS fornece uma extensao VSCode para ProBat que integra descoberta e execucao de testes diretamente no editor.
+TOTVS fornece uma extensão VSCode para ProBat que integra descoberta e execução de testes diretamente no editor.
 
 ## Arquivos de Suporte
 
-Esta referencia inclui o seguinte arquivo de referencia:
+Esta referência inclui o seguinte arquivo de referência:
 
-- **patterns-unit-tests.md** - Templates e padroes para escrever testes ProBat
+- **patterns-unit-tests.md** - Templates e padrões para escrever testes ProBat
 
-## Referencias Externas
+## Referências Externas
 
-- [Repositorio oficial de exemplos](https://github.com/totvs/tlpp-probat-samples) - Exemplos oficiais de ProBat da TOTVS
-- [TDN ProBat](https://tdn.totvs.com/display/tec/PROBAT) - Documentacao oficial no TOTVS Developer Network
-- [TDN Asserts](https://tdn.totvs.com/display/tec/d+-+Asserts) - Referencia das funcoes de assertion
+- [Repositório oficial de exemplos](https://github.com/totvs/tlpp-probat-samples) - Exemplos oficiais de ProBat da TOTVS
+- [TDN ProBat](https://tdn.totvs.com/display/tec/PROBAT) - Documentação oficial no TOTVS Developer Network
+- [TDN Asserts](https://tdn.totvs.com/display/tec/d+-+Asserts) - Referência das funções de assertion

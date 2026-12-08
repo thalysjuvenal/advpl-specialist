@@ -1,36 +1,36 @@
 ---
 title: ADVPL/TLPP Refactoring
-description: Padroes e regras para refatoracao segura de codigo ADVPL/TLPP no TOTVS Protheus
+description: Padrões e regras para refatoração segura de código ADVPL/TLPP no TOTVS Protheus
 ---
 
 # ADVPL/TLPP Refactoring
 
-Padroes e regras para refatoracao segura de codigo ADVPL/TLPP no TOTVS Protheus. Foca em melhorar a estrutura do codigo sem alterar o comportamento.
+Padrões e regras para refatoração segura de código ADVPL/TLPP no TOTVS Protheus. Foca em melhorar a estrutura do código sem alterar o comportamento.
 
 ## Arquivos da Skill
 
-| Arquivo | Conteudo |
+| Arquivo | Conteúdo |
 |---------|----------|
-| `SKILL.md` e `reference.md` | Padroes estruturais RF-001 a RF-006, processo e regras de seguranca |
-| `patterns-modernization.md` | Padroes de modernizacao RF-007 a RF-012, com candidatos encontrados pelo motor de lint |
+| `SKILL.md` e `reference.md` | Padrões estruturais RF-001 a RF-006, processo e regras de segurança |
+| `patterns-modernization.md` | Padrões de modernização RF-007 a RF-012, com candidatos encontrados pelo motor de lint |
 
 ## Quando Usar
 
-- Funcoes muito longas (>100 linhas)
-- Codigo duplicado entre arquivos ou funcoes
-- Condicionais aninhados complexos (>3 niveis de profundidade)
-- Variaveis com nomes pouco claros
-- Codigo morto (blocos inalcancaveis, variaveis/funcoes nao usadas)
-- Funcoes "deus" que fazem coisas demais
-- APIs legadas apontadas pelo lint (`TCQuery` concatenada, `ConOut`, `CriaTrab`/`DbCreate`, `IIf`, acesso direto ao SX) - veja a secao de modernizacao
+- Funções muito longas (>100 linhas)
+- Código duplicado entre arquivos ou funções
+- Condicionais aninhados complexos (>3 níveis de profundidade)
+- Variáveis com nomes pouco claros
+- Código morto (blocos inalcançáveis, variáveis/funções não usadas)
+- Funções "deus" que fazem coisas demais
+- APIs legadas apontadas pelo lint (`TCQuery` concatenada, `ConOut`, `CriaTrab`/`DbCreate`, `IIf`, acesso direto ao SX) - veja a seção de modernização
 
-## Padroes de Refatoracao
+## Padrões de Refatoração
 
-### RF-001: Extrair Funcao (Complexidade: BAIXA)
+### RF-001: Extrair Função (Complexidade: BAIXA)
 
-**Detectar:** Corpo da funcao > 100 linhas com blocos logicos identificaveis
-**Acao:** Extrair bloco logico em uma nova Static Function
-**Regra:** A funcao extraida deve receber todos os dados necessarios como parametros (sem Private/Public compartilhados)
+**Detectar:** Corpo da função > 100 linhas com blocos lógicos identificáveis
+**Ação:** Extrair bloco lógico em uma nova Static Function
+**Regra:** A função extraída deve receber todos os dados necessários como parâmetros (sem Private/Public compartilhados)
 
 Antes:
 ```c
@@ -66,8 +66,8 @@ Return lOk
 
 ### RF-002: Simplificar Condicionais (Complexidade: BAIXA)
 
-**Detectar:** If aninhado > 3 niveis de profundidade, ou cadeias longas de If/ElseIf
-**Acao:** Usar early return, guard clauses ou Do Case
+**Detectar:** If aninhado > 3 níveis de profundidade, ou cadeias longas de If/ElseIf
+**Ação:** Usar early return, guard clauses ou Do Case
 
 Antes:
 ```c
@@ -94,16 +94,16 @@ EndIf
 // codigo principal
 ```
 
-### RF-003: Remover Codigo Morto (Complexidade: BAIXA)
+### RF-003: Remover Código Morto (Complexidade: BAIXA)
 
-**Detectar:** Variaveis declaradas mas nunca usadas, codigo inalcancavel apos Return, blocos comentados
-**Acao:** Remover o codigo morto completamente
-**Regra:** Usar Grep para verificar se a variavel/funcao nao e chamada de outros arquivos antes de remover
+**Detectar:** Variáveis declaradas mas nunca usadas, código inalcançável após Return, blocos comentados
+**Ação:** Remover o código morto completamente
+**Regra:** Usar Grep para verificar se a variável/função não é chamada de outros arquivos antes de remover
 
 ### RF-004: Melhorar Nomenclatura (Complexidade: BAIXA)
 
-**Detectar:** Variaveis sem notacao hungara, nomes de uma letra (exceto contadores de loop), nomes pouco claros
-**Acao:** Renomear seguindo convencao de notacao hungara
+**Detectar:** Variáveis sem notação húngara, nomes de uma letra (exceto contadores de loop), nomes pouco claros
+**Ação:** Renomear seguindo convenção de notação húngara
 
 | Tipo | Prefixo | Exemplo |
 |------|---------|---------|
@@ -115,54 +115,54 @@ EndIf
 | Object | o | oModel, oReport |
 | Block | b | bBloco, bFiltro |
 
-### RF-005: Eliminar Duplicacao (Complexidade: MEDIA)
+### RF-005: Eliminar Duplicação (Complexidade: MÉDIA)
 
-**Detectar:** Dois ou mais blocos de codigo com >5 linhas similares
-**Acao:** Extrair logica comum em uma funcao compartilhada
-**Regra:** Somente extrair se a logica e realmente identica, nao apenas visualmente similar
+**Detectar:** Dois ou mais blocos de código com >5 linhas similares
+**Ação:** Extrair lógica comum em uma função compartilhada
+**Regra:** Somente extrair se a lógica é realmente idêntica, não apenas visualmente similar
 
-### RF-006: Reduzir Parametros da Funcao (Complexidade: MEDIA)
+### RF-006: Reduzir Parâmetros da Função (Complexidade: MÉDIA)
 
-**Detectar:** Funcoes com >5 parametros
-**Acao:** Agrupar parametros relacionados em um objeto JSON ou array
-**Regra:** Somente aplicar se os parametros sao logicamente relacionados
+**Detectar:** Funções com >5 parâmetros
+**Ação:** Agrupar parâmetros relacionados em um objeto JSON ou array
+**Regra:** Somente aplicar se os parâmetros são logicamente relacionados
 
-## Padroes de Modernizacao (RF-007 a RF-012)
+## Padrões de Modernização (RF-007 a RF-012)
 
-Descritos em `patterns-modernization.md` e executados por `/refactor --focus modernize`. Os candidatos vem do motor de lint (`--scope all`); cada padrao traz antes/depois, risco, verificacoes de "mesmo comportamento" e a lista de quando NAO aplicar.
+Descritos em `patterns-modernization.md` e executados por `/refactor --focus modernize`. Os candidatos vêm do motor de lint (`--scope all`); cada padrão traz antes/depois, risco, verificações de "mesmo comportamento" e a lista de quando NÃO aplicar.
 
-| ID | Padrao | Lint | Risco | Aplica a |
+| ID | Padrão | Lint | Risco | Aplica a |
 |----|--------|------|-------|----------|
-| RF-007 | `TCQuery` concatenada para `FWPreparedStatement` ou `BeginSQL` | ADV015 | Medio | `.prw`, `.tlpp` |
-| RF-008 | `ErrorBlock` + `Begin Sequence` para `Try`/`Catch` | nenhum (Grep por `ErrorBlock(`) | Medio | somente `.tlpp` |
+| RF-007 | `TCQuery` concatenada para `FWPreparedStatement` ou `BeginSQL` | ADV015 | Médio | `.prw`, `.tlpp` |
+| RF-008 | `ErrorBlock` + `Begin Sequence` para `Try`/`Catch` | nenhum (Grep por `ErrorBlock(`) | Médio | somente `.tlpp` |
 | RF-009 | `ConOut` para `FWLogMsg` | ADV003 | Baixo | todos |
-| RF-010 | `CriaTrab`/`DbCreate` para `FWTemporaryTable` | ADV010, ADV011 | Medio | todos |
-| RF-011 | `IIf` para `If`/`Else`/`EndIf` | ADV009 | Baixo | fora de code blocks e expressoes de dicionario |
-| RF-012 | Acesso direto ao SX para API do framework | ADV008 | Medio | todos (somente leitura) |
+| RF-010 | `CriaTrab`/`DbCreate` para `FWTemporaryTable` | ADV010, ADV011 | Médio | todos |
+| RF-011 | `IIf` para `If`/`Else`/`EndIf` | ADV009 | Baixo | fora de code blocks e expressões de dicionário |
+| RF-012 | Acesso direto ao SX para API do framework | ADV008 | Médio | todos (somente leitura) |
 
-Regras de todos os padroes de modernizacao:
+Regras de todos os padrões de modernização:
 
-- Um padrao em uma funcao por vez; o lint e executado de novo no arquivo apos cada mudanca
-- Manter o que os chamadores veem: retorno e tipo, registros gravados, linhas de log, area de trabalho restaurada e assinatura
-- Se um item de "quando NAO aplicar" corresponder, o codigo fica como esta e o motivo e reportado (exemplos: `IIf` dentro de code block, SQL estatico com valores internos, `Try`/`Catch` em `.prw`)
+- Um padrão em uma função por vez; o lint é executado de novo no arquivo após cada mudança
+- Manter o que os chamadores veem: retorno e tipo, registros gravados, linhas de log, área de trabalho restaurada e assinatura
+- Se um item de "quando NÃO aplicar" corresponder, o código fica como está e o motivo é reportado (exemplos: `IIf` dentro de code block, SQL estático com valores internos, `Try`/`Catch` em `.prw`)
 - Ordem sugerida: RF-009 e RF-011 (baixo risco), depois RF-012, RF-010, RF-007 e RF-008
-- No RF-007, `%exp:` insere o valor no texto do SQL e nao e binding; entrada de usuario passa por `FWPreparedStatement`
-- Testes: ProBat para TLPP; para `.prw`, executar a rotina em ambiente de teste com as entradas de "mesmo comportamento" e comparar com a versao original
-- Compilacao e validacao continuam pendentes no TDS ou na extensao TOTVS do VS Code
+- No RF-007, `%exp:` insere o valor no texto do SQL e não é binding; entrada de usuário passa por `FWPreparedStatement`
+- Testes: ProBat para TLPP; para `.prw`, executar a rotina em ambiente de teste com as entradas de "mesmo comportamento" e comparar com a versão original
+- Compilação e validação continuam pendentes no TDS ou na extensão TOTVS do VS Code
 
-## Processo de Refatoracao
+## Processo de Refatoração
 
-1. **Analisar** - Ler o arquivo, identificar oportunidades de refatoracao
-2. **Priorizar** - Ordenar por impacto: remocao de codigo morto primeiro, depois nomenclatura, depois extracao
-3. **Apresentar plano** - Mostrar cada refatoracao com antes/depois
-4. **Aguardar aprovacao** - Usuario deve aprovar antes das mudancas serem aplicadas
-5. **Aplicar mudancas** - Uma refatoracao por vez
-6. **Verificar** - Garantir que a estrutura do codigo esta correta apos cada mudanca
+1. **Analisar** - Ler o arquivo, identificar oportunidades de refatoração
+2. **Priorizar** - Ordenar por impacto: remoção de código morto primeiro, depois nomenclatura, depois extração
+3. **Apresentar plano** - Mostrar cada refatoração com antes/depois
+4. **Aguardar aprovação** - Usuário deve aprovar antes das mudanças serem aplicadas
+5. **Aplicar mudanças** - Uma refatoração por vez
+6. **Verificar** - Garantir que a estrutura do código está correta após cada mudança
 
-## Regras de Seguranca
+## Regras de Segurança
 
-- NUNCA alterar logica de negocio durante refatoracao
-- NUNCA renomear variaveis Public/Private que podem ser usadas externamente
-- SEMPRE verificar chamadores externos antes de remover funcoes (usar Grep)
-- SEMPRE preservar a assinatura da funcao (parametros e tipo de retorno)
-- Se nao tiver certeza se o comportamento vai mudar, NAO refatorar - sinalizar como sugestao apenas
+- NUNCA alterar lógica de negócio durante refatoração
+- NUNCA renomear variáveis Public/Private que podem ser usadas externamente
+- SEMPRE verificar chamadores externos antes de remover funções (usar Grep)
+- SEMPRE preservar a assinatura da função (parâmetros e tipo de retorno)
+- Se não tiver certeza se o comportamento vai mudar, NÃO refatorar - sinalizar como sugestão apenas

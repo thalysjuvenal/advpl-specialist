@@ -1,177 +1,177 @@
 ---
 title: SX Configuration
-description: "Templates e regras de validacao para gerar scripts de configuracao do dicionario SX do TOTVS Protheus - SX2, SX3, SIX, SXG, SXA, SX1, SX5, SXB, SX7, SX6 e SX9"
+description: "Templates e regras de validação para gerar scripts de configuração do dicionário SX do TOTVS Protheus - SX2, SX3, SIX, SXG, SXA, SX1, SX5, SXB, SX7, SX6 e SX9"
 ---
 
 # SX Configuration
 
-Templates e regras de validacao para gerar scripts de configuracao do dicionario de dados Protheus. Cobre SX2 (cabecalho de tabela), SX3 (campos), SIX (indices), SXG (grupos de campos), SXA (pastas de cadastro), SX1 (perguntas de relatorio), SX5 (tabelas genericas), SXB (consultas padrao F3), SX7 (gatilhos), SX6 (parametros `MV_*`) e SX9 (relacionamentos entre tabelas). SX6 e SX9 ficam no arquivo complementar `patterns-sx6-sx9.md`.
+Templates e regras de validação para gerar scripts de configuração do dicionário de dados Protheus. Cobre SX2 (cabeçalho de tabela), SX3 (campos), SIX (índices), SXG (grupos de campos), SXA (pastas de cadastro), SX1 (perguntas de relatório), SX5 (tabelas genéricas), SXB (consultas padrão F3), SX7 (gatilhos), SX6 (parâmetros `MV_*`) e SX9 (relacionamentos entre tabelas). SX6 e SX9 ficam no arquivo complementar `patterns-sx6-sx9.md`.
 
 ## Quando Usar
 
-- Registrar uma nova tabela customizada (cabecalho)
+- Registrar uma nova tabela customizada (cabeçalho)
 - Criar novos campos customizados para uma tabela
-- Definir indices para tabelas customizadas
+- Definir índices para tabelas customizadas
 - Agrupar campos relacionados entre tabelas (grupos de campo)
-- Organizar campos em pastas/abas em formularios MVC
-- Configurar perguntas de parametros de relatorio
-- Criar tabelas genericas de lookup
-- Configurar consultas padrao F3
+- Organizar campos em pastas/abas em formulários MVC
+- Configurar perguntas de parâmetros de relatório
+- Criar tabelas genéricas de lookup
+- Configurar consultas padrão F3
 - Configurar gatilhos de campo
-- Registrar parametros de sistema `MV_X*` (SX6)
+- Registrar parâmetros de sistema `MV_X*` (SX6)
 - Definir relacionamentos entre tabelas (SX9)
 
 ## SX2 -- Mapeamento de Tabelas
 
-Define a propria tabela: alias, nome fisico, modo de compartilhamento e modo de acesso. **Deve ser criada antes** de gerar campos SX3 para uma nova tabela customizada.
+Define a própria tabela: alias, nome físico, modo de compartilhamento e modo de acesso. **Deve ser criada antes** de gerar campos SX3 para uma nova tabela customizada.
 
-### Campos Obrigatorios
+### Campos Obrigatórios
 
-| Campo | Descricao | Exemplo |
+| Campo | Descrição | Exemplo |
 |-------|-----------|---------|
 | X2_CHAVE | Alias da tabela (3 chars) | ZA1 |
-| X2_PATH | Caminho (geralmente vazio — usa o padrao) | |
-| X2_ARQUIVO | Padrao do nome fisico | ZA1990 |
-| X2_NOME | Descricao pt-BR | Ordens de Servico |
-| X2_NOMESPA | Descricao es | Ordenes de Servicio |
-| X2_NOMEENG | Descricao en | Service Orders |
+| X2_PATH | Caminho (geralmente vazio — usa o padrão) | |
+| X2_ARQUIVO | Padrão do nome físico | ZA1990 |
+| X2_NOME | Descrição pt-BR | Ordens de Serviço |
+| X2_NOMESPA | Descrição es | Ordenes de Servicio |
+| X2_NOMEENG | Descrição en | Service Orders |
 | X2_MODO | Modo de compartilhamento: C/E/M | C |
 | X2_MODOEMP | Modo de compartilhamento por empresa | C |
 | X2_MODOUN | Modo de compartilhamento por filial | C |
-| X2_TTS | Tabela transacional (Sim/Nao) | Sim |
-| X2_PYME | Disponivel na edicao PYME (Sim/Nao) | Sim |
-| X2_USROPER | Auditoria de usuario (Sim/Nao) | Sim |
+| X2_TTS | Tabela transacional (Sim/Não) | Sim |
+| X2_PYME | Disponível na edição PYME (Sim/Não) | Sim |
+| X2_USROPER | Auditoria de usuário (Sim/Não) | Sim |
 
-### Referencia de Modo de Compartilhamento
+### Referência de Modo de Compartilhamento
 
 | X2_MODO | Significado | Caso de Uso |
 |---------|-------------|-------------|
-| `C` | Compartilhado (entre todas as empresas/filiais) | Tabelas de lookup globais, parametros |
+| `C` | Compartilhado (entre todas as empresas/filiais) | Tabelas de lookup globais, parâmetros |
 | `E` | Exclusivo (por filial) | Maioria das tabelas transacionais (SA1, SE1, SF2) |
 | `M` | Misto (depende de X2_MODOEMP/X2_MODOUN) | Casos especiais multi-tenant |
 
 ### Regras
 
-- Alias deve ter 3 chars maiusculos; tabelas customizadas usam prefixo `Z` (`ZA1`-`ZZZ`, `Z01`-`Z99`).
-- O nome fisico (`X2_ARQUIVO`) e o **nome base** antes do padding de empresa/filial (ex.: `ZA1990`). Em tempo de execucao, o DBAccess acrescenta o codigo da empresa, produzindo `ZA1990010`.
-- Use **`RetSqlName("ZA1")` em tempo de execucao** — nunca hardcode o nome fisico.
-- `X2_TTS = Sim` habilita controle transacional via `BeginTran/EndTran`. Obrigatorio para qualquer tabela modificada dentro de blocos `RecLock` que precisem de rollback.
+- Alias deve ter 3 chars maiúsculos; tabelas customizadas usam prefixo `Z` (`ZA1`-`ZZZ`, `Z01`-`Z99`).
+- O nome físico (`X2_ARQUIVO`) é o **nome base** antes do padding de empresa/filial (ex.: `ZA1990`). Em tempo de execução, o DBAccess acrescenta o código da empresa, produzindo `ZA1990010`.
+- Use **`RetSqlName("ZA1")` em tempo de execução** — nunca hardcode o nome físico.
+- `X2_TTS = Sim` habilita controle transacional via `BeginTran/EndTran`. Obrigatório para qualquer tabela modificada dentro de blocos `RecLock` que precisem de rollback.
 - Para novas tabelas customizadas: registre SX2 primeiro, depois SX3, depois SIX, e por fim SXG/SXA/SXB/SX7 opcionais.
 
-## SX3 -- Definicao de Campo
+## SX3 -- Definição de Campo
 
-### Campos Obrigatorios
+### Campos Obrigatórios
 
-| Campo | Descricao | Exemplo |
+| Campo | Descrição | Exemplo |
 |-------|-----------|---------|
 | X3_ARQUIVO | Alias da tabela | ZA1 |
-| X3_ORDEM | Ordem do campo (2 digitos) | 01 |
+| X3_ORDEM | Ordem do campo (2 dígitos) | 01 |
 | X3_CAMPO | Nome do campo (ALIAS_FIELD) | ZA1_CODIGO |
 | X3_TIPO | Tipo: C, N, D, L, M | C |
 | X3_TAMANHO | Tamanho | 6 |
 | X3_DECIMAL | Casas decimais (para N) | 0 |
-| X3_TITULO | Titulo pt-BR (max 15 chars) | Codigo |
-| X3_TITSPA | Titulo es (max 15 chars) | Codigo |
-| X3_TITENG | Titulo en (max 15 chars) | Code |
-| X3_DESCRIC | Descricao pt-BR | Codigo da OS |
-| X3_DESCSPA | Descricao es | Codigo de la OS |
-| X3_DESCENG | Descricao en | OS Code |
-| X3_PICTURE | Formato de exibicao | @! |
-| X3_VALID | Expressao de validacao | NaoVazio() |
-| X3_USADO | Em uso (Sim/Nao) | Sim |
-| X3_OBRIGAT | Obrigatorio (Sim/Nao) | Sim |
-| X3_BROWSE | Exibir no browse (Sim/Nao) | Sim |
-| X3_VISUAL | Modo de edicao: Alterar/Visualizar | Alterar |
+| X3_TITULO | Título pt-BR (max 15 chars) | Código |
+| X3_TITSPA | Título es (max 15 chars) | Código |
+| X3_TITENG | Título en (max 15 chars) | Code |
+| X3_DESCRIC | Descrição pt-BR | Código da OS |
+| X3_DESCSPA | Descrição es | Código de la OS |
+| X3_DESCENG | Descrição en | OS Code |
+| X3_PICTURE | Formato de exibição | @! |
+| X3_VALID | Expressão de validação | NaoVazio() |
+| X3_USADO | Em uso (Sim/Não) | Sim |
+| X3_OBRIGAT | Obrigatório (Sim/Não) | Sim |
+| X3_BROWSE | Exibir no browse (Sim/Não) | Sim |
+| X3_VISUAL | Modo de edição: Alterar/Visualizar | Alterar |
 | X3_CONTEXT | Contexto: Real/Virtual | Real |
-| X3_CBOX | Opcoes de combo (val1=desc1;val2=desc2) | |
-| X3_RELACAO | Expressao de valor inicial | |
+| X3_CBOX | Opções de combo (val1=desc1;val2=desc2) | |
+| X3_RELACAO | Expressão de valor inicial | |
 | X3_F3 | Alias de lookup F3 | SA1 |
-| X3_VLDUSER | Expressao de validacao do usuario | |
-| X3_TRIGGER | Tem gatilho (Sim/Nao) | Nao |
+| X3_VLDUSER | Expressão de validação do usuário | |
+| X3_TRIGGER | Tem gatilho (Sim/Não) | Não |
 
-### Regras de Validacao
+### Regras de Validação
 
-| Regra | Condicao | Acao |
+| Regra | Condição | Ação |
 |-------|----------|------|
-| Formato do nome do campo | Deve ser ALIAS_XXXXXX (6 chars apos underscore) | Erro se invalido |
+| Formato do nome do campo | Deve ser ALIAS_XXXXXX (6 chars após underscore) | Erro se inválido |
 | Tamanho tipo C | 1-254 caracteres | Aviso se > 100 |
-| Tamanho tipo N | Max 18 digitos incluindo decimal | Erro se > 18 |
+| Tamanho tipo N | Max 18 dígitos incluindo decimal | Erro se > 18 |
 | Tamanho tipo D | Sempre 8 | Auto-definir para 8 |
 | Tamanho tipo L | Sempre 1 | Auto-definir para 1 |
 | Tamanho tipo M | Sempre 10 | Auto-definir para 10 |
-| Picture para C | @! (maiuscula), @R (mascara), ou customizado | Sugerir @! para codigos |
+| Picture para C | @! (maiúscula), @R (mascara), ou customizado | Sugerir @! para códigos |
 | Picture para N | @E 999,999,999.99 (ajustar ao tamanho) | Auto-gerar a partir de tamanho/decimal |
-| Picture para D | (nao necessario) | Deixar vazio |
-| Obrigatorio + Validacao | Se X3_OBRIGAT = Sim, adicionar NaoVazio() a X3_VALID | Auto-adicionar |
-| Lookup F3 | Se X3_F3 definido, validacao deve incluir ExistCpo | Sugerir adicionar |
-| CBOX + Validacao | Se X3_CBOX definido, adicionar Pertence() a X3_VALID | Auto-adicionar |
-| Auto-incremento | Se chave primaria, definir X3_RELACAO = GetSXENum() | Sugerir para primeiro campo |
-| Gatilho | Se F3 definido e campo de exibicao relacionado necessario, gerar SX7 | Auto-gerar |
+| Picture para D | (não necessário) | Deixar vazio |
+| Obrigatório + Validação | Se X3_OBRIGAT = Sim, adicionar NaoVazio() a X3_VALID | Auto-adicionar |
+| Lookup F3 | Se X3_F3 definido, validação deve incluir ExistCpo | Sugerir adicionar |
+| CBOX + Validação | Se X3_CBOX definido, adicionar Pertence() a X3_VALID | Auto-adicionar |
+| Auto-incremento | Se chave primária, definir X3_RELACAO = GetSXENum() | Sugerir para primeiro campo |
+| Gatilho | Se F3 definido e campo de exibição relacionado necessário, gerar SX7 | Auto-gerar |
 
-### Validacoes Comuns
+### Validações Comuns
 
-| Validacao | Quando usar | Sintaxe |
+| Validação | Quando usar | Sintaxe |
 |-----------|------------|---------|
-| NaoVazio() | Campo obrigatorio | NaoVazio() |
+| NaoVazio() | Campo obrigatório | NaoVazio() |
 | ExistCpo(alias, M->field) | Lookup de chave estrangeira | ExistCpo("SA1", M->ZA1_CLIENT) |
-| ExistChav(alias, M->field, order) | Verificacao de chave unica | ExistChav("ZA1", M->ZA1_CODIGO, 1) |
-| Pertence(values) | Validacao de combo | Pertence("1234") |
+| ExistChav(alias, M->field, order) | Verificação de chave única | ExistChav("ZA1", M->ZA1_CODIGO, 1) |
+| Pertence(values) | Validação de combo | Pertence("1234") |
 | Positivo() | Deve ser > 0 | Positivo() |
 | Vazio() .Or. ExistCpo() | Chave estrangeira opcional | Vazio() .Or. ExistCpo("SA1", M->ZA1_CLIENT) |
 
 ### Pictures Comuns
 
-| Tipo | Picture | Exemplo de exibicao |
+| Tipo | Picture | Exemplo de exibição |
 |------|---------|---------------------|
-| Codigo (maiuscula) | @! | ABC123 |
+| Código (maiúscula) | @! | ABC123 |
 | CNPJ | @R 99.999.999/9999-99 | 12.345.678/0001-90 |
 | CPF | @R 999.999.999-99 | 123.456.789-00 |
 | Telefone | @R (99) 99999-9999 | (11) 98765-4321 |
 | Moeda | @E 999,999,999.99 | 1,234.56 |
 | Percentual | @E 999.99 | 15.50 |
 
-## SIX -- Definicao de Indice
+## SIX -- Definição de Índice
 
-### Campos Obrigatorios
+### Campos Obrigatórios
 
-| Campo | Descricao | Exemplo |
+| Campo | Descrição | Exemplo |
 |-------|-----------|---------|
 | INDICE | Alias da tabela | ZA1 |
-| ORDEM | Numero de ordem do indice | 1 |
-| CHAVE | Expressao de chave (campos concatenados) | ZA1_FILIAL + ZA1_CODIGO |
-| DESCRICAO | Descricao pt-BR | Codigo |
-| DESCSPA | Descricao es | Codigo |
-| DESCENG | Descricao en | Code |
-| NICKNAME | Apelido do indice | ZA1_CODIGO |
-| SHOWPESQ | Exibir na pesquisa (Sim/Nao) | Sim |
+| ORDEM | Número de ordem do índice | 1 |
+| CHAVE | Expressão de chave (campos concatenados) | ZA1_FILIAL + ZA1_CODIGO |
+| DESCRICAO | Descrição pt-BR | Código |
+| DESCSPA | Descrição es | Código |
+| DESCENG | Descrição en | Code |
+| NICKNAME | Apelido do índice | ZA1_CODIGO |
+| SHOWPESQ | Exibir na pesquisa (Sim/Não) | Sim |
 
 ### Regras
 
-- Indice 1 e SEMPRE a chave primaria (FILIAL + campo unico)
-- FILIAL deve ser o primeiro componente de todo indice
-- Nickname deve ser unico dentro da tabela
-- Ordem deve ser sequencial comecando de 1
+- Índice 1 é SEMPRE a chave primária (FILIAL + campo único)
+- FILIAL deve ser o primeiro componente de todo índice
+- Nickname deve ser único dentro da tabela
+- Ordem deve ser sequencial começando de 1
 
 ## SXG -- Grupos de Campos
 
-Grupos definem um **contrato compartilhado de tamanho/decimais** entre campos que devem permanecer alinhados (ex.: um campo de codigo de cliente que aparece em SA1, SE1, SC5 deve sempre ter o mesmo tamanho em todos os lugares). Alterar o grupo propaga a mudanca para todos os campos vinculados via ferramenta de atualizacao do dicionario.
+Grupos definem um **contrato compartilhado de tamanho/decimais** entre campos que devem permanecer alinhados (ex.: um campo de código de cliente que aparece em SA1, SE1, SC5 deve sempre ter o mesmo tamanho em todos os lugares). Alterar o grupo propaga a mudança para todos os campos vinculados via ferramenta de atualização do dicionário.
 
-### Campos Obrigatorios
+### Campos Obrigatórios
 
-| Campo | Descricao | Exemplo |
+| Campo | Descrição | Exemplo |
 |-------|-----------|---------|
-| XG_GRUPO | Codigo do grupo (3 chars/digitos) | 033 |
-| XG_DESCRIC | Descricao pt-BR | Codigo do Cliente |
-| XG_DESCSPA | Descricao es | Codigo del Cliente |
-| XG_DESCENG | Descricao en | Customer Code |
+| XG_GRUPO | Código do grupo (3 chars/dígitos) | 033 |
+| XG_DESCRIC | Descrição pt-BR | Código do Cliente |
+| XG_DESCSPA | Descrição es | Código del Cliente |
+| XG_DESCENG | Descrição en | Customer Code |
 | XG_TAMANHO | Tamanho | 6 |
 | XG_DECIMAL | Decimais (para N) | 0 |
-| XG_PICTURE | Formato de exibicao | @! |
+| XG_PICTURE | Formato de exibição | @! |
 | XG_TIPO | Tipo: C, N, D, L, M | C |
 
 ### Vinculando Campos SX3 a um Grupo
 
-No registro SX3 de cada campo relacionado, preencha `X3_GRUPO` com o codigo do grupo:
+No registro SX3 de cada campo relacionado, preencha `X3_GRUPO` com o código do grupo:
 
 ```
 X3_CAMPO   = A1_COD
@@ -182,21 +182,21 @@ X3_TIPO    = C     (deve coincidir com XG_TIPO)
 
 ### Regras
 
-- Codigo do grupo: 3 chars (TOTVS usa numerico `001`-`999`; grupos customizados usam prefixo `Z`, como `Z01`).
+- Código do grupo: 3 chars (TOTVS usa numérico `001`-`999`; grupos customizados usam prefixo `Z`, como `Z01`).
 - Todos os campos SX3 com o mesmo `X3_GRUPO` devem concordar em `X3_TIPO`, `X3_TAMANHO`, `X3_DECIMAL` e `X3_PICTURE`.
-- Use um grupo sempre que o mesmo campo logico existir em 2 ou mais tabelas (codigos, chaves estrangeiras, totais).
-- A ferramenta de atualizacao do dicionario (`UpdDistr`/`UPDDISTR`) usa SXG para propagar alteracoes de tamanho — sem grupo, cada linha SX3 deve ser editada manualmente.
+- Use um grupo sempre que o mesmo campo lógico existir em 2 ou mais tabelas (códigos, chaves estrangeiras, totais).
+- A ferramenta de atualização do dicionário (`UpdDistr`/`UPDDISTR`) usa SXG para propagar alterações de tamanho — sem grupo, cada linha SX3 deve ser editada manualmente.
 
 ## SXA -- Pastas de Cadastro
 
-Define pastas (abas) usadas para organizar visualmente os campos em formularios MVC (`AxCadastro`, `MVCAxCadastro`, FormView). Sem o registro SXA, as views MVC retornam para uma unica aba padrao.
+Define pastas (abas) usadas para organizar visualmente os campos em formulários MVC (`AxCadastro`, `MVCAxCadastro`, FormView). Sem o registro SXA, as views MVC retornam para uma única aba padrão.
 
-### Campos Obrigatorios
+### Campos Obrigatórios
 
-| Campo | Descricao | Exemplo |
+| Campo | Descrição | Exemplo |
 |-------|-----------|---------|
 | XA_ALIAS | Alias da tabela | ZA1 |
-| XA_ORDEM | Ordem da pasta (2 digitos) | 01 |
+| XA_ORDEM | Ordem da pasta (2 dígitos) | 01 |
 | XA_DESCRIC | Nome da pasta pt-BR | Cadastrais |
 | XA_DESCSPA | Nome da pasta es | Generales |
 | XA_DESCENG | Nome da pasta en | General |
@@ -217,85 +217,85 @@ X3_FOLDER = 02            -- Vai para a pasta "Observacoes"
 ### Regras
 
 - A ordem das pastas deve ser sequencial (01, 02, 03...) por tabela.
-- Um campo com `X3_FOLDER` vazio e alocado na pasta 01.
-- Os nomes das pastas aparecem traduzidos de acordo com o idioma do usuario (pt-BR / es / en).
-- Para telas master-detail complexas, combine SXA com a configuracao de view `FWFormDetail` (o SXA define as pastas; a View anexa as grids a elas).
+- Um campo com `X3_FOLDER` vazio é alocado na pasta 01.
+- Os nomes das pastas aparecem traduzidos de acordo com o idioma do usuário (pt-BR / es / en).
+- Para telas master-detail complexas, combine SXA com a configuração de view `FWFormDetail` (o SXA define as pastas; a View anexa as grids a elas).
 
-## SX1 -- Perguntas de Relatorio
+## SX1 -- Perguntas de Relatório
 
-### Campos Obrigatorios
+### Campos Obrigatórios
 
-| Campo | Descricao | Exemplo |
+| Campo | Descrição | Exemplo |
 |-------|-----------|---------|
-| X1_GRUPO | Nome do grupo (corresponde ao alias do relatorio) | ZA1 |
-| X1_ORDEM | Ordem da pergunta (2 digitos) | 01 |
+| X1_GRUPO | Nome do grupo (corresponde ao alias do relatório) | ZA1 |
+| X1_ORDEM | Ordem da pergunta (2 dígitos) | 01 |
 | X1_PERGUNT | Texto da pergunta pt-BR | Data Abertura De |
 | X1_PERGSPA | Texto da pergunta es | Fecha Apertura De |
 | X1_PERGENG | Texto da pergunta en | Open Date From |
 | X1_TIPO | Tipo: C, N, D | D |
 | X1_TAMANHO | Tamanho do campo | 8 |
 | X1_GSC | Get/Select/Combo: G, S, C | G |
-| X1_VALID | Expressao de validacao | |
-| X1_DEF01 | Valor padrao | Space(8) |
+| X1_VALID | Expressão de validação | |
+| X1_DEF01 | Valor padrão | Space(8) |
 | X1_F3 | Lookup F3 (para tipo C) | SA1 |
 | X1_HELP | Texto de ajuda | Data inicial |
 
 ### Regras
 
-- Perguntas vem em pares para filtros de faixa (De/Ate)
+- Perguntas vêm em pares para filtros de faixa (De/Até)
 - Tipo D sempre tem tamanho 8
-- Padrao para data "De": Space(8) ou primeiro dia do mes
-- Padrao para data "Ate": dDataBase ou ultimo dia do mes
-- Padrao para char "De": Space(tamanho)
-- Padrao para char "Ate": Replicate("Z", tamanho)
-- Se combo (C), X1_DEF01 contem o valor da opcao padrao
+- Padrão para data "De": Space(8) ou primeiro dia do mês
+- Padrão para data "Até": dDataBase ou último dia do mês
+- Padrão para char "De": Space(tamanho)
+- Padrão para char "Até": Replicate("Z", tamanho)
+- Se combo (C), X1_DEF01 contém o valor da opção padrão
 - X1_GSC: G=Get (input de texto), S=Select (incomum), C=Combo
 
-## SX5 -- Tabelas Genericas
+## SX5 -- Tabelas Genéricas
 
-### Campos Obrigatorios
+### Campos Obrigatórios
 
-| Campo | Descricao | Exemplo |
+| Campo | Descrição | Exemplo |
 |-------|-----------|---------|
 | X5_FILIAL | Filial (geralmente vazio para global) | |
-| X5_TABELA | Codigo da tabela (2 chars) | ZZ |
+| X5_TABELA | Código da tabela (2 chars) | ZZ |
 | X5_CHAVE | Valor da chave (2 chars) | 01 |
-| X5_DESCRI | Descricao pt-BR | Preventiva |
-| X5_DESCSPA | Descricao es | Preventiva |
-| X5_DESCENG | Descricao en | Preventive |
+| X5_DESCRI | Descrição pt-BR | Preventiva |
+| X5_DESCSPA | Descrição es | Preventiva |
+| X5_DESCENG | Descrição en | Preventive |
 
 ### Regras
 
-- Codigo da tabela: 2 caracteres maiusculos (usar prefixo Z para custom: ZA, ZB, ZZ, etc.)
+- Código da tabela: 2 caracteres maiúsculos (usar prefixo Z para custom: ZA, ZB, ZZ, etc.)
 - Chave: 2 caracteres, sequencial (01, 02, 03...)
-- Para usar no codigo: GetSX5("ZZ", "01") ou X5DESCRI("ZZ", "01")
+- Para usar no código: GetSX5("ZZ", "01") ou X5DESCRI("ZZ", "01")
 
-## SXB -- Consultas Padrao (F3)
+## SXB -- Consultas Padrão (F3)
 
-Define a **janela de lookup F3**: o dialogo que abre quando o usuario pressiona F3 em um campo com `X3_F3` preenchido. Configura colunas de pesquisa, colunas exibidas no resultado e o valor retornado ao campo de origem. Composto por 4 tipos de linha (`XB_TIPO`): `1` = definicao do lookup, `2` = indice de pesquisa, `3` = colunas de exibicao, `4` = expressao de retorno.
+Define a **janela de lookup F3**: o diálogo que abre quando o usuário pressiona F3 em um campo com `X3_F3` preenchido. Configura colunas de pesquisa, colunas exibidas no resultado e o valor retornado ao campo de origem. Composto por 4 tipos de linha (`XB_TIPO`): `1` = definição do lookup, `2` = índice de pesquisa, `3` = colunas de exibição, `4` = expressão de retorno.
 
-### Campos Obrigatorios (cabecalho / tipo 1)
+### Campos Obrigatórios (cabeçalho / tipo 1)
 
-| Campo | Descricao | Exemplo |
+| Campo | Descrição | Exemplo |
 |-------|-----------|---------|
-| XB_ALIAS | Codigo do lookup (coincide com X3_F3) | SA1 |
+| XB_ALIAS | Código do lookup (coincide com X3_F3) | SA1 |
 | XB_TIPO | Tipo da linha: 1, 2, 3, 4 | 1 |
-| XB_SEQ | Sequencia (2 digitos) | 01 |
-| XB_COLUNA | Referencia de coluna/ordem | DB |
-| XB_DESCRIC | Descricao pt-BR | Clientes |
-| XB_DESCSPA | Descricao es | Clientes |
-| XB_DESCENG | Descricao en | Customers |
-| XB_CONTEM | Conteudo (expressao de chave / nome de campo) | SA1 |
-| XB_WCONTEM | Clausula when (opcional) | |
+| XB_SEQ | Sequência (2 dígitos) | 01 |
+| XB_COLUNA | Referência de coluna/ordem | DB |
+| XB_DESCRIC | Descrição pt-BR | Clientes |
+| XB_DESCSPA | Descrição es | Clientes |
+| XB_DESCENG | Descrição en | Customers |
+| XB_CONTEM | Conteúdo (expressão de chave / nome de campo) | SA1 |
+| XB_WCONTEM | Cláusula when (opcional) | |
 
-### Referencia de Tipos de Linha
+### Referência de Tipos de Linha
 
 | XB_TIPO | Finalidade | O que vai em XB_CONTEM |
 |---------|-----------|------------------------|
-| `1` | Cabecalho do lookup (um por alias) | Alias da tabela de origem (ex.: `SA1`) |
-| `2` | Indice de pesquisa | Numero de ordem do indice para pesquisa (ex.: `1`, `3`) |
-| `3` | Coluna de exibicao na janela de lookup | Nome do campo (ex.: `A1_COD`, `A1_NOME`) |
-| `4` | Expressao de retorno -- valor devolvido ao campo de origem | Expressao AdvPL (ex.: `SA1->A1_COD`) |
+| `1` | Cabeçalho do lookup (um por alias) | Alias da tabela de origem (ex.: `SA1`) |
+| `2` | Índice de pesquisa | Número de ordem do índice para pesquisa (ex.: `1`, `3`) |
+| `3` | Coluna de exibição na janela de lookup | Nome do campo (ex.: `A1_COD`, `A1_NOME`) |
+| `4` | Expressão de retorno -- valor devolvido ao campo de origem | Expressão AdvPL (ex.: `SA1->A1_COD`) |
 
 ### Exemplo: Lookup Customizado de SA1 por Nome
 
@@ -329,7 +329,7 @@ XB_SEQ      = 01
 XB_CONTEM   = SA1->A1_COD
 ```
 
-O campo de origem referencia o lookup assim:
+O campo de origem referência o lookup assim:
 
 ```
 X3_F3 = SACN
@@ -337,81 +337,81 @@ X3_F3 = SACN
 
 ### Regras
 
-- `XB_ALIAS` deve coincidir exatamente com `X3_F3` (normalmente o proprio alias da tabela, mas codigos customizados de 4 chars como `SACN` sao validos para lookups alternativos na mesma tabela).
-- Sempre fornecer ao menos um registro de cada tipo 1, 2, 3 e 4 -- do contrario a janela de lookup ficara incompleta.
-- Multiplos registros do tipo 2 permitem ao usuario alternar entre indices de pesquisa (F12 no lookup).
-- Multiplos registros do tipo 3 definem as colunas exibidas -- a ordem importa.
-- A expressao do tipo 4 deve retornar um valor compativel com o tipo e tamanho do campo de origem.
-- A filtragem de `D_E_L_E_T_` e feita implicitamente pelo indice subjacente -- o SXB usa Workarea (`DbSeek`) internamente, nao SQL direto.
+- `XB_ALIAS` deve coincidir exatamente com `X3_F3` (normalmente o próprio alias da tabela, mas códigos customizados de 4 chars como `SACN` são válidos para lookups alternativos na mesma tabela).
+- Sempre fornecer ao menos um registro de cada tipo 1, 2, 3 e 4 -- do contrário a janela de lookup ficará incompleta.
+- Múltiplos registros do tipo 2 permitem ao usuário alternar entre índices de pesquisa (F12 no lookup).
+- Múltiplos registros do tipo 3 definem as colunas exibidas -- a ordem importa.
+- A expressão do tipo 4 deve retornar um valor compatível com o tipo e tamanho do campo de origem.
+- A filtragem de `D_E_L_E_T_` é feita implicitamente pelo índice subjacente -- o SXB usa Workarea (`DbSeek`) internamente, não SQL direto.
 
 ## SX7 -- Gatilhos
 
-### Campos Obrigatorios
+### Campos Obrigatórios
 
-| Campo | Descricao | Exemplo |
+| Campo | Descrição | Exemplo |
 |-------|-----------|---------|
 | X7_CAMPO | Campo de origem | ZA1_CLIENT |
-| X7_SEQUENC | Sequencia (3 digitos) | 001 |
-| X7_REGRA | Expressao a avaliar | Posicione("SA1", 1, xFilial("SA1") + M->ZA1_CLIENT, "A1_NOME") |
-| X7_CDOMIN | Campo de dominio (destino a preencher) | ZA1_NMCLI |
-| X7_TIPO | Tipo: P=Primario | P |
-| X7_SEEK | Expressao de seek | xFilial("SA1") + M->ZA1_CLIENT |
+| X7_SEQUENC | Sequência (3 dígitos) | 001 |
+| X7_REGRA | Expressão a avaliar | Posicione("SA1", 1, xFilial("SA1") + M->ZA1_CLIENT, "A1_NOME") |
+| X7_CDOMIN | Campo de domínio (destino a preencher) | ZA1_NMCLI |
+| X7_TIPO | Tipo: P=Primário | P |
+| X7_SEEK | Expressão de seek | xFilial("SA1") + M->ZA1_CLIENT |
 | X7_ALIAS | Alias de lookup | SA1 |
-| X7_ORDEM | Ordem do indice para seek | 1 |
-| X7_CHTEFIL | Verificar filial (Sim/Nao) | Sim |
+| X7_ORDEM | Ordem do índice para seek | 1 |
+| X7_CHTEFIL | Verificar filial (Sim/Não) | Sim |
 
 ### Regras
 
 - Gatilhos disparam quando o campo de origem muda
-- Posicione() e a funcao padrao para lookups
-- Sempre incluir xFilial() na expressao de seek
-- Sequencia permite multiplos gatilhos no mesmo campo
+- Posicione() é a função padrão para lookups
+- Sempre incluir xFilial() na expressão de seek
+- Sequência permite múltiplos gatilhos no mesmo campo
 
-## SX6 -- Parametros do Sistema (MV_*)
+## SX6 -- Parâmetros do Sistema (MV_*)
 
 Detalhado em `patterns-sx6-sx9.md`. Chave: `X6_FIL` + `X6_VAR`.
 
-| Campo | Descricao | Exemplo |
+| Campo | Descrição | Exemplo |
 |-------|-----------|---------|
 | X6_FIL | Filial (vazio = todas) | |
-| X6_VAR | Nome do parametro, unico | MV_XDIASVC |
+| X6_VAR | Nome do parâmetro, único | MV_XDIASVC |
 | X6_TIPO | Tipo do valor: C, N, D, L | N |
-| X6_DESCRIC | Descricao pt-BR (continua em `X6_DESC1`/`X6_DESC2`; es e en nos campos `X6_DSC*`) | Dias de validade da cotacao |
+| X6_DESCRIC | Descrição pt-BR (continua em `X6_DESC1`/`X6_DESC2`; es e en nos campos `X6_DSC*`) | Dias de validade da cotação |
 | X6_CONTEUD | Valor pt-BR, sempre armazenado como caractere | 30 |
-| X6_PROPRI | Proprietario: S = sistema, U = usuario | U |
+| X6_PROPRI | Proprietário: S = sistema, U = usuário | U |
 
 ### Regras
 
-- O TDN documenta a estrutura do SX6, mas nao marca campos obrigatorios: o conjunto acima e um minimo pratico
-- `X6_VAR` tem 10 caracteres; o plugin usa `MV_X*` para parametros customizados. Nunca reutilize nome padrao
+- O TDN documenta a estrutura do SX6, mas não marca campos obrigatórios: o conjunto acima é um mínimo prático
+- `X6_VAR` tem 10 caracteres; o plugin usa `MV_X*` para parâmetros customizados. Nunca reutilize nome padrão
 - Para valor diferente por filial, um bloco por filial com o mesmo `X6_VAR`
-- Formato de armazenamento de valores D e L, uso de `X6_EXPDEST` e o nome do campo de proprietario (`X6_PRIORI` ou `X6_PROPRI`): a confirmar no TDS
-- Leitura em tempo de execucao com `SuperGetMV("MV_XDIASVC", .F., 30)`, sempre com default e uma unica vez antes de qualquer laco
+- Formato de armazenamento de valores D e L, uso de `X6_EXPDEST` e o nome do campo de proprietário (`X6_PRIORI` ou `X6_PROPRI`): a confirmar no TDS
+- Leitura em tempo de execução com `SuperGetMV("MV_XDIASVC", .F., 30)`, sempre com default e uma única vez antes de qualquer laço
 - Crie pelo Configurador ou por pacote UPDDISTR, nunca por `RecLock` direto no SX6
 
 ## SX9 -- Relacionamentos entre Tabelas
 
-Detalhado em `patterns-sx6-sx9.md`. O dominio (`X9_DOM`) e a tabela referenciada; o contra-dominio (`X9_CDOM`) e a que guarda a referencia.
+Detalhado em `patterns-sx6-sx9.md`. O domínio (`X9_DOM`) é a tabela referenciada; o contra-domínio (`X9_CDOM`) é a que guarda a referência.
 
-| Campo | Descricao | Exemplo |
+| Campo | Descrição | Exemplo |
 |-------|-----------|---------|
-| X9_DOM | Alias do dominio | SA1 |
-| X9_IDENT | Sequencial dentro do dominio | proximo livre de SA1 |
-| X9_CDOM | Alias do contra-dominio (tabela, nao campo) | ZA1 |
-| X9_EXPDOM | Expressao do dominio | A1_COD+A1_LOJA |
-| X9_EXPCDOM | Expressao do contra-dominio | ZA1_CLIENT+ZA1_LOJA |
+| X9_DOM | Alias do domínio | SA1 |
+| X9_IDENT | Sequencial dentro do domínio | próximo livre de SA1 |
+| X9_CDOM | Alias do contra-domínio (tabela, não campo) | ZA1 |
+| X9_EXPDOM | Expressão do domínio | A1_COD+A1_LOJA |
+| X9_EXPCDOM | Expressão do contra-domínio | ZA1_CLIENT+ZA1_LOJA |
 | X9_LIGDOM / X9_LIGCDOM | Cardinalidade: 1 ou N | 1 / N |
 | X9_ENABLE | Ativo quando S | S |
-| X9_PROPRI | Proprietario | U |
+| X9_PROPRI | Proprietário | U |
 
 ### Regras
 
-- Preencha todos os campos documentados: o TDN nao informa quais sao obrigatorios (a confirmar no TDS), e os valores de `X9_USEFIL` tambem
-- As expressoes dos dois lados devem ter mesmo tipo e tamanho; vincule os campos ao mesmo grupo SXG
-- Nunca assuma `001` em `X9_IDENT`: tabelas padrao como SA1 ja tem relacionamentos
-- A tabela do contra-dominio e seus campos (SX2/SX3) devem existir antes do relacionamento
-- Crie pelo Configurador ou UPDDISTR, nunca por `RecLock` direto no SX9. A unica API documentada, `FWSX9Util():SearchX9Paths`, le caminhos e nao grava
+- Preencha todos os campos documentados: o TDN não informa quais são obrigatórios (a confirmar no TDS), e os valores de `X9_USEFIL` também
+- As expressões dos dois lados devem ter mesmo tipo e tamanho; vincule os campos ao mesmo grupo SXG
+- Nunca assuma `001` em `X9_IDENT`: tabelas padrão como SA1 já têm relacionamentos
+- A tabela do contra-domínio e seus campos (SX2/SX3) devem existir antes do relacionamento
+- Crie pelo Configurador ou UPDDISTR, nunca por `RecLock` direto no SX9. A única API documentada, `FWSX9Util():SearchX9Paths`, lê caminhos e não grava
 
-## Formato de Saida
+## Formato de Saída
 
-Scripts sao formatados como blocos chave-valor, uma definicao de campo por bloco, separados por tracos. Este formato e legivel e pode ser usado como referencia para configuracao manual no Configurador ou para scripts de importacao.
+Scripts são formatados como blocos chave-valor, uma definição de campo por bloco, separados por traços. Este formato é legível e pode ser usado como referência para configuração manual no Configurador ou para scripts de importação.

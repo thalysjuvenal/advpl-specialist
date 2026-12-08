@@ -1,23 +1,23 @@
 ---
 title: Protheus Business Processes
-description: Guia de referencia para processos de negocio do ERP TOTVS Protheus - modulos, rotinas, tabelas e integracoes
+description: Guia de referência para processos de negócio do ERP TOTVS Protheus - módulos, rotinas, tabelas e integrações
 ---
 
 # Protheus Business Processes
 
-Guia de referencia para processos de negocio do ERP TOTVS Protheus. Fornece entendimento de como cada modulo funciona, suas rotinas, tabelas, regras de negocio e como os modulos se integram entre si.
+Guia de referência para processos de negócio do ERP TOTVS Protheus. Fornece entendimento de como cada módulo funciona, suas rotinas, tabelas, regras de negócio e como os módulos se integram entre si.
 
 ## Quando Usar
 
-- Entender processos de negocio dentro de um modulo do Protheus
-- Consultar funcoes, rotinas e workflows de um modulo
+- Entender processos de negócio dentro de um módulo do Protheus
+- Consultar funções, rotinas e workflows de um módulo
 - Encontrar quais tabelas e campos um processo usa
-- Entender integracoes ERP entre modulos
+- Entender integrações ERP entre módulos
 - Perguntas como "como funciona o faturamento?", "quais tabelas o compras usa?", "como compras e estoque se integram?"
 
-## Indice de Modulos
+## Índice de Módulos
 
-| Modulo | Prefixo | Arquivo de Referencia |
+| Módulo | Prefixo | Arquivo de Referência |
 |--------|---------|----------------------|
 | Compras | COM | modulo-compras.md |
 | Estoque | EST | modulo-estoque.md |
@@ -26,15 +26,15 @@ Guia de referencia para processos de negocio do ERP TOTVS Protheus. Fornece ente
 | Contabilidade | CTB | modulo-contabilidade.md |
 | Fiscal | FIS | modulo-fiscal.md |
 | PCP | PCP | modulo-pcp.md |
-| Manutencao de Ativos | MNT | modulo-manutencao.md |
+| Manutenção de Ativos | MNT | modulo-manutencao.md |
 
-## Estrategia de Consulta
+## Estratégia de Consulta
 
-1. **Identificar modulo(s):** Determinar a qual(is) modulo(s) a consulta se relaciona usando o Indice de Modulos acima
-2. **Local primeiro:** Verificar o arquivo de referencia do modulo correspondente (ex.: modulo-compras.md)
+1. **Identificar módulo(s):** Determinar a qual(is) módulo(s) a consulta se relaciona usando o Índice de Módulos acima
+2. **Local primeiro:** Verificar o arquivo de referência do módulo correspondente (ex.: modulo-compras.md)
 3. **Fallback online:** Pesquisar TDN com `WebSearch` usando query: `site:tdn.totvs.com <modulo> <processo> protheus`
-4. **WebFetch da pagina TDN:** Se URL encontrada, usar `WebFetch` para extrair detalhes
-5. **Fallback Playwright:** Se `WebSearch` ou `WebFetch` falhar, usar Playwright MCP para navegar e capturar informacoes do TDN
+4. **WebFetch da página TDN:** Se URL encontrada, usar `WebFetch` para extrair detalhes
+5. **Fallback Playwright:** Se `WebSearch` ou `WebFetch` falhar, usar Playwright MCP para navegar e capturar informações do TDN
 
 ## Formato de Resposta
 
@@ -42,34 +42,34 @@ Adaptativo baseado no tipo de consulta:
 
 | Tipo de Consulta | Estrutura de Resposta |
 |-----------------|----------------------|
-| Processo | Descricao -> Rotinas -> Tabelas/Campos -> Fluxo passo a passo -> Integracoes -> Pontos de entrada |
-| Rotina | O que faz -> Tabelas que movimenta -> Parametros -> Processo a que pertence |
-| Modulo | Visao geral -> Tabelas principais -> Rotinas principais -> Processos-chave -> Integracoes |
-| Integracao | Fluxo entre modulos -> Tabelas de ligacao -> Rotinas envolvidas |
+| Processo | Descrição -> Rotinas -> Tabelas/Campos -> Fluxo passo a passo -> Integrações -> Pontos de entrada |
+| Rotina | O que faz -> Tabelas que movimenta -> Parâmetros -> Processo a que pertence |
+| Módulo | Visão geral -> Tabelas principais -> Rotinas principais -> Processos-chave -> Integrações |
+| Integração | Fluxo entre módulos -> Tabelas de ligação -> Rotinas envolvidas |
 
 ## Dicas de Pesquisa Online
 
 Ao pesquisar no TDN (TOTVS Developer Network):
 - Usar `WebSearch` com query: `site:tdn.totvs.com <modulo> <processo> protheus`
 - Para docs de rotina: `site:tdn.totvs.com <nome_rotina> advpl protheus`
-- Para integracao de modulos: `site:tdn.totvs.com integracao <modulo_a> <modulo_b> protheus`
+- Para integração de módulos: `site:tdn.totvs.com integracao <modulo_a> <modulo_b> protheus`
 - URL base do TDN: `https://tdn.totvs.com`
 
-## Referencias Cruzadas
+## Referências Cruzadas
 
-- **protheus-reference** -- para detalhes de funcoes nativas (sintaxe, parametros, retorno)
-- **advpl-code-generation** -- para padroes de codigo e templates
+- **protheus-reference** -- para detalhes de funções nativas (sintaxe, parâmetros, retorno)
+- **advpl-code-generation** -- para padrões de código e templates
 - **embedded-sql** -- para exemplos de query usando Embedded SQL
 
 ## Arquivos de Suporte
 
-Esta referencia inclui arquivos de referencia detalhados para cada modulo:
+Esta referência inclui arquivos de referência detalhados para cada módulo:
 
-- **modulo-compras.md** - Processos de negocio do modulo de Compras
-- **modulo-contabilidade.md** - Processos de negocio do modulo de Contabilidade
-- **modulo-estoque.md** - Processos de negocio do modulo de Estoque
-- **modulo-faturamento.md** - Processos de negocio do modulo de Faturamento
-- **modulo-financeiro.md** - Processos de negocio do modulo Financeiro
-- **modulo-fiscal.md** - Processos de negocio do modulo Fiscal
-- **modulo-manutencao.md** - Processos de negocio do modulo de Manutencao de Ativos
-- **modulo-pcp.md** - Processos de negocio do modulo PCP
+- **modulo-compras.md** - Processos de negócio do módulo de Compras
+- **modulo-contabilidade.md** - Processos de negócio do módulo de Contabilidade
+- **modulo-estoque.md** - Processos de negócio do módulo de Estoque
+- **modulo-faturamento.md** - Processos de negócio do módulo de Faturamento
+- **modulo-financeiro.md** - Processos de negócio do módulo Financeiro
+- **modulo-fiscal.md** - Processos de negócio do módulo Fiscal
+- **modulo-manutencao.md** - Processos de negócio do módulo de Manutenção de Ativos
+- **modulo-pcp.md** - Processos de negócio do módulo PCP

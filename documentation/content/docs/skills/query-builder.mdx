@@ -1,36 +1,36 @@
 ---
 title: Query Builder
-description: Decisao Workarea vs SQL, FWPreparedStatement, consciencia de indices SIX e queries cross-database no Protheus
+description: Decisão Workarea vs SQL, FWPreparedStatement, consciência de índices SIX e queries cross-database no Protheus
 ---
 
 # Query Builder
 
-A skill `query-builder` orienta a escolha do padrao correto para acessar dados no Protheus, forca os filtros obrigatorios de filial e soft-delete, alinha cláusulas WHERE a indices SIX e garante parametrizacao segura de todos os valores dinamicos.
+A skill `query-builder` orienta a escolha do padrão correto para acessar dados no Protheus, força os filtros obrigatórios de filial e soft-delete, alinha cláusulas WHERE a índices SIX e garante parametrização segura de todos os valores dinâmicos.
 
-> **Skill complementar:** `embedded-sql` cobre os blocos `BeginSQL/EndSQL` com as macros `%table%`, `%notDel%`, `%xfilial%` e `%exp%`. Esta skill cobre tudo **ao redor** da query: escolha de padrao, indices, seguranca e compatibilidade entre bancos.
+> **Skill complementar:** `embedded-sql` cobre os blocos `BeginSQL/EndSQL` com as macros `%table%`, `%notDel%`, `%xfilial%` e `%exp%`. Esta skill cobre tudo **ao redor** da query: escolha de padrão, índices, segurança e compatibilidade entre bancos.
 
-## Filtros Obrigatorios
+## Filtros Obrigatórios
 
-Toda query contra tabelas Protheus deve incluir **dois filtros** sem excecao:
+Toda query contra tabelas Protheus deve incluir **dois filtros** sem exceção:
 
 | Campo | Filtro | Finalidade |
 |---|---|---|
-| `D_E_L_E_T_` | `= ' '` (espaco simples) | Exclusao logica. `'*'` = registro deletado |
+| `D_E_L_E_T_` | `= ' '` (espaço simples) | Exclusão lógica. `'*'` = registro deletado |
 | `XX_FILIAL` | `= xFilial("XXX")` ou `FWxFilial("XXX")` | Filtro multi-filial |
 
-Omitir `D_E_L_E_T_` retorna registros deletados. Omitir o filtro de filial vaza dados entre filiais — normalmente um bug e frequentemente uma falha de seguranca.
+Omitir `D_E_L_E_T_` retorna registros deletados. Omitir o filtro de filial vaza dados entre filiais — normalmente um bug e frequentemente uma falha de segurança.
 
-O nome fisico da tabela nunca deve ser hardcoded. Use sempre `RetSqlName("SA1")` para resolver o nome conforme o ambiente.
+O nome físico da tabela nunca deve ser hardcoded. Use sempre `RetSqlName("SA1")` para resolver o nome conforme o ambiente.
 
-## Quando Usar Workarea (DbSeek/Navegacao por Indice)
+## Quando Usar Workarea (DbSeek/Navegação por Índice)
 
-Workarea e o padrao correto quando:
+Workarea é o padrão correto quando:
 
-- A busca e por chave primaria de um unico registro via indice SIX existente.
-- O processamento exige bloqueio de registro para uma escrita direta (`RecLock`/`MsUnlock`). Essa escrita nao executa `X3_VALID` nem gatilhos SX7; quando essas regras forem necessarias, use `MsExecAuto` conforme o exemplo documentado da rotina, ou a API do modelo MVC.
-- A iteracao segue uma ordem de indice conhecida, como contas a receber por vencimento.
+- A busca é por chave primária de um único registro via índice SIX existente.
+- O processamento exige bloqueio de registro para uma escrita direta (`RecLock`/`MsUnlock`). Essa escrita não executa `X3_VALID` nem gatilhos SX7; quando essas regras forem necessárias, use `MsExecAuto` conforme o exemplo documentado da rotina, ou a API do modelo MVC.
+- A iteração segue uma ordem de índice conhecida, como contas a receber por vencimento.
 
-Evite Workarea quando a query exige agregacao (SUM/COUNT/AVG), JOINs de tres ou mais tabelas, ou quando nao existe indice adequado para o caminho de acesso.
+Evite Workarea quando a query exige agregação (SUM/COUNT/AVG), JOINs de três ou mais tabelas, ou quando não existe índice adequado para o caminho de acesso.
 
 ```c
 #include "totvs.ch"
@@ -54,17 +54,17 @@ Return cName
 
 **Regras essenciais de Workarea:**
 
-- Sempre chame `DbSetOrder(N)` antes de `DbSeek` — o indice pode ter sido alterado por outro trecho de codigo.
-- Monte a chave de busca na **ordem exata da expressao do indice SIX**, preenchendo cada componente com `PadR()` ou `StrZero()` ate o tamanho do campo.
-- Salve e restaure a area corrente com `GetArea()`/`RestArea()` para nao corromper o cursor do chamador.
+- Sempre chame `DbSetOrder(N)` antes de `DbSeek` — o índice pode ter sido alterado por outro trecho de código.
+- Monte a chave de busca na **ordem exata da expressão do índice SIX**, preenchendo cada componente com `PadR()` ou `StrZero()` até o tamanho do campo.
+- Salve e restaure a área corrente com `GetArea()`/`RestArea()` para não corromper o cursor do chamador.
 - Nunca chame `DbCloseArea()` em aliases de sistema (SA1, SE1, ...) — apenas nos aliases criados com `GetNextAlias()`.
-- Para atualizacoes, todo `RecLock` bem-sucedido deve ser pareado com `MsUnlock()`, inclusive em caminhos de erro.
+- Para atualizações, todo `RecLock` bem-sucedido deve ser pareado com `MsUnlock()`, inclusive em caminhos de erro.
 
-## FWPreparedStatement (Binding Seguro de Parametros)
+## FWPreparedStatement (Binding Seguro de Parâmetros)
 
-`FWPreparedStatement` e a API de queries parametrizadas do Protheus. Ela produz uma string SQL totalmente vinculada via `:GetFixQuery()`, que pode ser passada para `TCGenQry()` (SELECT) ou `TCSqlExec()` (DML).
+`FWPreparedStatement` é a API de queries parametrizadas do Protheus. Ela produz uma string SQL totalmente vinculada via `:GetFixQuery()`, que pode ser passada para `TCGenQry()` (SELECT) ou `TCSqlExec()` (DML).
 
-**Use-a sempre que qualquer valor na query vier de fora da funcao:** campos de formulario, payloads REST, parametros `MV_*`, ou valores lidos de outras tabelas em tempo de execucao. Nunca concatene entrada do usuario diretamente em strings SQL.
+**Use-a sempre que qualquer valor na query vier de fora da função:** campos de formulário, payloads REST, parâmetros `MV_*`, ou valores lidos de outras tabelas em tempo de execução. Nunca concatene entrada do usuário diretamente em strings SQL.
 
 {/* advpl-lint: anti-exemplo */}
 ```c
@@ -90,39 +90,39 @@ DBUseArea(.T., "TOPCONN", TCGenQry(,, oStmt:GetFixQuery()), cAlias, .F., .T.)
 oStmt:Destroy()
 ```
 
-Em `BeginSQL`/`EndSQL`, o `%exp:` insere o valor no texto do SQL; ele **nao** e vinculo de parametro. Valores vindos do usuario ou de fora da rotina passam sempre pelo `FWPreparedStatement`.
+Em `BeginSQL`/`EndSQL`, o `%exp:` insere o valor no texto do SQL; ele **não** é vínculo de parâmetro. Valores vindos do usuário ou de fora da rotina passam sempre pelo `FWPreparedStatement`.
 
-**Referencia rapida da API:**
+**Referência rápida da API:**
 
-| Metodo | Finalidade |
+| Método | Finalidade |
 |---|---|
-| `:New()` | Cria a instancia |
+| `:New()` | Cria a instância |
 | `:SetQuery(cQuery)` | Define o template com placeholders `?` |
-| `:SetString(n, cValue)` | Vincula o parametro `n` (base 1) a uma string |
-| `:SetNumeric(n, nValue)` | Vincula a um numerico |
+| `:SetString(n, cValue)` | Vincula o parâmetro `n` (base 1) a uma string |
+| `:SetNumeric(n, nValue)` | Vincula a um numérico |
 | `:SetDate(n, dValue)` | Vincula a uma data |
 | `:GetFixQuery()` | Retorna a SQL totalmente vinculada e escapada |
 
-Para LIKE, construa os wildcards `%` no lado AdvPL e vincule a string inteira — isso evita diferencas de operador de concatenacao entre bancos. Para listas IN dinamicas, construa os placeholders em loop e vincule um a um; valide `Len(aList) > 0` antes, pois `IN ()` vazio e erro de sintaxe em todos os dialetos.
+Para LIKE, construa os wildcards `%` no lado AdvPL e vincule a string inteira — isso evita diferenças de operador de concatenação entre bancos. Para listas IN dinâmicas, construa os placeholders em loop e vincule um a um; valide `Len(aList) > 0` antes, pois `IN ()` vazio é erro de sintaxe em todos os dialetos.
 
-`TCSqlExec` grava direto no banco: nao executa validacoes do dicionario (`X3_VALID`) nem gatilhos SX7, assim como Workarea com `RecLock`. Use-o em operacoes em lote; para gravar um unico registro, prefira Workarea com `RecLock`. Quando as regras do dicionario precisarem rodar, use `MsExecAuto` ou a API do modelo MVC.
+`TCSqlExec` grava direto no banco: não executa validações do dicionário (`X3_VALID`) nem gatilhos SX7, assim como Workarea com `RecLock`. Use-o em operações em lote; para gravar um único registro, prefira Workarea com `RecLock`. Quando as regras do dicionário precisarem rodar, use `MsExecAuto` ou a API do modelo MVC.
 
-## Consciencia de Indices SIX
+## Consciência de Índices SIX
 
-O desempenho de queries SQL depende de alinhar o `WHERE` ao indice SIX correspondente. O otimizador do banco so consegue usar um indice quando as colunas iniciais da expressao de chave aparecem no filtro, da esquerda para a direita.
+O desempenho de queries SQL depende de alinhar o `WHERE` ao índice SIX correspondente. O otimizador do banco só consegue usar um índice quando as colunas iniciais da expressão de chave aparecem no filtro, da esquerda para a direita.
 
-**Indices comuns em tabelas padrao:**
+**Índices comuns em tabelas padrão:**
 
-| Tabela | Ordem | Expressao de Chave | Caso de Uso |
+| Tabela | Ordem | Expressão de Chave | Caso de Uso |
 |---|---|---|---|
-| SA1 | 1 | `A1_FILIAL + A1_COD + A1_LOJA` | Busca de cliente por codigo |
+| SA1 | 1 | `A1_FILIAL + A1_COD + A1_LOJA` | Busca de cliente por código |
 | SA1 | 3 | `A1_FILIAL + A1_CGC` | Busca por CNPJ/CPF |
 | SB1 | 1 | `B1_FILIAL + B1_COD` | Busca de produto |
-| SE1 | 2 | `E1_FILIAL + E1_CLIENTE + E1_LOJA + ...` | Titulos por cliente |
-| SE1 | 6 | `E1_FILIAL + DTOS(E1_VENCREA)` | Titulos por vencimento real |
-| SF2 | 1 | `F2_FILIAL + F2_DOC + F2_SERIE + F2_CLIENTE + F2_LOJA + F2_TIPO` | NF saida |
+| SE1 | 2 | `E1_FILIAL + E1_CLIENTE + E1_LOJA + ...` | Títulos por cliente |
+| SE1 | 6 | `E1_FILIAL + DTOS(E1_VENCREA)` | Títulos por vencimento real |
+| SF2 | 1 | `F2_FILIAL + F2_DOC + F2_SERIE + F2_CLIENTE + F2_LOJA + F2_TIPO` | NF saída |
 
-Exemplo de WHERE alinhado ao indice 2 de SE1:
+Exemplo de WHERE alinhado ao índice 2 de SE1:
 
 ```c
 SELECT E1_PREFIXO, E1_NUM, E1_VALOR
@@ -134,24 +134,24 @@ WHERE SE1.D_E_L_E_T_ = ' '
   AND SE1.E1_VALOR   > 0
 ```
 
-**Anti-padroes de indice:**
+**Anti-padrões de índice:**
 
-- Leading wildcard `LIKE '%X%'` — nenhum indice e utilizavel; evite ou use full-text search.
-- Funcao sobre coluna como `TO_CHAR(E1_EMISSAO, 'YYYY') = '2026'` — desabilita uso do indice; use `BETWEEN '20260101' AND '20261231'`.
-- Omitir `XX_FILIAL` no WHERE — o otimizador nao consegue usar o indice primario.
-- `OR` entre colunas de indices diferentes — frequentemente leva a scan; reescreva como `UNION ALL`.
+- Leading wildcard `LIKE '%X%'` — nenhum índice é utilizável; evite ou use full-text search.
+- Função sobre coluna como `TO_CHAR(E1_EMISSAO, 'YYYY') = '2026'` — desabilita uso do índice; use `BETWEEN '20260101' AND '20261231'`.
+- Omitir `XX_FILIAL` no WHERE — o otimizador não consegue usar o índice primário.
+- `OR` entre colunas de índices diferentes — frequentemente leva a scan; reescreva como `UNION ALL`.
 
-Nao fixe dicas de bloqueio como `WITH (NOLOCK)` nas queries: elas dependem do banco, e o TDN nao documenta nenhum macro `%nolock%` para Embedded SQL (a confirmar no TDS). O `ChangeQuery()` remove a dica `NOLOCK` da query (TDN). Para reduzir contencao em leituras, mantenha a query seletiva (WHERE alinhado ao indice) e as transacoes de escrita curtas; veja a skill `protheus-locks-deadlocks`.
+Não fixe dicas de bloqueio como `WITH (NOLOCK)` nas queries: elas dependem do banco, e o TDN não documenta nenhum macro `%nolock%` para Embedded SQL (a confirmar no TDS). O `ChangeQuery()` remove a dica `NOLOCK` da query (TDN). Para reduzir contenção em leituras, mantenha a query seletiva (WHERE alinhado ao índice) e as transações de escrita curtas; veja a skill `protheus-locks-deadlocks`.
 
-Para Workarea, a chave de busca deve corresponder literalmente a expressao do indice. Use `TamSx3("CAMPO")[1]` para ler o tamanho do campo do dicionario — nunca hardcode o tamanho.
+Para Workarea, a chave de busca deve corresponder literalmente a expressão do índice. Use `TamSx3("CAMPO")[1]` para ler o tamanho do campo do dicionário — nunca hardcode o tamanho.
 
 ## Queries Cross-Database (PostgreSQL / MSSQL / Oracle)
 
-O Protheus suporta oficialmente PostgreSQL, Microsoft SQL Server e Oracle. O codigo deve rodar sem modificacao nos tres.
+O Protheus suporta oficialmente PostgreSQL, Microsoft SQL Server e Oracle. O código deve rodar sem modificação nos três.
 
-**`ChangeQuery(cQuery)`** traduz a string SQL para o dialeto ativo antes da execucao — reescreve `TOP n` para `LIMIT n` (PG) ou `FETCH FIRST n ROWS ONLY` (Oracle), entre outros. `BeginSQL/EndSQL` aplica `ChangeQuery()` automaticamente. Para `TCQuery`/`TCGenQry` raw, chame-o explicitamente.
+**`ChangeQuery(cQuery)`** traduz a string SQL para o dialeto ativo antes da execução — reescreve `TOP n` para `LIMIT n` (PG) ou `FETCH FIRST n ROWS ONLY` (Oracle), entre outros. `BeginSQL/EndSQL` aplica `ChangeQuery()` automaticamente. Para `TCQuery`/`TCGenQry` raw, chame-o explicitamente.
 
-**`TCGetDB()`** retorna `"MSSQL"`, `"ORACLE"` ou `"POSTGRES"`. Use quando `ChangeQuery()` nao cobre a diferenca (funcoes especificas, tabelas de sistema).
+**`TCGetDB()`** retorna `"MSSQL"`, `"ORACLE"` ou `"POSTGRES"`. Use quando `ChangeQuery()` não cobre a diferença (funções específicas, tabelas de sistema).
 
 ```c
 Local cDB := TCGetDB()
@@ -167,75 +167,75 @@ Do Case
 EndCase
 ```
 
-Prefira alternativas ANSI quando existirem — `COALESCE` funciona nos tres bancos e evita o branching.
+Prefira alternativas ANSI quando existirem — `COALESCE` funciona nos três bancos e evita o branching.
 
-**Equivalencias entre bancos:**
+**Equivalências entre bancos:**
 
-| Operacao | ANSI / Cross-DB | MSSQL | PostgreSQL | Oracle |
+| Operação | ANSI / Cross-DB | MSSQL | PostgreSQL | Oracle |
 |---|---|---|---|---|
 | Null coalescing | `COALESCE(a, b)` | `ISNULL(a, b)` | `COALESCE(a, b)` | `NVL(a, b)` |
 | Data atual | use `DtoS(Date())` no AdvPL | `GETDATE()` | `CURRENT_DATE` | `SYSDATE` |
 | Limite de linhas | `FETCH FIRST n ROWS ONLY` | `TOP n` | `LIMIT n` | `FETCH FIRST n ROWS ONLY` |
 | Condicional | `CASE WHEN ... THEN ... END` | igual | igual | igual |
 
-**Datas:** o Protheus armazena datas como strings `YYYYMMDD`. Converta valores AdvPL com `DtoS(dDate)` antes de vincular ou comparar. Nunca use funcoes de data do banco para extrair partes de strings `YYYYMMDD`.
+**Datas:** o Protheus armazena datas como strings `YYYYMMDD`. Converta valores AdvPL com `DtoS(dDate)` antes de vincular ou comparar. Nunca use funções de data do banco para extrair partes de strings `YYYYMMDD`.
 
-**Tabelas temporarias:** evite `#tmp` (MSSQL) ou `CREATE TEMP TABLE` (PG) direto. Use `FWTemporaryTable` — ele abstrai nomenclatura, escopo e limpeza para os tres bancos.
+**Tabelas temporárias:** evite `#tmp` (MSSQL) ou `CREATE TEMP TABLE` (PG) direto. Use `FWTemporaryTable` — ele abstrai nomenclatura, escopo e limpeza para os três bancos.
 
-**Anti-padroes cross-database:**
+**Anti-padrões cross-database:**
 
-| Anti-padrao | Problema | Correcao |
+| Anti-padrão | Problema | Correção |
 |---|---|---|
 | `GETDATE()` no SQL | Quebra no PG/Oracle | `CURRENT_DATE` ou branch em `TCGetDB()` |
 | `+` para concat de strings no SQL | Quebra no PG/Oracle | Use `CONCAT()` ou monte no lado AdvPL |
-| `WITH (NOLOCK)` hardcoded | Dica so de SQL Server: quebra no PG/Oracle se a query nao passar por `ChangeQuery()`, e permite leitura suja | Nao fixe dicas de bloqueio; `ChangeQuery()` remove o `NOLOCK` e o TDN nao documenta `%nolock%` |
+| `WITH (NOLOCK)` hardcoded | Dica só de SQL Server: quebra no PG/Oracle se a query não passar por `ChangeQuery()`, e permite leitura suja | Não fixe dicas de bloqueio; `ChangeQuery()` remove o `NOLOCK` e o TDN não documenta `%nolock%` |
 | `ISNULL` fora de branch MSSQL | Quebra no PG/Oracle | Use `COALESCE` |
 | `LIMIT n` sem `ChangeQuery()` | Quebra no MSSQL | `ChangeQuery()` ou use `FETCH FIRST` |
 
-## Matriz de Decisao
+## Matriz de Decisão
 
-| Criterio | Workarea (DbSeek) | Embedded SQL (TCQuery) | TCSqlExec (DML) |
+| Critério | Workarea (DbSeek) | Embedded SQL (TCQuery) | TCSqlExec (DML) |
 |---|---|---|---|
-| Busca de registro unico por chave | **Melhor** | Aceitavel | — |
-| JOINs multi-tabela / agregacoes | Ruim | **Melhor** | — |
-| Bloqueio de registro para escrita | **Obrigatorio** (`RecLock`) | — | Bypassa locks |
-| `X3_VALID` e gatilhos SX7 rodam | Nao (gravacao direta) | Nao | Nao |
-| DML em lote | Nao | — | **Melhor** |
+| Busca de registro único por chave | **Melhor** | Aceitável | — |
+| JOINs multi-tabela / agregações | Ruim | **Melhor** | — |
+| Bloqueio de registro para escrita | **Obrigatório** (`RecLock`) | — | Bypassa locks |
+| `X3_VALID` e gatilhos SX7 rodam | Não (gravação direta) | Não | Não |
+| DML em lote | Não | — | **Melhor** |
 
-**Regra geral:** gravacao direta em registro unico usa Workarea com `RecLock`, para campos que o proprio codigo controla (campos `_X*`, tabelas Z\*). Gravacao que precisa das regras do dicionario usa `MsExecAuto` conforme o exemplo documentado da rotina, ou a API do modelo MVC. Relatorios, agregacoes e JOINs usam `BeginSQL/EndSQL`. `TCSqlExec` com `FWPreparedStatement` fica para DML em lote.
+**Regra geral:** gravação direta em registro único usa Workarea com `RecLock`, para campos que o próprio código controla (campos `_X*`, tabelas Z\*). Gravação que precisa das regras do dicionário usa `MsExecAuto` conforme o exemplo documentado da rotina, ou a API do modelo MVC. Relatórios, agregações e JOINs usam `BeginSQL/EndSQL`. `TCSqlExec` com `FWPreparedStatement` fica para DML em lote.
 
 ## Checklist
 
 ### Corretude
 - `D_E_L_E_T_ = ' '` em **todas** as tabelas referenciadas (FROM e todo JOIN)
 - Filtro `XX_FILIAL` em **todas** as tabelas via `xFilial()` ou `FWxFilial()`
-- Nome fisico resolvido via `RetSqlName("XXX")` — nunca hardcoded
+- Nome físico resolvido via `RetSqlName("XXX")` — nunca hardcoded
 - Alias criado com `GetNextAlias()`
 - `(cAlias)->(DBCloseArea())` chamado em todos os caminhos (sucesso e erro)
 
-### Seguranca
-- Todos os valores dinamicos vinculados via placeholders `?` do `FWPreparedStatement`
-- Sem execucao de macro `&` para construir strings SQL
+### Segurança
+- Todos os valores dinâmicos vinculados via placeholders `?` do `FWPreparedStatement`
+- Sem execução de macro `&` para construir strings SQL
 - Sem `IIF()` dentro de SQL — use `CASE WHEN` ou `If/Else` no AdvPL
 - Sem `CREATE PROCEDURE` no fonte — use SPManager
 
 ### Performance
-- Apenas campos necessarios no `SELECT` (sem `SELECT *`)
-- Ordem das colunas no WHERE alinhada a expressao do indice SIX
-- Sem dicas de bloqueio fixas (`WITH (NOLOCK)`) — nao sao portaveis entre bancos
+- Apenas campos necessários no `SELECT` (sem `SELECT *`)
+- Ordem das colunas no WHERE alinhada a expressão do índice SIX
+- Sem dicas de bloqueio fixas (`WITH (NOLOCK)`) — não são portáveis entre bancos
 - Cache de `GetMV()` / `ExistBlock()` fora de loops
 
 ### Cross-Database
-- SQL ANSI-compativel sempre que possivel
-- `ChangeQuery()` aplicado quando TCQuery usa sintaxe especifica de dialeto
-- Branches por `TCGetDB()` apenas quando nenhuma alternativa portatil existe
+- SQL ANSI-compatível sempre que possível
+- `ChangeQuery()` aplicado quando TCQuery usa sintaxe específica de dialeto
+- Branches por `TCGetDB()` apenas quando nenhuma alternativa portátil existe
 
 ## Arquivos de Suporte
 
-| Arquivo | Conteudo |
+| Arquivo | Conteúdo |
 |---|---|
-| `skills/query-builder/reference.md` | Convencoes de banco Protheus, matriz de decisao, anti-padroes e checklist completo |
-| `skills/query-builder/patterns-workarea.md` | Padroes `DbSelectArea`, `DbSeek`, `RecLock`, save/restore de area |
+| `skills/query-builder/reference.md` | Convenções de banco Protheus, matriz de decisão, anti-padrões e checklist completo |
+| `skills/query-builder/patterns-workarea.md` | Padrões `DbSelectArea`, `DbSeek`, `RecLock`, save/restore de área |
 | `skills/query-builder/patterns-fwpreparedstatement.md` | SELECT, JOIN, UPDATE/DELETE/INSERT, LIKE, IN-list com `FWPreparedStatement` |
-| `skills/query-builder/index-awareness.md` | Indices SIX por tabela, ordenacao de WHERE, leitura e bloqueios por banco, validacao de plano de execucao |
-| `skills/query-builder/cross-database.md` | `ChangeQuery()`, `TCGetDB()`, macros DBAccess, equivalencias PG/MSSQL/Oracle, paginacao, tabelas temporarias |
+| `skills/query-builder/index-awareness.md` | Índices SIX por tabela, ordenação de WHERE, leitura e bloqueios por banco, validação de plano de execução |
+| `skills/query-builder/cross-database.md` | `ChangeQuery()`, `TCGetDB()`, macros DBAccess, equivalências PG/MSSQL/Oracle, paginação, tabelas temporárias |

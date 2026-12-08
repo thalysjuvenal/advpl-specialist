@@ -1,35 +1,35 @@
 ---
 title: ADVPL/TLPP Code Generation
-description: Padroes e templates para gerar codigo ADVPL e TLPP limpo e padronizado para TOTVS Protheus
+description: Padrões e templates para gerar código ADVPL e TLPP limpo e padronizado para TOTVS Protheus
 ---
 
 # ADVPL/TLPP Code Generation
 
-Padroes e templates para gerar codigo ADVPL e TLPP limpo e padronizado para TOTVS Protheus. Cobre User Functions, classes, MVC, APIs REST, Web Services e pontos de entrada.
+Padrões e templates para gerar código ADVPL e TLPP limpo e padronizado para TOTVS Protheus. Cobre User Functions, classes, MVC, APIs REST, Web Services e pontos de entrada.
 
 ## Quando Usar
 
-- Criar novas funcoes (User Function, Static Function)
-- Criar classes TLPP com metodos
+- Criar novas funções (User Function, Static Function)
+- Criar classes TLPP com métodos
 - Construir estruturas MVC (Model/View/Controller)
 - Implementar endpoints de API REST
 - Escrever pontos de entrada
 - Criar Web Services SOAP
-- Qualquer criacao de arquivo .prw ou .tlpp
+- Qualquer criação de arquivo .prw ou .tlpp
 
-## Convencoes de Nomenclatura
+## Convenções de Nomenclatura
 
-| Elemento | Convencao | Exemplo |
+| Elemento | Convenção | Exemplo |
 |----------|-----------|---------|
-| User Function | Prefixo do modulo + nome descritivo | `FATA001` (Faturamento), `COMA100` (Compras) |
+| User Function | Prefixo do módulo + nome descritivo | `FATA001` (Faturamento), `COMA100` (Compras) |
 | Static Function | Descritivo, camelCase ou PascalCase | `ValidaCampo`, `GravaRegistro` |
-| Classe (TLPP) | PascalCase, sufixo com proposito | `PedidoService`, `ClienteController` |
-| Metodo | camelCase | `getTotal`, `validarDados` |
-| Variavel Local | Prefixo c/n/d/l/a/o + PascalCase | `cNome`, `nTotal`, `dData`, `lOk`, `aItens`, `oObj` |
-| Parametro | Mesmo da variavel | `cCodCli`, `nQuantidade` |
+| Classe (TLPP) | PascalCase, sufixo com propósito | `PedidoService`, `ClienteController` |
+| Método | camelCase | `getTotal`, `validarDados` |
+| Variável Local | Prefixo c/n/d/l/a/o + PascalCase | `cNome`, `nTotal`, `dData`, `lOk`, `aItens`, `oObj` |
+| Parâmetro | Mesmo da variável | `cCodCli`, `nQuantidade` |
 | Constante | UPPER_SNAKE_CASE | `MAX_RETRIES`, `DEFAULT_TIMEOUT` |
 
-### Prefixos de Tipo (Notacao Hungara)
+### Prefixos de Tipo (Notação Húngara)
 
 | Prefixo | Tipo | Exemplo |
 |---------|------|---------|
@@ -42,9 +42,9 @@ Padroes e templates para gerar codigo ADVPL e TLPP limpo e padronizado para TOTV
 | b | Code Block | `bBloco`, `bCondic` |
 | x | Indefinido (any) | `xRetorno`, `xParam` |
 
-### Prefixos de Modulo
+### Prefixos de Módulo
 
-| Prefixo | Modulo |
+| Prefixo | Módulo |
 |---------|--------|
 | COM | Compras |
 | EST | Estoque |
@@ -52,14 +52,14 @@ Padroes e templates para gerar codigo ADVPL e TLPP limpo e padronizado para TOTV
 | FIN | Financeiro |
 | CTB | Contabilidade |
 | FIS | Fiscal |
-| GFE | Gestao de Frete |
+| GFE | Gestão de Frete |
 | HCM | Capital Humano |
-| MNT | Manutencao de Ativos |
-| PCP | Planejamento e Controle de Producao |
+| MNT | Manutenção de Ativos |
+| PCP | Planejamento e Controle de Produção |
 
-## Estrutura Obrigatoria - User Function
+## Estrutura Obrigatória - User Function
 
-Toda User Function DEVE seguir este padrao:
+Toda User Function DEVE seguir este padrão:
 
 ```c
 #include "totvs.ch"
@@ -108,18 +108,18 @@ User Function FATA001(cParam1)
 Return lRet
 ```
 
-## Regras de Escopo de Variaveis
+## Regras de Escopo de Variáveis
 
 | Escopo | Palavra-chave | Visibilidade | Caso de Uso |
 |--------|---------------|-------------|-------------|
-| Local | `Local` | Somente funcao atual | **Sempre preferir** |
+| Local | `Local` | Somente função atual | **Sempre preferir** |
 | Static | `Static` | Arquivo PRW atual | Estado compartilhado no arquivo |
-| Private | `Private` | Funcao atual + funcoes chamadas | **Evitar - usar parametros** |
-| Public | `Public` | Toda aplicacao | **Nunca usar em codigo novo** |
+| Private | `Private` | Função atual + funções chamadas | **Evitar - usar parâmetros** |
+| Public | `Public` | Toda aplicação | **Nunca usar em código novo** |
 
-**Boa pratica:** Sempre usar `Local`. Passar dados via parametros, nunca via Private/Public.
+**Boa prática:** Sempre usar `Local`. Passar dados via parâmetros, nunca via Private/Public.
 
-## Padrao de Tratamento de Erros
+## Padrão de Tratamento de Erros
 
 ```c
 Local oError
@@ -140,9 +140,9 @@ ErrorBlock(bOldError)
 
 Em `.tlpp` o equivalente e `Try` / `Catch oError` / `EndTry`. Logging sempre com `FWLogMsg()`, nunca `Conout()`.
 
-## Referencia Rapida - Tipos de Codigo
+## Referência Rápida - Tipos de Código
 
-| Tipo | Extensao do Arquivo | Arquivo de Padrao |
+| Tipo | Extensão do Arquivo | Arquivo de Padrão |
 |------|---------------------|-------------------|
 | User Function | .prw | Inline acima |
 | Static Function | .prw | Inline acima (mesmo arquivo da User Function) |
@@ -152,31 +152,31 @@ Em `.tlpp` o equivalente e `Try` / `Catch oError` / `EndTry`. Logging sempre com
 | Ponto de Entrada | .prw | patterns-pontos-entrada.md |
 | Ponto de Entrada MVC | .prw ou .tlpp | patterns-pontos-entrada-mvc.md |
 | Web Service SOAP | .prw | patterns-soap.md |
-| Relatorio PDF (por coordenadas) | .prw | patterns-fwmsprinter.md |
+| Relatório PDF (por coordenadas) | .prw | patterns-fwmsprinter.md |
 
-## Regras Criticas do Gerador
+## Regras Críticas do Gerador
 
-As regras CRITICAS abaixo (palavra-chave `User Function` vs `Function`, `namespace` TLPP, limites de tamanho de identificador, metodos validos de `JsonObject`/`TWsdlManager`/`FWFormView` e validacao de nomes de campo `ALIAS_CAMPO`) vivem em `skills/advpl-code-generation/critical-rules.md`. O agente `code-generator` as carrega na Fase 2 e qualquer outra IA que so le as skills deve le-las antes de planejar ou gerar codigo.
+As regras CRÍTICAS abaixo (palavra-chave `User Function` vs `Function`, `namespace` TLPP, limites de tamanho de identificador, métodos válidos de `JsonObject`/`TWsdlManager`/`FWFormView` e validação de nomes de campo `ALIAS_CAMPO`) vivem em `skills/advpl-code-generation/critical-rules.md`. O agente `code-generator` as carrega na Fase 2 e qualquer outra IA que só lê as skills deve lê-las antes de planejar ou gerar código.
 
 ### Release do Protheus (`.protheus-version`)
 
-Se existir um arquivo `.protheus-version` na raiz do projeto (uma unica string de release, por exemplo `12.1.2310`), o `/generate` o respeita: consulta a release minima do recurso pedido em `skills/protheus-reference/releases.md` (por exemplo, TLPP com `namespace` e TLPP com MVC exigem `12.1.2410`) e avisa antes de gerar se a release declarada for menor. Se o conteudo nao for `12.1.N` com N numerico, o arquivo e ignorado e o usuario e avisado; se o arquivo nao existir, a geracao segue normalmente com uma linha sugerindo criar o `.protheus-version`.
+Se existir um arquivo `.protheus-version` na raiz do projeto (uma única string de release, por exemplo `12.1.2310`), o `/generate` o respeita: consulta a release mínima do recurso pedido em `skills/protheus-reference/releases.md` (por exemplo, TLPP com `namespace` e TLPP com MVC exigem `12.1.2410`) e avisa antes de gerar se a release declarada for menor. Se o conteúdo não for `12.1.N` com N numérico, o arquivo é ignorado e o usuário é avisado; se o arquivo não existir, a geração segue normalmente com uma linha sugerindo criar o `.protheus-version`.
 
-## Regras de Palavra-chave de Funcao (CRITICO)
+## Regras de Palavra-chave de Função (CRÍTICO)
 
-Codigo de cliente compilado em RPO de cliente **deve** usar `User Function` (ou `Static Function` para helpers internos, ou `Method` de classe para classes TLPP). A palavra-chave `Function` pura e reservada para o RPO core da TOTVS e falha ao compilar em ambientes de cliente.
+Código de cliente compilado em RPO de cliente **deve** usar `User Function` (ou `Static Function` para helpers internos, ou `Method` de classe para classes TLPP). A palavra-chave `Function` pura é reservada para o RPO core da TOTVS e falha ao compilar em ambientes de cliente.
 
-| Palavra-chave | Valida em RPO de cliente? | Chamavel como | Uso tipico |
+| Palavra-chave | Valida em RPO de cliente? | Chamável como | Uso típico |
 |---------------|---------------------------|---------------|------------|
-| `User Function NAME()` | Sim (sempre) | `u_NAME()` | Qualquer ponto de entrada chamavel pelo cliente, endpoint REST, job, workflow, ponto de entrada |
-| `user function NAME()` | Sim (TLPP, lowercase = mesma coisa) | `u_NAME()` | Endpoints REST TLPP com anotacoes (`@Get`, `@Post`, etc.) |
+| `User Function NAME()` | Sim (sempre) | `u_NAME()` | Qualquer ponto de entrada chamável pelo cliente, endpoint REST, job, workflow, ponto de entrada |
+| `user function NAME()` | Sim (TLPP, lowercase = mesma coisa) | `u_NAME()` | Endpoints REST TLPP com anotações (`@Get`, `@Post`, etc.) |
 | `Static Function NAME()` | Sim | chamada direta dentro do arquivo | Helper privado dentro do mesmo `.prw`/`.tlpp` |
 | `Method NAME() Class XXX` | Sim | `oObj:NAME()` | Classes TLPP |
-| `Function NAME()` (puro) | **NAO — falha em RPO de cliente** | N/A | Reservado apenas para o core da TOTVS |
+| `Function NAME()` (puro) | **NÃO — falha em RPO de cliente** | N/A | Reservado apenas para o core da TOTVS |
 
-### REST TLPP com anotacoes
+### REST TLPP com anotações
 
-O padrao oficial TOTVS (do `totvs/tlpp-sample-rest/rest-mod02.tlpp`) e `user function` com anotacoes. O plugin adiciona um requisito extra ao sample: uma declaracao obrigatoria de `namespace` (veja "Regras de Namespace TLPP" abaixo).
+O padrão oficial TOTVS (do `totvs/tlpp-sample-rest/rest-mod02.tlpp`) e `user function` com anotações. O plugin adiciona um requisito extra ao sample: uma declaração obrigatória de `namespace` (veja "Regras de Namespace TLPP" abaixo).
 
 ```c
 #include "tlpp-core.th"
@@ -190,17 +190,17 @@ User Function getCustomers()
 return oRest:setResponse(cData)
 ```
 
-A variante baseada em classe (`rest-mod03.tlpp`) tambem e suportada, com decoradores `@Get/@Post` em metodos. No codigo gerado a classe nao tem clausula de heranca: classe TLPP com `namespace` nao precisa de `LongNameClass`, e `from LongClassName` e a grafia incorreta apontada pela CA3002. Se o proprio `rest-mod03.tlpp` declara heranca fica "a confirmar no TDS". Ambos os padroes valem para RPO de cliente e exigem a declaracao de `namespace`. Nunca usa `Function` puro com anotacoes REST TLPP.
+A variante baseada em classe (`rest-mod03.tlpp`) também é suportada, com decoradores `@Get/@Post` em métodos. No código gerado a classe não tem cláusula de herança: classe TLPP com `namespace` não precisa de `LongNameClass`, e `from LongClassName` é a grafia incorreta apontada pela CA3002. Se o próprio `rest-mod03.tlpp` declara herança fica "a confirmar no TDS". Ambos os padrões valem para RPO de cliente e exigem a declaração de `namespace`. Nunca usa `Function` puro com anotações REST TLPP.
 
-## Regras de Namespace TLPP (CRITICO)
+## Regras de Namespace TLPP (CRÍTICO)
 
-Todo arquivo `.tlpp` gerado para codigo de cliente **deve** declarar um `namespace` imediatamente apos os includes. Isso se aplica a endpoints REST, classes, jobs — qualquer geracao TLPP. A ausencia do namespace quebra a consistencia com a referencia de migracao ADVPL→TLPP e cria risco de colisao de nomes entre projetos de cliente.
+Todo arquivo `.tlpp` gerado para código de cliente **deve** declarar um `namespace` imediatamente após os includes. Isso se aplica a endpoints REST, classes, jobs — qualquer geração TLPP. A ausência do namespace quebra a consistência com a referência de migração ADVPL→TLPP e cria risco de colisão de nomes entre projetos de cliente.
 
-**Convencao:** `custom.<agrupador>.<servico>` — tudo em lowercase, pontos como separadores, sem underscores.
+**Convenção:** `custom.<agrupador>.<servico>` — tudo em lowercase, pontos como separadores, sem underscores.
 
-**Regra de inferencia:**
+**Regra de inferência:**
 - `--module <agrupador>` → `<agrupador>` (lowercase, sem underscores)
-- Nome do arquivo/servico/classe → `<servico>` (lowercase, sem underscores)
+- Nome do arquivo/serviço/classe → `<servico>` (lowercase, sem underscores)
 - Resultado: `namespace custom.<agrupador>.<servico>`
 
 **Exemplos:**
@@ -216,88 +216,88 @@ Todo arquivo `.tlpp` gerado para codigo de cliente **deve** declarar um `namespa
 1. Tudo em lowercase — `custom.compras.purchase`, nunca `Custom.Compras.Purchase`
 2. Separadores com ponto — nunca barras, underscores ou hifens entre segmentos
 3. Sem underscores dentro dos segmentos — `purchaseorder` em vez de `purchase_order`
-4. Apenas prefixo `custom.*` para codigo de cliente (`totvs.protheus.*` e reservado para a TOTVS)
-5. Exatamente uma linha `namespace` por arquivo, apos os includes, antes do cabecalho Protheus.doc
+4. Apenas prefixo `custom.*` para código de cliente (`totvs.protheus.*` é reservado para a TOTVS)
+5. Exatamente uma linha `namespace` por arquivo, após os includes, antes do cabeçalho Protheus.doc
 
-**Quando `--module` esta ausente:** pergunta ao usuario o agrupador durante a Fase de Planejamento. Nunca omite o namespace silenciosamente e nunca inventa um padrao como `custom.geral.xxx`.
+**Quando `--module` está ausente:** pergunta ao usuário o agrupador durante a Fase de Planejamento. Nunca omite o namespace silenciosamente e nunca inventa um padrão como `custom.geral.xxx`.
 
-**NAO usa `using namespace tlpp.*`:** `tlpp.core`, `tlpp.rest`, `tlpp.log`, `tlpp.data` sao fornecidos pelos includes `.th`. `using namespace` so e valido para consumir **outros namespaces customizados** em arquivos consumidores (ex.: `using namespace custom.fat.pedidoservice`).
+**NÃO usa `using namespace tlpp.*`:** `tlpp.core`, `tlpp.rest`, `tlpp.log`, `tlpp.data` são fornecidos pelos includes `.th`. `using namespace` só é válido para consumir **outros namespaces customizados** em arquivos consumidores (ex.: `using namespace custom.fat.pedidoservice`).
 
-## Limites de Tamanho de Identificador (CRITICO)
+## Limites de Tamanho de Identificador (CRÍTICO)
 
-ADVPL herda um **limite de 10 caracteres** em identificadores (funcoes, metodos, variaveis, campos) do formato legado DBase DBF — apenas os 10 primeiros caracteres sao usados para identificar o simbolo. TLPP remove esse limite, mas **somente quando um `namespace` e declarado**. Gerar um nome que excede o limite produz codigo que ou falha ao compilar ou silenciosamente colide com outro simbolo que compartilha os 10 primeiros caracteres.
+ADVPL herda um **limite de 10 caracteres** em identificadores (funções, métodos, variáveis, campos) do formato legado DBase DBF — apenas os 10 primeiros caracteres são usados para identificar o símbolo. TLPP remove esse limite, mas **somente quando um `namespace` é declarado**. Gerar um nome que excede o limite produz código que ou falha ao compilar ou silenciosamente colide com outro símbolo que compartilha os 10 primeiros caracteres.
 
-| Construcao | Arquivo | Limite efetivo | Razao |
+| Construção | Arquivo | Limite efetivo | Razão |
 |------------|---------|----------------|-------|
 | `User Function NAME()` | `.prw` | **8 caracteres** | Limite de 10 menos o prefixo `u_` (2 chars) |
-| `Static Function NAME()` | `.prw` | **10 caracteres** | Sem prefixo — 10 chars completos disponiveis |
+| `Static Function NAME()` | `.prw` | **10 caracteres** | Sem prefixo — 10 chars completos disponíveis |
 | `Function NAME()` (core) | `.prw` | 10 caracteres | Reservado para o RPO core da TOTVS |
-| Metodo de classe (ADVPL) | `.prw` | 10 caracteres | Excecao: classes herdando de `longnameclass` (workaround legado) |
-| Variavel / parametro | `.prw` / `.tlpp` | 10 caracteres | Mesmo legado DBF |
-| **TLPP com `namespace`** | `.tlpp` | **255 caracteres** | Disponivel a partir do release **12.1.2410** do Protheus — efetivamente ilimitado |
+| Método de classe (ADVPL) | `.prw` | 10 caracteres | Exceção: classes herdando de `longnameclass` (workaround legado) |
+| Variável / parâmetro | `.prw` / `.tlpp` | 10 caracteres | Mesmo legado DBF |
+| **TLPP com `namespace`** | `.tlpp` | **255 caracteres** | Disponível a partir do release **12.1.2410** do Protheus — efetivamente ilimitado |
 | TLPP **sem** `namespace` | `.tlpp` | 10 caracteres | Cai no limite ADVPL |
 
-**Regra de geracao (aplicada na Fase de Planejamento):**
+**Regra de geração (aplicada na Fase de Planejamento):**
 
-1. Se `--lang advpl` (ou `.prw` padrao) e o alvo e `User Function`: **nome deve ter ≤ 8 caracteres**
-2. Se `--lang advpl` e o alvo e `Static Function`: **nome deve ter ≤ 10 caracteres**
-3. Se `--lang tlpp` e um `namespace` esta declarado: **nome deve ter ≤ 255 caracteres** (sem limite pratico)
-4. Se o nome solicitado excede o limite ADVPL, o gerador **nao deve gerar o arquivo**. Em vez disso, apresenta duas opcoes ao usuario no plano:
-   - **(A) Encurtar o nome** — sugere 2-3 alternativas abreviadas (prefixo de modulo + mnemonico, ex.: `ProcessaValidacaoItens` → `FATA100`, `VLDITENS`, `PRCVALIT`)
+1. Se `--lang advpl` (ou `.prw` padrão) e o alvo é `User Function`: **nome deve ter ≤ 8 caracteres**
+2. Se `--lang advpl` e o alvo é `Static Function`: **nome deve ter ≤ 10 caracteres**
+3. Se `--lang tlpp` e um `namespace` está declarado: **nome deve ter ≤ 255 caracteres** (sem limite prático)
+4. Se o nome solicitado excede o limite ADVPL, o gerador **não deve gerar o arquivo**. Em vez disso, apresenta duas opções ao usuário no plano:
+   - **(A) Encurtar o nome** — sugere 2-3 alternativas abreviadas (prefixo de módulo + mnemônico, ex.: `ProcessaValidacaoItens` → `FATA100`, `VLDITENS`, `PRCVALIT`)
    - **(B) Mudar para TLPP com namespace** — pede o agrupador se `--module` estiver ausente e gera `custom.<agrupador>.<servico>`
 
-**Sobre `longnameclass`:** e um mecanismo legado do ADVPL (heranca magica) que historicamente permitia que metodos e propriedades de classe excedessem o limite de 10 chars. **Nao gera codigo novo baseado em `longnameclass`** — TLPP com `namespace` e a substituicao moderna oficialmente suportada. O plugin so reconhece `longnameclass` como excecao durante o code review (BP-010) para evitar falsos positivos em codigo legado.
+**Sobre `longnameclass`:** é um mecanismo legado do ADVPL (herança mágica) que historicamente permitia que métodos e propriedades de classe excedessem o limite de 10 chars. **Não gera código novo baseado em `longnameclass`** — TLPP com `namespace` é a substituição moderna oficialmente suportada. O plugin só reconhece `longnameclass` como exceção durante o code review (BP-010) para evitar falsos positivos em código legado.
 
 ## Erros Comuns
 
-| Erro | Correcao |
+| Erro | Correção |
 |------|----------|
-| **Usar palavra-chave `Function` pura em codigo de cliente** | **Sempre usa `User Function` (RPO de cliente exige; invocada como `u_NAME()`)** |
-| **Omitir `namespace` em um arquivo `.tlpp` gerado** | **Sempre declara `namespace custom.<agrupador>.<servico>` apos os includes — infere de `--module` + nome do servico, ou pergunta ao usuario** |
-| **Usar `using namespace tlpp.core` / `tlpp.rest` / `tlpp.log` / `tlpp.data`** | **Remove — esses namespaces vem dos includes `.th` automaticamente** |
-| **`User Function` com mais de 8 caracteres no nome** | **Encurta para ≤ 8 chars (limite ADVPL e 10, menos o prefixo `u_`) ou muda para TLPP com `namespace`** |
-| **`Static Function` com mais de 10 caracteres no nome** | **Encurta para ≤ 10 chars (limite legado ADVPL do DBF) ou muda para TLPP com `namespace` (suporta ate 255 chars)** |
-| Usar Private em vez de Local | Sempre declarar como Local, passar via parametros |
-| Declarar Local dentro de If/While/For | TODAS as declaracoes Local devem estar no topo da funcao, antes de qualquer codigo executavel |
-| Nao salvar/restaurar area (GetArea/RestArea) | Sempre envolver operacoes de DB com save/restore de area |
+| **Usar palavra-chave `Function` pura em código de cliente** | **Sempre usa `User Function` (RPO de cliente exige; invocada como `u_NAME()`)** |
+| **Omitir `namespace` em um arquivo `.tlpp` gerado** | **Sempre declara `namespace custom.<agrupador>.<servico>` após os includes — infere de `--module` + nome do serviço, ou pergunta ao usuário** |
+| **Usar `using namespace tlpp.core` / `tlpp.rest` / `tlpp.log` / `tlpp.data`** | **Remove — esses namespaces vêm dos includes `.th` automaticamente** |
+| **`User Function` com mais de 8 caracteres no nome** | **Encurta para ≤ 8 chars (limite ADVPL é 10, menos o prefixo `u_`) ou muda para TLPP com `namespace`** |
+| **`Static Function` com mais de 10 caracteres no nome** | **Encurta para ≤ 10 chars (limite legado ADVPL do DBF) ou muda para TLPP com `namespace` (suporta até 255 chars)** |
+| Usar Private em vez de Local | Sempre declarar como Local, passar via parâmetros |
+| Declarar Local dentro de If/While/For | TODAS as declarações Local devem estar no topo da função, antes de qualquer código executável |
+| Não salvar/restaurar área (GetArea/RestArea) | Sempre envolver operações de DB com save/restore de área |
 | Sem tratamento de erros | `.prw`: `ErrorBlock` + `Begin Sequence` / `Recover Using oError` / `End Sequence` + restaurar o `ErrorBlock`; `.tlpp`: `Try` / `Catch oError` / `EndTry` |
 | Logar com `ConOut()` | Usar `FWLogMsg()` |
 | Automatizar rotina com `FWMVCRotAuto` | Restrita ao uso interno da TOTVS desde 2019 -- usar `MsExecAuto` conforme o exemplo documentado da rotina; em MVC, a API do modelo (`FWLoadModel` + `SetValue` + `VldData` + `CommitData`) conforme os exemplos documentados (veja `patterns-workflow.md`) |
-| Nao fechar RecLock | Sempre usar MsUnlock() apos RecLock() |
+| Não fechar RecLock | Sempre usar MsUnlock() após RecLock() |
 | Filial (branch) hardcoded | Usar xFilial(cAlias) para compatibilidade multi-filial |
-| Include `totvs.ch` faltando | `.prw`: sempre `#include "totvs.ch"` (minusculo; `protheus.ch` e obsoleto); `.tlpp` que usa o framework: `#include "tlpp-core.th"` + `#include "totvs.ch"` |
-| Nao validar parametros da funcao | Verificar ValType() e valores vazios no inicio da funcao |
-| Usar metodos inexistentes de JsonObject | Somente usar metodos documentados: New, FromJSON, toJSON, GetNames, HasProperty, etc. |
-| Usar GetSoapFault() em TWsdlManager | NAO existe — usar propriedades cFaultCode, cFaultString |
-| Usar EnableTitleGroup em FWFormView | NAO existe — usar EnableTitleView |
-| **Inventar nome de campo `ALIAS_CAMPO` nao confirmado no SX3** | **Perguntar ao usuario o nome exato ou usar variavel local `cx*` com `// TODO: confirmar campo no SX3`** |
+| Include `totvs.ch` faltando | `.prw`: sempre `#include "totvs.ch"` (minúsculo; `protheus.ch` é obsoleto); `.tlpp` que usa o framework: `#include "tlpp-core.th"` + `#include "totvs.ch"` |
+| Não validar parâmetros da função | Verificar ValType() e valores vazios no início da função |
+| Usar métodos inexistentes de JsonObject | Somente usar métodos documentados: New, FromJSON, toJSON, GetNames, HasProperty, etc. |
+| Usar GetSoapFault() em TWsdlManager | NÃO existe — usar propriedades cFaultCode, cFaultString |
+| Usar EnableTitleGroup em FWFormView | NÃO existe — usar EnableTitleView |
+| **Inventar nome de campo `ALIAS_CAMPO` não confirmado no SX3** | **Perguntar ao usuário o nome exato ou usar variável local `cx*` com `// TODO: confirmar campo no SX3`** |
 
 ## Depois de Gravar o Fonte
 
 IAs sem hooks (Copilot, Cursor, Gemini CLI e outras) devem verificar o arquivo elas mesmas, nesta ordem, antes de entregar:
 
-1. Rodar o lint no arquivo inteiro com `scripts/advpl-lint.sh --scope all <arquivo>` da skill `advpl-code-review`. Saida 1 significa erros.
-2. Corrigir os erros e rodar o lint de novo ate nao haver erros. Avalie os avisos e mencione os que mantiver.
-3. Por ultimo, converter para Windows-1252 com `scripts/convert-encoding.sh <arquivo>` desta skill (modo estrito). Em `failed: ... (incompatible char)`, remova ou troque o caractere, ou rode de novo com `--translit` e informe ao usuario quais caracteres viraram `?`. Depois de converter, nao edite o fonte com ferramenta que assume UTF-8; para editar de novo, volte com `--to-utf8` e repita os passos 1 a 3.
+1. Rodar o lint no arquivo inteiro com `scripts/advpl-lint.sh --scope all <arquivo>` da skill `advpl-code-review`. Saída 1 significa erros.
+2. Corrigir os erros e rodar o lint de novo até não haver erros. Avalie os avisos e mencione os que mantiver.
+3. Por último, converter para Windows-1252 com `scripts/convert-encoding.sh <arquivo>` desta skill (modo estrito). Em `failed: ... (incompatible char)`, remova ou troque o caractere, ou rode de novo com `--translit` e informe ao usuário quais caracteres viraram `?`. Depois de converter, não edite o fonte com ferramenta que assume UTF-8; para editar de novo, volte com `--to-utf8` e repita os passos 1 a 3.
 4. No Windows sem bash, usar os equivalentes `.ps1` com `pwsh -NoProfile -ExecutionPolicy Bypass -File` (ou `powershell -NoProfile -ExecutionPolicy Bypass -File` no Windows PowerShell 5.1).
-5. No Claude Code, os hooks do plugin fazem o lint das linhas introduzidas a cada gravacao e convertem o encoding (sem `iconv`) no fim do turno; use `/advpl-specialist:validate` para lintar arquivos inteiros sob demanda.
-6. Nunca diga que o codigo compilou: a compilacao e a validacao no TDS / extensao TOTVS do VS Code continuam pendentes.
+5. No Claude Code, os hooks do plugin fazem o lint das linhas introduzidas a cada gravação e convertem o encoding (sem `iconv`) no fim do turno; use `/advpl-specialist:validate` para lintar arquivos inteiros sob demanda.
+6. Nunca diga que o código compilou: a compilação e a validação no TDS / extensão TOTVS do VS Code continuam pendentes.
 
 ## Arquivos de Suporte
 
-Esta referencia inclui os seguintes arquivos de suporte com templates e padroes detalhados:
+Esta referência inclui os seguintes arquivos de suporte com templates e padrões detalhados:
 
-- **critical-rules.md** - Regras criticas do gerador (leitura obrigatoria antes de gerar codigo)
-- **reference.md** - Visao geral, nomenclatura, estrutura obrigatoria da User Function, escopo de variaveis, tratamento de erros e erros comuns
-- **catalogo-top-50-pes.md** - Catalogo dos top 50 pontos de entrada por modulo (cobertura inicial: 20 PEs em COM, FAT, EST e FIN) com nome, rotina chamadora, momento, PARAMIXB, retorno esperado e link TDN. Usado como **Tier 1 (cache local)** pela skill `tdn-lookup` antes de qualquer busca online
-- **patterns-fwformbrowse.md** - Padroes para telas FWFormBrowse/FWExecView
-- **patterns-fwmsprinter.md** - Padroes para relatorios PDF por coordenadas com FWMSPrinter (TFont, TBrush, SayAlign, FillRect, layout em pixels)
-- **patterns-jobs.md** - Padroes para jobs batch e processos agendados
-- **patterns-mvc.md** - Padroes para estruturas MVC (Model/View/Controller)
-- **patterns-pontos-entrada.md** - Padroes para pontos de entrada do Protheus (consulta o catalogo acima primeiro, depois cai para `tdn-lookup`)
-- **patterns-pontos-entrada-mvc.md** - Padroes para pontos de entrada em rotinas padrao MVC (PE unico por rotina nomeado pelo ID do modelo, eventos via PARAMIXB[2]: MODELVLDACTIVE, MODELPOS, MODELCOMMITTTS, BUTTONBAR, etc.), com tabela oficial de eventos, SetErrorMessage e exemplos ITEM/CUSTOMERVENDOR
-- **patterns-rest.md** - Padroes para endpoints de API REST
-- **patterns-soap.md** - Padroes para Web Services SOAP
-- **patterns-treport.md** - Padroes para relatorios TReport
-- **patterns-workflow.md** - Padroes para processos de workflow
+- **critical-rules.md** - Regras críticas do gerador (leitura obrigatória antes de gerar código)
+- **reference.md** - Visão geral, nomenclatura, estrutura obrigatória da User Function, escopo de variáveis, tratamento de erros e erros comuns
+- **catalogo-top-50-pes.md** - Catálogo dos top 50 pontos de entrada por módulo (cobertura inicial: 20 PEs em COM, FAT, EST e FIN) com nome, rotina chamadora, momento, PARAMIXB, retorno esperado e link TDN. Usado como **Tier 1 (cache local)** pela skill `tdn-lookup` antes de qualquer busca online
+- **patterns-fwformbrowse.md** - Padrões para telas FWFormBrowse/FWExecView
+- **patterns-fwmsprinter.md** - Padrões para relatórios PDF por coordenadas com FWMSPrinter (TFont, TBrush, SayAlign, FillRect, layout em pixels)
+- **patterns-jobs.md** - Padrões para jobs batch e processos agendados
+- **patterns-mvc.md** - Padrões para estruturas MVC (Model/View/Controller)
+- **patterns-pontos-entrada.md** - Padrões para pontos de entrada do Protheus (consulta o catálogo acima primeiro, depois cai para `tdn-lookup`)
+- **patterns-pontos-entrada-mvc.md** - Padrões para pontos de entrada em rotinas padrão MVC (PE único por rotina nomeado pelo ID do modelo, eventos via PARAMIXB[2]: MODELVLDACTIVE, MODELPOS, MODELCOMMITTTS, BUTTONBAR, etc.), com tabela oficial de eventos, SetErrorMessage e exemplos ITEM/CUSTOMERVENDOR
+- **patterns-rest.md** - Padrões para endpoints de API REST
+- **patterns-soap.md** - Padrões para Web Services SOAP
+- **patterns-treport.md** - Padrões para relatórios TReport
+- **patterns-workflow.md** - Padrões para processos de workflow
 - **templates-classes.md** - Templates para classes TLPP

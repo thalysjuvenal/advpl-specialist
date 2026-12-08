@@ -1,24 +1,24 @@
 ---
 title: Documentation Patterns
-description: Padroes e templates para gerar documentacao tecnica a partir de codigo-fonte ADVPL/TLPP no TOTVS Protheus
+description: Padrões e templates para gerar documentação técnica a partir de código-fonte ADVPL/TLPP no TOTVS Protheus
 ---
 
 # Documentation Patterns
 
-Padroes e templates para gerar documentacao tecnica a partir de codigo-fonte ADVPL/TLPP no TOTVS Protheus.
+Padrões e templates para gerar documentação técnica a partir de código-fonte ADVPL/TLPP no TOTVS Protheus.
 
 ## Quando Usar
 
-- Gerar cabecalhos Protheus.doc para funcoes/classes
-- Criar documentacao de rotina (tabelas, parametros, pontos de entrada, fluxo)
+- Gerar cabeçalhos Protheus.doc para funções/classes
+- Criar documentação de rotina (tabelas, parâmetros, pontos de entrada, fluxo)
 - Documentar endpoints de API REST
-- Adicionar documentacao a codigo legado nao documentado
+- Adicionar documentação a código legado não documentado
 
-## Tipos de Documentacao
+## Tipos de Documentação
 
-### Tipo: header -- Cabecalho Protheus.doc
+### Tipo: header -- Cabeçalho Protheus.doc
 
-Cabecalho de documentacao padrao seguindo convencoes TOTVS:
+Cabeçalho de documentação padrão seguindo convenções TOTVS:
 
 ```c
 /*/{Protheus.doc} NomeFuncao
@@ -47,15 +47,15 @@ Descricao breve do que a funcao faz.
 
 Campos:
 - **@type**: User Function, Static Function, Method, Main Function
-- **@author**: Extraido do git blame ou input do usuario
-- **@since**: Data de criacao (do git log ou data atual)
-- **@param**: Uma linha por parametro com nome, tipo, descricao
-- **@return**: Tipo de retorno e descricao
+- **@author**: Extraído do git blame ou input do usuário
+- **@since**: Data de criação (do git log ou data atual)
+- **@param**: Uma linha por parâmetro com nome, tipo, descrição
+- **@return**: Tipo de retorno e descrição
 - **@example**: Exemplo de uso
-- **@see**: Funcoes relacionadas (detectadas a partir de chamadas de funcao no codigo)
-- **@history**: Historico de alteracoes (do git log se disponivel)
+- **@see**: Funções relacionadas (detectadas a partir de chamadas de função no código)
+- **@history**: Histórico de alterações (do git log se disponível)
 
-### Tipo: full -- Documentacao Completa de Rotina
+### Tipo: full -- Documentação Completa de Rotina
 
 ```markdown
 # NomeDaRotina
@@ -109,7 +109,7 @@ Campos:
 | 01/01/2026 | Thalys Augusto | Criacao |
 ```
 
-### Tipo: api -- Documentacao de API REST
+### Tipo: api -- Documentação de API REST
 
 ```markdown
 # API: NomeDoEndpoint
@@ -154,11 +154,11 @@ Bearer Token (Authorization header)
 ## Processo
 
 1. Ler o arquivo alvo completamente
-2. Identificar todas as funcoes/metodos e suas assinaturas
-3. Analisar tipos de variaveis a partir de declaracoes e uso
+2. Identificar todas as funções/métodos e suas assinaturas
+3. Analisar tipos de variáveis a partir de declarações e uso
 4. Detectar tabelas acessadas (DBSelectArea, RecLock, BeginSQL, %table:%)
-5. Detectar parametros MV_* (GetMV, SuperGetMV)
-6. Detectar pontos de entrada (se o codigo E um ponto de entrada, ou os chama)
-7. Mapear dependencias de chamadas de funcao (Grep para nomes de funcao)
-8. Verificar git log para historico se disponivel
-9. Gerar documentacao seguindo o template do tipo solicitado
+5. Detectar parâmetros MV_* (GetMV, SuperGetMV)
+6. Detectar pontos de entrada (se o código É um ponto de entrada, ou os chama)
+7. Mapear dependências de chamadas de função (Grep para nomes de função)
+8. Verificar git log para histórico se disponível
+9. Gerar documentação seguindo o template do tipo solicitado

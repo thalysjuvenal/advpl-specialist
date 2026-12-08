@@ -1,36 +1,36 @@
 ---
 title: Changelog Patterns
-description: Padroes para gerar changelogs estruturados a partir de mudancas em codigo ADVPL/TLPP no TOTVS Protheus
+description: Padrões para gerar changelogs estruturados a partir de mudanças em código ADVPL/TLPP no TOTVS Protheus
 ---
 
 # Changelog Patterns
 
-Padroes para gerar changelogs estruturados a partir de mudancas em codigo ADVPL/TLPP no TOTVS Protheus. Analisa diffs, identifica tipos de mudanca e produz release notes formatadas.
+Padrões para gerar changelogs estruturados a partir de mudanças em código ADVPL/TLPP no TOTVS Protheus. Analisa diffs, identifica tipos de mudança e produz release notes formatadas.
 
 ## Quando Usar
 
 - Gerar changelog para uma entrega ao cliente
-- Criar release notes para um patch ou atualizacao
-- Documentar o que mudou entre versoes
-- Auditar mudancas de codigo para conformidade
+- Criar release notes para um patch ou atualização
+- Documentar o que mudou entre versões
+- Auditar mudanças de código para conformidade
 
-## Tipos de Mudanca
+## Tipos de Mudança
 
-| Tipo | Label | Descricao |
+| Tipo | Label | Descrição |
 |------|-------|-----------|
 | NEW | [NOVO] | Nova funcionalidade ou rotina |
-| FIX | [CORRECAO] | Correcao de bug |
-| CHANGE | [ALTERACAO] | Melhoria ou modificacao de comportamento existente |
-| REMOVE | [REMOCAO] | Funcionalidade ou codigo removido |
-| REFACTOR | [REFATORACAO] | Mudanca estrutural sem alterar comportamento |
+| FIX | [CORRECAO] | Correção de bug |
+| CHANGE | [ALTERACAO] | Melhoria ou modificação de comportamento existente |
+| REMOVE | [REMOCAO] | Funcionalidade ou código removido |
+| REFACTOR | [REFATORACAO] | Mudança estrutural sem alterar comportamento |
 
-## Niveis de Impacto
+## Níveis de Impacto
 
-| Nivel | Descricao |
+| Nível | Descrição |
 |-------|-----------|
-| ALTO | Altera fluxo de negocio, tabelas, ou integracao entre modulos |
-| MEDIO | Altera validacoes, calculos, ou comportamento de rotina existente |
-| BAIXO | Mudanca cosmetica, refatoracao, ou correcao pontual |
+| ALTO | Altera fluxo de negócio, tabelas, ou integração entre módulos |
+| MÉDIO | Altera validações, cálculos, ou comportamento de rotina existente |
+| BAIXO | Mudança cosmética, refatoração, ou correção pontual |
 
 ## Formato do Changelog -- Markdown
 
@@ -83,15 +83,15 @@ RESUMO: [1-2 frases]
   Tabelas: SF2
 ```
 
-## Processo de Analise
+## Processo de Análise
 
-1. Obter a lista de arquivos alterados (git diff, lista de arquivos ou input do usuario)
+1. Obter a lista de arquivos alterados (git diff, lista de arquivos ou input do usuário)
 2. Para cada arquivo alterado:
-   - Ler a versao atual
-   - Se git disponivel, obter o diff (git diff &lt;since&gt; -- &lt;file&gt;)
-   - Identificar o que mudou: funcoes novas, funcoes modificadas, funcoes removidas
-   - Detectar tabelas afetadas (DBSelectArea, RecLock, padrao BeginSQL)
-   - Classificar o tipo de mudanca (NEW, FIX, CHANGE, REMOVE, REFACTOR)
-   - Avaliar nivel de impacto (ALTO, MEDIO, BAIXO)
-3. Agrupar mudancas por tipo
+   - Ler a versão atual
+   - Se git disponível, obter o diff (git diff &lt;since&gt; -- &lt;file&gt;)
+   - Identificar o que mudou: funções novas, funções modificadas, funções removidas
+   - Detectar tabelas afetadas (DBSelectArea, RecLock, padrão BeginSQL)
+   - Classificar o tipo de mudança (NEW, FIX, CHANGE, REMOVE, REFACTOR)
+   - Avaliar nível de impacto (ALTO, MÉDIO, BAIXO)
+3. Agrupar mudanças por tipo
 4. Gerar changelog no formato solicitado

@@ -1,31 +1,31 @@
 ---
 title: Protheus Reference
-description: Guia de referencia para funcoes nativas, dicionario de dados SX, endpoints REST e parametros MV do TOTVS Protheus
+description: Guia de referência para funções nativas, dicionário de dados SX, endpoints REST e parâmetros MV do TOTVS Protheus
 ---
 
 # Protheus Reference
 
-Guia de referencia para o ecossistema TOTVS Protheus. Fornece acesso rapido a funcoes nativas, dicionario de dados (tabelas SX), endpoints de API REST e parametros de sistema (MV_*).
+Guia de referência para o ecossistema TOTVS Protheus. Fornece acesso rápido a funções nativas, dicionário de dados (tabelas SX), endpoints de API REST e parâmetros de sistema (MV_*).
 
 ## Quando Usar
 
-- Consultar sintaxe, parametros ou retorno de funcoes nativas
-- Entender a estrutura do dicionario de dados SX (SX1 a SX9, SIX)
-- Encontrar endpoints de API REST para integracao com Protheus
-- Verificar proposito e valores padrao de parametros MV_*
-- Entender arquivos de configuracao .ini (appserver.ini, smartclient.ini)
+- Consultar sintaxe, parâmetros ou retorno de funções nativas
+- Entender a estrutura do dicionário de dados SX (SX1 a SX9, SIX)
+- Encontrar endpoints de API REST para integração com Protheus
+- Verificar propósito e valores padrão de parâmetros MV_*
+- Entender arquivos de configuração .ini (appserver.ini, smartclient.ini)
 
-## Estrategia de Consulta
+## Estratégia de Consulta
 
 1. **Local primeiro:** Verificar arquivos de suporte (native-functions.md, sx-dictionary.md, rest-api-reference.md)
 2. **Fallback online:** Pesquisar TDN com `WebSearch` usando query: `site:tdn.totvs.com <nome_funcao>`
-3. **WebFetch da pagina TDN:** Se URL encontrada, usar `WebFetch` para extrair detalhes
-4. **Fallback Playwright:** Se `WebSearch` ou `WebFetch` falhar, usar Playwright MCP para navegar e capturar informacoes do TDN
-5. **Validacao de campos:** Para validar se um campo `ALIAS_CAMPO` existe em uma tabela padrao, usar CQL do tdn-lookup: `type=page AND title~"{TABLE_ALIAS}" AND text~"{FIELD_NAME}"`. Se o campo nao for confirmado, perguntar ao usuario ou usar variavel `cx*` com TODO.
+3. **WebFetch da página TDN:** Se URL encontrada, usar `WebFetch` para extrair detalhes
+4. **Fallback Playwright:** Se `WebSearch` ou `WebFetch` falhar, usar Playwright MCP para navegar e capturar informações do TDN
+5. **Validação de campos:** Para validar se um campo `ALIAS_CAMPO` existe em uma tabela padrão, usar CQL do tdn-lookup: `type=page AND title~"{TABLE_ALIAS}" AND text~"{FIELD_NAME}"`. Se o campo não for confirmado, perguntar ao usuário ou usar variável `cx*` com TODO.
 
-## Categorias de Funcoes
+## Categorias de Funções
 
-| Categoria | Funcoes Comuns | Referencia |
+| Categoria | Funções Comuns | Referência |
 |-----------|---------------|------------|
 | String | Alltrim, SubStr, StrTran, Pad*, Upper, Lower | native-functions.md |
 | Data/Hora | dDataBase, DtoS, StoD, Day, Month, Year | native-functions.md |
@@ -37,25 +37,25 @@ Guia de referencia para o ecossistema TOTVS Protheus. Fornece acesso rapido a fu
 | SOAP | TWsdlManager (ParseURL, SetOperation, SendSoapMsg, GetParsedResponse) | native-functions.md |
 | Sistema | GetMV, PutMV, SuperGetMV, Conout, FWLogMsg | native-functions.md |
 
-## Referencia Rapida do Dicionario de Dados
+## Referência Rápida do Dicionário de Dados
 
-| Tabela | Proposito |
+| Tabela | Propósito |
 |--------|-----------|
-| SX1 | Perguntas (parametros para relatorios/rotinas) |
-| SX2 | Tabelas (definicoes de tabela) |
-| SX3 | Campos (definicoes de campo) |
-| SX5 | Tabelas genericas (tabelas de lookup generico) |
-| SX6 | Parametros (parametros de sistema MV_*) |
+| SX1 | Perguntas (parâmetros para relatórios/rotinas) |
+| SX2 | Tabelas (definições de tabela) |
+| SX3 | Campos (definições de campo) |
+| SX5 | Tabelas genéricas (tabelas de lookup genérico) |
+| SX6 | Parâmetros (parâmetros de sistema MV_*) |
 | SX7 | Gatilhos (triggers de campo) |
 | SX9 | Relacionamentos (relacionamentos entre tabelas) |
-| SXB | Consultas padrao (standard queries) |
-| SIX | Indices (definicoes de indice) |
+| SXB | Consultas padrão (standard queries) |
+| SIX | Índices (definições de índice) |
 
-## Padroes de API REST
+## Padrões de API REST
 
-Protheus REST APIs seguem dois padroes principais:
+Protheus REST APIs seguem dois padrões principais:
 
-1. **FWRest Framework** (mais novo): Baseado em anotacoes com `@Get`, `@Post`, `@Put`, `@Delete`
+1. **FWRest Framework** (mais novo): Baseado em anotações com `@Get`, `@Post`, `@Put`, `@Delete`
 2. **WsRestFul** (legado): Baseado em classe com `wsmethod`
 
 ## Dicas de Pesquisa Online
@@ -68,8 +68,8 @@ Ao pesquisar no TDN (TOTVS Developer Network):
 
 ## Arquivos de Suporte
 
-Esta referencia inclui os seguintes arquivos de referencia detalhados:
+Esta referência inclui os seguintes arquivos de referência detalhados:
 
-- **native-functions.md** - Referencia de funcoes nativas do Protheus com sintaxe, parametros e exemplos
-- **rest-api-reference.md** - Padroes de endpoints REST e autenticacao
-- **sx-dictionary.md** - Estrutura completa do dicionario de dados com descricoes de campo
+- **native-functions.md** - Referência de funções nativas do Protheus com sintaxe, parâmetros e exemplos
+- **rest-api-reference.md** - Padrões de endpoints REST e autenticação
+- **sx-dictionary.md** - Estrutura completa do dicionário de dados com descrições de campo

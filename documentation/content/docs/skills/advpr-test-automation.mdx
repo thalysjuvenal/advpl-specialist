@@ -1,31 +1,31 @@
 ---
 title: ADVPR Test Automation
-description: Automacao de testes sem interface no Protheus com o robo ADVPR (Advanced Protheus Robot) e a classe FWTestHelper
+description: Automação de testes sem interface no Protheus com o robô ADVPR (Advanced Protheus Robot) e a classe FWTestHelper
 ---
 
 # ADVPR Test Automation
 
-ADVPR (Advanced Protheus Robot) e a ferramenta oficial de automacao de testes do Protheus, desenvolvida internamente em ADVPL. Ela permite automatizar casos de teste **sem uso de interface grafica**, com foco em regra de negocio — eliminando a dependencia de telas e tornando a execucao mais rapida, estavel e paralelizavel.
+ADVPR (Advanced Protheus Robot) é a ferramenta oficial de automação de testes do Protheus, desenvolvida internamente em ADVPL. Ela permite automatizar casos de teste **sem uso de interface gráfica**, com foco em regra de negócio — eliminando a dependência de telas e tornando a execução mais rápida, estável e paralelizável.
 
-> O comando `/advpl-specialist:advpr` gera scripts de automacao ADVPR seguindo os padroes desta skill automaticamente.
+> O comando `/advpl-specialist:advpr` gera scripts de automação ADVPR seguindo os padrões desta skill automaticamente.
 
-## O que e o ADVPR
+## O que é o ADVPR
 
-- Executa testes de regra de negocio sem interface, em tempo menor que ferramentas baseadas em UI.
-- Roda em paralelo com outras atividades na mesma maquina.
+- Executa testes de regra de negócio sem interface, em tempo menor que ferramentas baseadas em UI.
+- Roda em paralelo com outras atividades na mesma máquina.
 - Utiliza ADVPL, linguagem familiar aos desenvolvedores TOTVS.
-- Funciona em diferentes versoes do Protheus e e independente de alteracoes no ERP pela TOTVSTec/Framework.
-- Requer a aplicacao do patch de Setup disponivel em `http://advpr.totvs.com.br:8080/#/setup`.
+- Funciona em diferentes versões do Protheus e é independente de alterações no ERP pela TOTVSTec/Framework.
+- Requer a aplicação do patch de Setup disponível em `http://advpr.totvs.com.br:8080/#/setup`.
 
-## Execucao
+## Execução
 
 ### Com interface — FWMyTestRunner
 
-Apos aplicar o patch, execute o robo pela funcao `FWMyTestRunner` inserida no programa inicial do SmartClient. A tela exibe os casos de teste habilitados (esquerda) e os detalhes de cada execucao (direita). O resultado e indicado por legenda: verde para aprovado, vermelho para reprovado.
+Após aplicar o patch, execute o robô pela função `FWMyTestRunner` inserida no programa inicial do SmartClient. A tela exibe os casos de teste habilitados (esquerda) e os detalhes de cada execução (direita). O resultado é indicado por legenda: verde para aprovado, vermelho para reprovado.
 
 ### Headless (sem interface) — FwExecSuite
 
-A execucao oficial (esteira SmartTest) e sempre sem interface. Qualquer tela, alerta ou pergunta durante a execucao causa TimeOut e interrompe a suite.
+A execução oficial (esteira SmartTest) é sempre sem interface. Qualquer tela, alerta ou pergunta durante a execução causa TimeOut e interrompe a suite.
 
 ```
 appserver.exe -run=FwExecSuite -env=<environment> <suite> 0
@@ -37,13 +37,13 @@ Exemplo para a rotina MATA103:
 C:\P12\P12\Bin\appserver\appserver.exe -run=FwExecSuite -env=P12 MATA103 0
 ```
 
-Acompanhe a execucao pela Console do Servidor.
+Acompanhe a execução pela Console do Servidor.
 
-**Causas de TimeOut:** execucao superior a 8 horas, apresentacao de interface, Access Violation ou falha ao gerar o resultado final.
+**Causas de TimeOut:** execução superior a 8 horas, apresentação de interface, Access Violation ou falha ao gerar o resultado final.
 
 ## Estrutura do Script
 
-A automacao consiste em tres fontes que se relacionam hierarquicamente:
+A automação consiste em três fontes que se relacionam hierarquicamente:
 
 ```
 TestSuite  →  agrupa um ou mais TestGroups
@@ -53,11 +53,11 @@ TestSuite  →  agrupa um ou mais TestGroups
 
 | Fonte | Herda de | Responsabilidade |
 |---|---|---|
-| TestSuite | `FWDefaultTestSuite` | Configuracao de pre-condicoes globais (ambiente, parametros, filial) |
-| TestGroup | `FWDefaultTestSuite` | Agrupamento e ordenacao dos TestCases |
-| TestCase | `FWDefaultTestCase` | Implementacao de cada caso de teste conforme especificacao |
+| TestSuite | `FWDefaultTestSuite` | Configuração de pré-condições globais (ambiente, parâmetros, filial) |
+| TestGroup | `FWDefaultTestSuite` | Agrupamento e ordenação dos TestCases |
+| TestCase | `FWDefaultTestCase` | Implementação de cada caso de teste conforme especificação |
 
-### Exemplo minimo — TestSuite
+### Exemplo mínimo — TestSuite
 
 ```c
 #include "totvs.ch"
@@ -88,7 +88,7 @@ METHOD TearDownSuite() CLASS FINA040TestSuite
 Return oHelper
 ```
 
-### Exemplo minimo — TestCase
+### Exemplo mínimo — TestCase
 
 ```c
 #include "totvs.ch"
@@ -122,22 +122,22 @@ Return oHelper
 
 | Regra | Detalhe |
 |---|---|
-| Tamanho da classe | Maximo de 25 caracteres (excluindo o sufixo `TestSuite`/`TestGroup`/`TestCase`) |
-| Nome do arquivo `.prw` | Deve ser identico ao nome da classe |
-| Nome do metodo de teste | Exatamente 10 caracteres com o numero do caso (ex.: `FIN040_001`) |
-| TestGroup e TestCase | Devem ter o mesmo nome do TestSuite; caso contrario, cadastrar todos os TestCases separadamente em "Donos de Programa" |
+| Tamanho da classe | Máximo de 25 caracteres (excluindo o sufixo `TestSuite`/`TestGroup`/`TestCase`) |
+| Nome do arquivo `.prw` | Deve ser idêntico ao nome da classe |
+| Nome do método de teste | Exatamente 10 caracteres com o número do caso (ex.: `FIN040_001`) |
+| TestGroup e TestCase | Devem ter o mesmo nome do TestSuite; caso contrário, cadastrar todos os TestCases separadamente em "Donos de Programa" |
 
 ## A Classe FWTestHelper
 
-`FWTestHelper` e o nucleo do framework ADVPR. Instancie com `FWTestHelper():New()` e ative com `oHelper:Activate()`. A referencia completa esta em `skills/advpr-test-automation/api-fwtesthelper.md` com aproximadamente 113 metodos organizados nos seguintes grupos:
+`FWTestHelper` é o núcleo do framework ADVPR. Instancie com `FWTestHelper():New()` e ative com `oHelper:Activate()`. A referência completa está em `skills/advpr-test-automation/api-fwtesthelper.md` com aproximadamente 113 métodos organizados nos seguintes grupos:
 
-| Grupo | Exemplos de metodos |
+| Grupo | Exemplos de métodos |
 |---|---|
 | Ciclo de vida | `New`, `Activate`, `Deactivate` |
 | Assertivas | `AssertTrue`, `AssertFalse`, `AssertHelp` |
-| Parametros, filial e data | `UTSetParam`, `UTRestParam`, `UTOpenFilial`, `UTCloseFilial`, `ChangeFil`, `UTDateCurrent` |
-| Entrada de dados e execucao | `UTSetValue`, `UTAddLine`, `UTCommitData`, `UTChangePergunte`, `UTFindReg`, `UTSchedule` |
-| Consulta e validacao em base | `UTCheckDB`, `UTQueryDB`, `UTSelectDB`, `UTCountRows`, `UTClearDB`, `UTDeleteDB` |
+| Parâmetros, filial e data | `UTSetParam`, `UTRestParam`, `UTOpenFilial`, `UTCloseFilial`, `ChangeFil`, `UTDateCurrent` |
+| Entrada de dados e execução | `UTSetValue`, `UTAddLine`, `UTCommitData`, `UTChangePergunte`, `UTFindReg`, `UTSchedule` |
+| Consulta e validação em base | `UTCheckDB`, `UTQueryDB`, `UTSelectDB`, `UTCountRows`, `UTClearDB`, `UTDeleteDB` |
 | Auditoria | `UTAuditField`, `UTAuditTable`, `UTCheckAudit` |
 | Webservice, REST e EAI | `UTSetAPI`, `UTGetWS`, `UTPostWS`, `UTPutWS`, `UTDeleteWS`, `UTClientWSDL`, `UTEAIActivate`, `UTVldEAI` |
 | SmartLink | `UTGetTenantID`, `UTExecSmtLink`, `UTVldSmtLink`, `UTSetConfigSendSmtLink` |
@@ -146,66 +146,66 @@ Return oHelper
 
 ## Tipos de Rotina Suportados
 
-| Tipo de Rotina | Arquivo de Padrao |
+| Tipo de Rotina | Arquivo de Padrão |
 |---|---|
 | MVC (Model-View-Controller) | `patterns-mvc.md` |
 | ExecAuto / MSExecAuto | `patterns-execauto.md` |
-| Preparacao de Rotina (desvio de tela) | `patterns-routine-prep.md` |
-| Relatorios | `patterns-reports.md` |
+| Preparação de Rotina (desvio de tela) | `patterns-routine-prep.md` |
+| Relatórios | `patterns-reports.md` |
 | Processamento em lote | `patterns-processing.md` |
 | TOTVS Message (EAI) | `patterns-totvs-message.md` |
 | Webservice (REST e SOAP) | `patterns-webservice.md` |
 | SmartLink | `patterns-smartlink.md` |
 | Smart View | `patterns-smartview.md` |
 
-## Boas Praticas
+## Boas Práticas
 
-### Proibicoes
+### Proibições
 
-- **Variaveis Private, publicas e estaticas** nos scripts — podem impactar outros testes do projeto.
-- **Loops** (`While`/`DbSkip`, `For`/`Next`) — oneram a execucao.
-- **RecLock/MsUnLock** — terminantemente proibido; grava direto no banco sem avaliar regra de negocio.
-- **Comandos de banco direto**: `Select`, `RetSQLName`, `D_E_L_E_T_`, `ChangeQuery`, `DbUseArea`, `DbCloseArea`, `TCGenQry` fora dos metodos ADVPR designados.
+- **Variáveis Private, públicas e estáticas** nos scripts — podem impactar outros testes do projeto.
+- **Loops** (`While`/`DbSkip`, `For`/`Next`) — oneram a execução.
+- **RecLock/MsUnLock** — terminantemente proibido; grava direto no banco sem avaliar regra de negócio.
+- **Comandos de banco direto**: `Select`, `RetSQLName`, `D_E_L_E_T_`, `ChangeQuery`, `DbUseArea`, `DbCloseArea`, `TCGenQry` fora dos métodos ADVPR designados.
 - **Posicionamento manual**: `DbSelectArea`, `DbSetOrder`, `DbSeek` — usar `UTFindReg` no lugar.
-- **PutMV** — nao alterar SXs diretamente; usar `UTSetParam` com `UTRestParam` na restauracao.
-- CHs de produto e strings de localizacao de arquivos nos fontes de teste.
+- **PutMV** — não alterar SXs diretamente; usar `UTSetParam` com `UTRestParam` na restauração.
+- CHs de produto e strings de localização de arquivos nos fontes de teste.
 
-### Restauracoes Obrigatorias
+### Restaurações Obrigatórias
 
 | O que foi alterado | Como restaurar |
 |---|---|
-| Parametros via `UTSetParam` | `UTRestParam` apos o commit |
+| Parâmetros via `UTSetParam` | `UTRestParam` após o commit |
 | Filial via `ChangeFil` | `ChangeFil` de volta para a filial do Setup |
-| Data base alterada manualmente | `dDataBase := DATE()` apos o commit |
+| Data base alterada manualmente | `dDataBase := DATE()` após o commit |
 | SIGAMAT via `UTAlterSM0` | `UTRestSM0` |
 | SX3 via `UTAtuSX3` | `UTRestSX3` |
 | Compartilhamento via `UTUpdComp` | `UTRestComp` |
 | Registry via `UTSetRouteMock` | `UTRestRegistry` |
 
-> Para envio de mensagens, sempre use `help()` em vez de telas customizadas. Isso dispensa o uso de `IsBlind` para execucao automatica.
+> Para envio de mensagens, sempre use `help()` em vez de telas customizadas. Isso dispensa o uso de `IsBlind` para execução automática.
 
 ## GPS de Testes
 
-O GPS de Testes e uma funcionalidade integrada ao ADVPR que indica quais suites e casos de teste passam por um determinado trecho de codigo, com base na ultima cobertura coletada. Util para identificar quais testes executar antes e apos uma alteracao, evitando colaterais indesejados.
+O GPS de Testes é uma funcionalidade integrada ao ADVPR que indica quais suites e casos de teste passam por um determinado trecho de código, com base na última cobertura coletada. Útil para identificar quais testes executar antes e após uma alteração, evitando colaterais indesejados.
 
-**Como usar:** informar o nome do programa (sem extensao), a linha inicial e a linha final. O resultado lista TestSuites, TestCases e TestMethods que cobrem aquelas linhas. Os dados podem ser exportados para `.csv`.
+**Como usar:** informar o nome do programa (sem extensão), a linha inicial e a linha final. O resultado lista TestSuites, TestCases e TestMethods que cobrem aquelas linhas. Os dados podem ser exportados para `.csv`.
 
 ## Arquivos de Suporte
 
-Esta skill inclui os seguintes arquivos de referencia:
+Esta skill inclui os seguintes arquivos de referência:
 
-| Arquivo | Conteudo |
+| Arquivo | Conteúdo |
 |---|---|
-| `reference.md` | Conceito, execucao, estrutura dos tres fontes e nomenclatura |
-| `best-practices.md` | Proibicoes e restauracoes obrigatorias |
-| `api-fwtesthelper.md` | Referencia completa da classe FWTestHelper (~113 metodos) |
-| `patterns-mvc.md` | Padrao para rotinas MVC |
-| `patterns-execauto.md` | Padrao para ExecAuto/MSExecAuto |
-| `patterns-routine-prep.md` | Preparacao de rotinas com desvio de tela |
-| `patterns-reports.md` | Automacao de relatorios |
+| `reference.md` | Conceito, execução, estrutura dos três fontes e nomenclatura |
+| `best-practices.md` | Proibições e restaurações obrigatórias |
+| `api-fwtesthelper.md` | Referência completa da classe FWTestHelper (~113 métodos) |
+| `patterns-mvc.md` | Padrão para rotinas MVC |
+| `patterns-execauto.md` | Padrão para ExecAuto/MSExecAuto |
+| `patterns-routine-prep.md` | Preparação de rotinas com desvio de tela |
+| `patterns-reports.md` | Automação de relatórios |
 | `patterns-processing.md` | Rotinas de processamento em lote |
-| `patterns-totvs-message.md` | Integracao TOTVS Message (EAI) |
+| `patterns-totvs-message.md` | Integração TOTVS Message (EAI) |
 | `patterns-webservice.md` | Webservice REST e SOAP |
 | `patterns-smartlink.md` | SmartLink |
 | `patterns-smartview.md` | Smart View |
-| `gps-de-testes.md` | GPS de Testes — cobertura por trecho de codigo |
+| `gps-de-testes.md` | GPS de Testes — cobertura por trecho de código |

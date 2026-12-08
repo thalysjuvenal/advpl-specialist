@@ -1,64 +1,64 @@
 ---
 title: Code Explanation
-description: Metodologia para explicar codigo ADVPL/TLPP em linguagem simples para desenvolvedores e consultores funcionais
+description: Metodologia para explicar código ADVPL/TLPP em linguagem simples para desenvolvedores e consultores funcionais
 ---
 
 # Code Explanation
 
-Metodologia para explicar codigo ADVPL/TLPP em linguagem simples. Adapta a profundidade da explicacao com base no nivel do publico: desenvolvedor junior, desenvolvedor senior ou consultor funcional.
+Metodologia para explicar código ADVPL/TLPP em linguagem simples. Adapta a profundidade da explicação com base no nível do público: desenvolvedor junior, desenvolvedor senior ou consultor funcional.
 
 ## Quando Usar
 
-- Usuario pede para explicar o que um trecho de codigo faz
-- Usuario quer entender codigo legado
-- Consultor funcional precisa entender uma customizacao
-- Desenvolvedor junior precisa de explicacao linha por linha
-- Documentacao do codigo esta faltando ou nao e clara
+- Usuário pede para explicar o que um trecho de código faz
+- Usuário quer entender código legado
+- Consultor funcional precisa entender uma customização
+- Desenvolvedor junior precisa de explicação linha por linha
+- Documentação do código está faltando ou não é clara
 
-## Niveis de Explicacao
+## Níveis de Explicação
 
-| Nivel | Publico | Profundidade | Foco |
+| Nível | Público | Profundidade | Foco |
 |-------|---------|-------------|------|
-| `junior` | Dev iniciante | Linha por linha | Sintaxe, funcoes, fluxo de execucao |
-| `senior` | Dev experiente | Resumido | Logica de negocio, decisoes de design, riscos |
-| `funcional` | Consultor funcional | Sem termos tecnicos | O que a rotina faz do ponto de vista do negocio |
+| `junior` | Dev iniciante | Linha por linha | Sintaxe, funções, fluxo de execução |
+| `senior` | Dev experiente | Resumido | Lógica de negócio, decisões de design, riscos |
+| `funcional` | Consultor funcional | Sem termos técnicos | O que a rotina faz do ponto de vista do negócio |
 
-## Estrutura da Explicacao
+## Estrutura da Explicação
 
 ### Para --level junior
 
 1. **Objetivo** -- O que essa rotina faz em uma frase
-2. **Includes e dependencias** -- O que cada include traz
-3. **Variaveis** -- Lista de variaveis com tipo e proposito
-4. **Fluxo passo a passo** -- O que cada bloco de codigo faz, na ordem
-5. **Funcoes nativas usadas** -- Breve explicacao de cada funcao do Protheus usada
-6. **Tabelas acessadas** -- Quais tabelas sao lidas/gravadas e por que
-7. **Pontos de atencao** -- Armadilhas, erros comuns, trechos criticos
+2. **Includes e dependências** -- O que cada include traz
+3. **Variáveis** -- Lista de variáveis com tipo e propósito
+4. **Fluxo passo a passo** -- O que cada bloco de código faz, na ordem
+5. **Funções nativas usadas** -- Breve explicação de cada função do Protheus usada
+6. **Tabelas acessadas** -- Quais tabelas são lidas/gravadas e por que
+7. **Pontos de atenção** -- Armadilhas, erros comuns, trechos críticos
 
 ### Para --level senior
 
 1. **Objetivo** -- O que essa rotina faz em uma frase
-2. **Logica de negocio** -- Regras implementadas e decisoes de design
-3. **Tabelas e campos** -- Resumo das operacoes de banco
-4. **Dependencias externas** -- Funcoes chamadas, includes, pontos de entrada
-5. **Riscos e debitos tecnicos** -- Problemas potenciais, melhorias sugeridas
+2. **Lógica de negócio** -- Regras implementadas e decisões de design
+3. **Tabelas e campos** -- Resumo das operações de banco
+4. **Dependências externas** -- Funções chamadas, includes, pontos de entrada
+5. **Riscos e débitos técnicos** -- Problemas potenciais, melhorias sugeridas
 
 ### Para --level funcional
 
-1. **O que essa rotina faz** -- Em linguagem de negocio, sem codigo
-2. **Quando ela e executada** -- Contexto de uso (menu, schedule, trigger)
-3. **Quais dados ela consulta** -- Tabelas e informacoes lidas (em linguagem de negocio)
+1. **O que essa rotina faz** -- Em linguagem de negócio, sem código
+2. **Quando ela é executada** -- Contexto de uso (menu, schedule, trigger)
+3. **Quais dados ela consulta** -- Tabelas e informações lidas (em linguagem de negócio)
 4. **Quais dados ela altera** -- O que muda no sistema quando ela roda
-5. **Regras de negocio** -- Validacoes, calculos, condicoes
-6. **Impacto em outros modulos** -- Se altera dados usados por outros processos
+5. **Regras de negócio** -- Validações, cálculos, condições
+6. **Impacto em outros módulos** -- Se altera dados usados por outros processos
 
 ## Processo
 
-1. Ler o arquivo alvo ou trecho de codigo completamente
-2. Determinar o nivel de explicacao (flag --level ou perguntar)
-3. Carregar referencia `protheus-reference` se funcoes nativas precisam ser consultadas
-4. Carregar referencia `protheus-business` se contexto de negocio e necessario
-5. Carregar referencia `embedded-sql` se queries SQL estao presentes
-6. Analisar a estrutura do codigo, identificar funcoes, variaveis, operacoes de DB
-7. Gerar explicacao seguindo a estrutura apropriada para o nivel
-8. Usar o idioma do usuario (Portugues ou Ingles)
+1. Ler o arquivo alvo ou trecho de código completamente
+2. Determinar o nível de explicação (flag --level ou perguntar)
+3. Carregar referência `protheus-reference` se funções nativas precisam ser consultadas
+4. Carregar referência `protheus-business` se contexto de negócio é necessário
+5. Carregar referência `embedded-sql` se queries SQL estão presentes
+6. Analisar a estrutura do código, identificar funções, variáveis, operações de DB
+7. Gerar explicação seguindo a estrutura apropriada para o nível
+8. Usar o idioma do usuário (Português ou Inglês)

@@ -1,48 +1,48 @@
 ---
 title: ADVPL/TLPP Debugging
-description: Metodologia sistematica para diagnosticar e resolver erros em ADVPL/TLPP no TOTVS Protheus
+description: Metodologia sistemática para diagnosticar e resolver erros em ADVPL/TLPP no TOTVS Protheus
 ---
 
 # ADVPL/TLPP Debugging
 
-Metodologia sistematica para diagnosticar e resolver erros em ADVPL/TLPP no TOTVS Protheus. Esta referencia cobre erros de compilacao, falhas de runtime, gargalos de performance, locks de banco de dados, analise de logs e troubleshooting do AppServer.
+Metodologia sistemática para diagnosticar e resolver erros em ADVPL/TLPP no TOTVS Protheus. Esta referência cobre erros de compilação, falhas de runtime, gargalos de performance, locks de banco de dados, análise de logs e troubleshooting do AppServer.
 
 ## Quando Usar
 
-- Erros de compilacao (sintaxe, includes faltantes, variaveis nao declaradas)
+- Erros de compilação (sintaxe, includes faltantes, variáveis não declaradas)
 - Erros de runtime (acesso NIL, incompatibilidade de tipo, limites de array)
-- Problemas de performance (queries lentas, vazamento de memoria, loops excessivos)
+- Problemas de performance (queries lentas, vazamento de memória, loops excessivos)
 - Locks de banco de dados (timeout de RecLock, deadlocks, falhas de acesso exclusivo)
-- Analise de logs (console Protheus, logs do AppServer, logs do SmartClient)
-- Problemas do AppServer (crash, alta memoria, esgotamento de threads, problemas de conexao)
+- Análise de logs (console Protheus, logs do AppServer, logs do SmartClient)
+- Problemas do AppServer (crash, alta memória, esgotamento de threads, problemas de conexão)
 
 ## Metodologia de Debug
 
-1. **Erro reportado** - Coletar a mensagem de erro, stack trace e passos de reproducao
-2. **Compilacao?** - Se sim, consultar `common-errors.md` para correcao imediata
-3. **Adicionar logging** - Inserir `FWLogMsg` em pontos estrategicos ao redor da falha
+1. **Erro reportado** - Coletar a mensagem de erro, stack trace e passos de reprodução
+2. **Compilação?** - Se sim, consultar `common-errors.md` para correção imediata
+3. **Adicionar logging** - Inserir `FWLogMsg` em pontos estratégicos ao redor da falha
 4. **Reproduzir** - Recriar o erro em um ambiente controlado
-5. **Analisar stack** - Ler o stack trace completo, identificar a linha e funcao que falhou
-6. **Identificar causa raiz** - Determinar por que o erro ocorre (dados, logica, ambiente)
-7. **Corrigir** - Aplicar a correcao, validar e remover logging de debug
+5. **Analisar stack** - Ler o stack trace completo, identificar a linha e função que falhou
+6. **Identificar causa raiz** - Determinar por que o erro ocorre (dados, lógica, ambiente)
+7. **Corrigir** - Aplicar a correção, validar e remover logging de debug
 
-## Diagnostico Rapido por Tipo de Erro
+## Diagnóstico Rápido por Tipo de Erro
 
-| Sintoma | Causa Provavel | Primeira Verificacao |
+| Sintoma | Causa Provável | Primeira Verificação |
 |---------|----------------|----------------------|
-| Variable does not exist | Local nao declarada ou typo no nome | Verificar se declaracao corresponde ao uso (case-sensitive) |
-| Array access out of bounds | Indice excede `Len(aArray)` ou indice `<= 0` | Registrar `Len(aArray)` com `FWLogMsg` antes da linha de acesso |
+| Variable does not exist | Local não declarada ou typo no nome | Verificar se declaração corresponde ao uso (case-sensitive) |
+| Array access out of bounds | Índice excede `Len(aArray)` ou índice `<= 0` | Registrar `Len(aArray)` com `FWLogMsg` antes da linha de acesso |
 | Type mismatch on operation | Operando em NIL ou tipo errado | Verificar `ValType()` de ambos operandos antes da linha |
-| File not found / Include error | Arquivo .ch faltando ou RPO errado | Verificar caminhos de `#Include` e compilacao do RPO |
-| Lock timeout (RecLock) | Registro bloqueado por outro usuario/thread | Verificar `RecLock(cAlias, .F.)` com timeout, usar monitor de lock SM0/SMA |
+| File not found / Include error | Arquivo .ch faltando ou RPO errado | Verificar caminhos de `#Include` e compilação do RPO |
+| Lock timeout (RecLock) | Registro bloqueado por outro usuário/thread | Verificar `RecLock(cAlias, .F.)` com timeout, usar monitor de lock SM0/SMA |
 | Memory allocation error | Array crescendo sem limite ou vazamento de objeto | Verificar loops com `aAdd` sem limite, verificar chamadas `FreeObj()` |
-| Invalid alias XXXX | WorkArea nao aberta ou fechada prematuramente | Verificar se `DbSelectArea()` precede o uso do alias, verificar `Select(cAlias) > 0` |
+| Invalid alias XXXX | WorkArea não aberta ou fechada prematuramente | Verificar se `DbSelectArea()` precede o uso do alias, verificar `Select(cAlias) > 0` |
 
 ## Ferramentas de Logging
 
 ### Conout (Console Output) - legado, evitar
 
-`Conout` e a saida de console legada (aparece no console do AppServer). Codigo novo deve usar `FWLogMsg` (proxima secao); o bloco abaixo apenas ilustra o que procurar ao ler fontes antigos.
+`Conout` é a saída de console legada (aparece no console do AppServer). Código novo deve usar `FWLogMsg` (próxima seção); o bloco abaixo apenas ilustra o que procurar ao ler fontes antigos.
 
 {/* advpl-lint: anti-exemplo */}
 ```c
@@ -65,9 +65,9 @@ Conout(">>> Leaving FATA001 at " + Time())
 
 ### FWLogMsg (Logging Estruturado - Preferido)
 
-Logging estruturado com niveis de severidade. Logs sao armazenados no sistema de log do Protheus e podem ser consultados.
+Logging estruturado com níveis de severidade. Logs são armazenados no sistema de log do Protheus e podem ser consultados.
 
-Assinatura (TDN): `FWLogMsg(cSeverity, [cTransactionId], cGroup, [cCategory], [cStep], [cMsgId], [cMessage], [nMensure], [nElapseTime], [aMessage])`. Apenas `cSeverity` e `cGroup` sao obrigatorios.
+Assinatura (TDN): `FWLogMsg(cSeverity, [cTransactionId], cGroup, [cCategory], [cStep], [cMsgId], [cMessage], [nMensure], [nElapseTime], [aMessage])`. Apenas `cSeverity` e `cGroup` são obrigatórios.
 
 ```c
 // Niveis de severidade: "INFO", "WARN", "ERROR", "FATAL", "DEBUG"
@@ -114,11 +114,11 @@ End Sequence
 ErrorBlock(bOldError)
 ```
 
-## Diagnostico de Lock de Banco de Dados
+## Diagnóstico de Lock de Banco de Dados
 
-### RecLock com Verificacao de Timeout
+### RecLock com Verificação de Timeout
 
-Sempre usar `.F.` (espera nao-exclusiva) e verificar o valor de retorno:
+Sempre usar `.F.` (espera não-exclusiva) e verificar o valor de retorno:
 
 ```c
 DbSelectArea("SD1")
@@ -139,18 +139,18 @@ EndIf
 
 ### Problemas Comuns de Lock
 
-| Problema | Causa | Correcao |
+| Problema | Causa | Correção |
 |----------|-------|----------|
 | RecLock trava indefinidamente | Usando `RecLock(cAlias, .T.)` - bloqueia para sempre | Usar `RecLock(cAlias, .F.)` e verificar retorno |
-| Lock nao liberado | `MsUnlock()` faltando apos RecLock | Sempre chamar `MsUnlock()` apos escrita |
+| Lock não liberado | `MsUnlock()` faltando após RecLock | Sempre chamar `MsUnlock()` após escrita |
 | Deadlock entre threads | Duas threads bloqueando registros em ordem diferente | Bloquear registros em ordem consistente, manter locks curtos |
-| Falha de lock exclusivo | Outro processo tem lock compartilhado | Agendar operacoes exclusivas fora do horario de pico |
+| Falha de lock exclusivo | Outro processo tem lock compartilhado | Agendar operações exclusivas fora do horário de pico |
 
-## Verificacoes Rapidas de Performance
+## Verificações Rápidas de Performance
 
-### Indice Errado (DbSetOrder)
+### Índice Errado (DbSetOrder)
 
-Usar o indice errado forca um full table scan:
+Usar o índice errado força um full table scan:
 
 ```c
 // ERRADO - pode usar indice errado ou full scan
@@ -168,7 +168,7 @@ DbSeek(xFilial("SA1") + cCodCli + cLoja)
 
 ### Crescimento de Array em Loops
 
-Pre-alocar arrays quando o tamanho e conhecido:
+Pré-alocar arrays quando o tamanho é conhecido:
 
 ```c
 // LENTO - aAdd realoca memoria a cada iteracao
@@ -192,19 +192,19 @@ aSize(aResult, nIdx) // remover slots nao usados
 
 ## Erros Comuns ao Debugar
 
-| Erro | Por que e Errado | Abordagem Melhor |
+| Erro | Por que é Errado | Abordagem Melhor |
 |------|-----------------|------------------|
-| Deixar `Conout` de debug em producao | Inunda console, impacta performance | Usar `FWLogMsg` com severidade e remover os `Conout` antes do deploy |
-| Nao salvar ErrorBlock | Sobrescreve handler global de erros | Sempre salvar com `bOld := ErrorBlock(...)` e restaurar depois |
-| Usar MsgAlert para debug | Bloqueia execucao, nao visivel no server | Usar `FWLogMsg` para debug nao-interativo |
-| Ignorar retorno do RecLock | Escreve em registro desbloqueado - corrupcao de dados | Sempre verificar `If RecLock(cAlias, .F.)` |
-| Nao verificar ValType antes de operacoes | Perde valores NIL que causam erros de runtime | Adicionar verificacoes `ValType(xVar) == "C"` antes de operacoes de string |
-| Debugar em ambiente de producao | Risco de corrupcao de dados ou downtime | Reproduzir em ambiente de desenvolvimento/QA primeiro |
-| Nao ler o stack trace completo | Corrige sintoma, nao causa raiz | Ler de baixo para cima: a causa raiz geralmente esta mais profunda na pilha |
+| Deixar `Conout` de debug em produção | Inunda console, impacta performance | Usar `FWLogMsg` com severidade e remover os `Conout` antes do deploy |
+| Não salvar ErrorBlock | Sobrescreve handler global de erros | Sempre salvar com `bOld := ErrorBlock(...)` e restaurar depois |
+| Usar MsgAlert para debug | Bloqueia execução, não visível no server | Usar `FWLogMsg` para debug não-interativo |
+| Ignorar retorno do RecLock | Escreve em registro desbloqueado - corrupção de dados | Sempre verificar `If RecLock(cAlias, .F.)` |
+| Não verificar ValType antes de operações | Perde valores NIL que causam erros de runtime | Adicionar verificações `ValType(xVar) == "C"` antes de operações de string |
+| Debugar em ambiente de produção | Risco de corrupção de dados ou downtime | Reproduzir em ambiente de desenvolvimento/QA primeiro |
+| Não ler o stack trace completo | Corrige sintoma, não causa raiz | Ler de baixo para cima: a causa raiz geralmente está mais profunda na pilha |
 
 ## Arquivos de Suporte
 
-Esta referencia inclui os seguintes arquivos de referencia:
+Esta referência inclui os seguintes arquivos de referência:
 
-- **common-errors.md** - Top 50 erros ADVPL/TLPP com causas e solucoes
-- **performance-tips.md** - Tecnicas de otimizacao de performance com exemplos de codigo
+- **common-errors.md** - Top 50 erros ADVPL/TLPP com causas e soluções
+- **performance-tips.md** - Técnicas de otimização de performance com exemplos de código

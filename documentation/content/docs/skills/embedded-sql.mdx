@@ -5,30 +5,30 @@ description: Escrita de queries SQL em ADVPL/TLPP usando blocos BeginSQL/EndSQL 
 
 # Embedded SQL in ADVPL/TLPP
 
-Embedded SQL permite escrever queries SQL diretamente em codigo ADVPL/TLPP usando blocos `BeginSQL ... EndSQL` com expressoes macro especiais. Substitui a concatenacao de strings propensa a erros (`cQuery += "SELECT..."`) por blocos SQL legiveis e manteniveis. Atencao: `%exp:` insere o valor no texto do SQL, nao e binding de parametro; texto digitado pelo usuario ou recebido de fora passa por `FWPreparedStatement`.
+Embedded SQL permite escrever queries SQL diretamente em código ADVPL/TLPP usando blocos `BeginSQL ... EndSQL` com expressões macro especiais. Substitui a concatenação de strings propensa a erros (`cQuery += "SELECT..."`) por blocos SQL legíveis e manteníveis. Atenção: `%exp:` insere o valor no texto do SQL, não é binding de parâmetro; texto digitado pelo usuário ou recebido de fora passa por `FWPreparedStatement`.
 
 ## Quando Usar
 
-- Escrever qualquer query SQL em ADVPL/TLPP (preferir sobre concatenacao de strings)
-- Necessidade de query com filtragem adequada de filial, tratamento de delecao e nomes de tabela
-- Construir relatorios com SELECT, JOIN, GROUP BY complexos
-- Qualquer situacao onde `TCQuery` com strings concatenadas e usado atualmente
-- Quando legibilidade e manutenibilidade do codigo SQL importa
+- Escrever qualquer query SQL em ADVPL/TLPP (preferir sobre concatenação de strings)
+- Necessidade de query com filtragem adequada de filial, tratamento de deleção e nomes de tabela
+- Construir relatórios com SELECT, JOIN, GROUP BY complexos
+- Qualquer situação onde `TCQuery` com strings concatenadas é usado atualmente
+- Quando legibilidade e manutenibilidade do código SQL importa
 
-## BeginSQL vs TCQuery (Concatenacao de Strings)
+## BeginSQL vs TCQuery (Concatenação de Strings)
 
 | Aspecto | BeginSQL (Moderno) | TCQuery + Strings (Legado) |
 |---------|-------------------|---------------------------|
 | Legibilidade | SQL escrito naturalmente | SQL enterrado em concat de strings |
-| Nomes de tabela | `%table:SE2%` automatico | `RetSqlName("SE2")` manual |
-| Filtro de filial | `%xfilial:SE2%` automatico | `xFilial("SE2")` manual |
-| Filtro de delecao | `%notDel%` automatico | `D_E_L_E_T_ = ' '` manual |
-| Valores de variaveis | `%exp:cVar%` (valor inserido no texto do SQL, sem aspas manuais) | `"'" + cVar + "'"` (aspas manuais) |
+| Nomes de tabela | `%table:SE2%` automático | `RetSqlName("SE2")` manual |
+| Filtro de filial | `%xfilial:SE2%` automático | `xFilial("SE2")` manual |
+| Filtro de deleção | `%notDel%` automático | `D_E_L_E_T_ = ' '` manual |
+| Valores de variáveis | `%exp:cVar%` (valor inserido no texto do SQL, sem aspas manuais) | `"'" + cVar + "'"` (aspas manuais) |
 | Tipos de colunas | `column X as Date` | `TCSetField` manual |
-| Manutencao | Facil de ler e modificar | Dificil achar erros em strings |
-| SQL Injection | `%exp:` nao e binding: so valores internos; entrada do usuario/externa vai para `FWPreparedStatement` | Vulneravel |
+| Manutenção | Fácil de ler e modificar | Difícil achar erros em strings |
+| SQL Injection | `%exp:` não é binding: só valores internos; entrada do usuário/externa vai para `FWPreparedStatement` | Vulnerável |
 
-**Preferir BeginSQL para codigo novo com valores internos; usar `FWPreparedStatement` para entrada do usuario ou externa.**
+**Preferir BeginSQL para código novo com valores internos; usar `FWPreparedStatement` para entrada do usuário ou externa.**
 
 ## Sintaxe Principal
 
@@ -43,7 +43,7 @@ BeginSQL Alias cAlias
 EndSQL
 ```
 
-**Importante:** O parametro alias pode ser uma string literal ou `GetNextAlias()`:
+**Importante:** O parâmetro alias pode ser uma string literal ou `GetNextAlias()`:
 
 ```c
 Local cAlias := GetNextAlias()
@@ -64,11 +64,11 @@ EndDo
 (cAlias)->(DbCloseArea())
 ```
 
-## Expressoes Macro Especiais
+## Expressões Macro Especiais
 
 ### %table:TABLE%
 
-Resolve o nome fisico da tabela com schema/owner adequado do banco de dados.
+Resolve o nome físico da tabela com schema/owner adequado do banco de dados.
 
 ```c
 -- Input:
@@ -104,11 +104,11 @@ WHERE SA1.%notDel%
 WHERE SA1.D_E_L_E_T_ <> '*'
 ```
 
-**Sempre incluir.** Protheus usa delecao logica, nao fisica.
+**Sempre incluir.** Protheus usa deleção lógica, não física.
 
 ### %exp:EXPRESSION%
 
-Insere no texto do SQL o valor de uma variavel ADVPL, expressao ou resultado de funcao. Tipos aceitos: C, D, N e L; qualquer outro aborta com `Query Argument Error: Invalid Value Type` (TDN).
+Insere no texto do SQL o valor de uma variável ADVPL, expressão ou resultado de função. Tipos aceitos: C, D, N e L; qualquer outro aborta com `Query Argument Error: Invalid Value Type` (TDN).
 
 ```c
 // Valores internos (literais e uma data montada pela rotina).
@@ -128,11 +128,11 @@ BeginSQL Alias cAlias
 EndSQL
 ```
 
-**`%exp:` nao e parametro de binding.** O pre-compilador transforma `%exp:cVar%` em `'+___SQLGetValue(CVAR)+'`: o valor e concatenado no texto do comando em tempo de execucao (codigo pre-compilado mostrado na pagina "Embedded SQL" do TDN). Como o tratamento de uma aspa simples dentro do valor nao esta documentado (a confirmar no TDS), use `%exp:` somente com valores que a propria rotina controla (literais, `DtoS()` de uma data, numeros calculados, `xFilial()`). Entrada do usuario (campo de tela, respostas do `Pergunte` em `MV_PAR*`) ou externa (payload REST/SOAP, arquivo, integracao) vai por `FWPreparedStatement` -- veja a secao "SQL Injection e Entrada do Usuario". Para datas, usar `DtoS()`.
+**`%exp:` não é parâmetro de binding.** O pré-compilador transforma `%exp:cVar%` em `'+___SQLGetValue(CVAR)+'`: o valor é concatenado no texto do comando em tempo de execução (código pré-compilado mostrado na página "Embedded SQL" do TDN). Como o tratamento de uma aspa simples dentro do valor não está documentado (a confirmar no TDS), use `%exp:` somente com valores que a própria rotina controla (literais, `DtoS()` de uma data, números calculados, `xFilial()`). Entrada do usuário (campo de tela, respostas do `Pergunte` em `MV_PAR*`) ou externa (payload REST/SOAP, arquivo, integração) vai por `FWPreparedStatement` -- veja a seção "SQL Injection e Entrada do Usuário". Para datas, usar `DtoS()`.
 
 ### %Order:TABLE%
 
-Retorna a ordenacao de chave primaria para a tabela.
+Retorna a ordenação de chave primária para a tabela.
 
 ```c
 -- Input:
@@ -141,7 +141,7 @@ ORDER BY %Order:SE2%
 -- Expande para as colunas de chave primaria de SE2
 ```
 
-## Declaracao de Tipo de Coluna
+## Declaração de Tipo de Coluna
 
 Declarar tipos de colunas do resultado para evitar chamadas manuais de `TCSetField`:
 
@@ -166,9 +166,9 @@ While !Eof()
 EndDo
 ```
 
-**Sem declaracao `column`**, todos os campos retornam como Character e precisam de conversao manual.
+**Sem declaração `column`**, todos os campos retornam como Character e precisam de conversão manual.
 
-## Padroes de JOIN
+## Padrões de JOIN
 
 ### INNER JOIN
 
@@ -206,9 +206,9 @@ BeginSQL Alias cAlias
 EndSQL
 ```
 
-**Boa pratica:** Sempre usar sintaxe de JOIN explicito, nao FROM separado por virgula.
+**Boa prática:** Sempre usar sintaxe de JOIN explícito, não FROM separado por vírgula.
 
-## Padroes de Agregacao
+## Padrões de Agregação
 
 ### SUM / COUNT / AVG
 
@@ -248,7 +248,7 @@ BeginSQL Alias cAlias
 EndSQL
 ```
 
-## Padrao Completo: Query com Iteracao de Cursor
+## Padrão Completo: Query com Iteração de Cursor
 
 ```c
 #include "totvs.ch"
@@ -302,31 +302,31 @@ EndSQL
 Return aResult
 ```
 
-## Restricoes e Armadilhas
+## Restrições e Armadilhas
 
 | Regra | Por que |
 |-------|---------|
-| `EndSQL` deve comecar na coluna 1 (sem espacos ou tabulacoes antes); `BeginSQL` pode ser indentado | Caso contrario ha erro de compilacao C2001 (TDN Embedded SQL, "Erros de compilacao") |
-| NAO iniciar uma linha com `*` dentro de BeginSQL | Pre-compilador ADVPL trata `*` no inicio da linha como comentario |
-| Sempre incluir `%notDel%` | Protheus usa delecao logica, nunca confiar em fisica |
-| Sempre incluir `%xfilial%` ou filtro de filial | Ambientes multi-filial retornarao dados errados |
+| `EndSQL` deve começar na coluna 1 (sem espaços ou tabulações antes); `BeginSQL` pode ser indentado | Caso contrário há erro de compilação C2001 (TDN Embedded SQL, "Erros de compilação") |
+| NÃO iniciar uma linha com `*` dentro de BeginSQL | Pré-compilador ADVPL trata `*` no início da linha como comentário |
+| Sempre incluir `%notDel%` | Protheus usa deleção lógica, nunca confiar em física |
+| Sempre incluir `%xfilial%` ou filtro de filial | Ambientes multi-filial retornarão dados errados |
 | Usar `GetNextAlias()` para o alias | Evita conflitos de nome de alias com work areas abertas |
-| Sempre `DbCloseArea()` ao terminar | Previne vazamento de work areas (numero limitado de aliases) |
-| NAO usar `SELECT *` | Especificar colunas explicitamente para performance e clareza |
-| `%exp:` so com valores internos | Nao e binding; entrada do usuario/externa vai por `FWPreparedStatement` |
-| NAO usar `?` no texto da query nem em valores de `%exp:` | O `?` e reservado pelo Embedded SQL (TDN); nesse caso o TDN recomenda `FWPreparedStatement` ou `FWExecStatement` |
+| Sempre `DbCloseArea()` ao terminar | Previne vazamento de work areas (número limitado de aliases) |
+| NÃO usar `SELECT *` | Especificar colunas explicitamente para performance e clareza |
+| `%exp:` só com valores internos | Não é binding; entrada do usuário/externa vai por `FWPreparedStatement` |
+| NÃO usar `?` no texto da query nem em valores de `%exp:` | O `?` é reservado pelo Embedded SQL (TDN); nesse caso o TDN recomenda `FWPreparedStatement` ou `FWExecStatement` |
 | Valores de data devem usar `DtoS()` | Banco armazena datas como strings YYYYMMDD |
-| Declaracoes `column` vao ANTES do SELECT | Definem tipos do resultado, nao colunas da query |
+| Declarações `column` vao ANTES do SELECT | Definem tipos do resultado, não colunas da query |
 
-## SQL Injection e Entrada do Usuario
+## SQL Injection e Entrada do Usuário
 
 O Embedded SQL elimina as aspas manuais e o boilerplate de `RetSqlName`/`xFilial`/`D_E_L_E_T_`, mas `%exp:` continua inserindo cada valor no texto do SQL. Escolha pela origem de cada valor:
 
 | Valor | Usar |
 |---|---|
-| Texto fixo, `xFilial()`, `DtoS()` de uma data, numeros calculados pela rotina | `BeginSQL` + `%exp:` |
-| Digitado pelo usuario (campo de tela, respostas do `Pergunte` em `MV_PAR*`), recebido de fora (payload REST/SOAP, arquivo, integracao) ou texto livre | `FWPreparedStatement` com parametros `?` |
-| Fragmento de SQL recebido do chamador ou montado a partir de texto do usuario | Nunca -- monte a clausula com texto fixo na rotina e passe so os valores como parametros `?` |
+| Texto fixo, `xFilial()`, `DtoS()` de uma data, números calculados pela rotina | `BeginSQL` + `%exp:` |
+| Digitado pelo usuário (campo de tela, respostas do `Pergunte` em `MV_PAR*`), recebido de fora (payload REST/SOAP, arquivo, integração) ou texto livre | `FWPreparedStatement` com parâmetros `?` |
+| Fragmento de SQL recebido do chamador ou montado a partir de texto do usuário | Nunca -- monte a cláusula com texto fixo na rotina e passe só os valores como parâmetros `?` |
 
 ```c
 // cNome foi digitado pelo usuario: vai como parametro ?, nunca por %exp:
@@ -346,11 +346,11 @@ DbUseArea(.T., "TOPCONN", TCGenQry(,, oStmt:GetFixQuery()), cAlias, .F., .T.)
 oStmt:Destroy()
 ```
 
-Padroes completos (JOIN, DML, LIKE, lista IN): `skills/query-builder/patterns-fwpreparedstatement.md`.
+Padrões completos (JOIN, DML, LIKE, lista IN): `skills/query-builder/patterns-fwpreparedstatement.md`.
 
-## Operacoes DML
+## Operações DML
 
-**BeginSQL e somente para SELECT.** Para UPDATE/DELETE usar `TCSqlExec`, com os valores passados como parametros do `FWPreparedStatement`:
+**BeginSQL é somente para SELECT.** Para UPDATE/DELETE usar `TCSqlExec`, com os valores passados como parâmetros do `FWPreparedStatement`:
 
 ```c
 // UPDATE: valores vao como parametros ?
@@ -373,21 +373,21 @@ If nRet < 0
 EndIf
 ```
 
-Para incluir um registro, nao monte um `INSERT` a mao: use a work area (`RecLock(cAlias, .T.)` + `MsUnlock()`, veja `skills/query-builder/patterns-workarea.md`, Padrao 1.4).
+Para incluir um registro, não monte um `INSERT` à mão: use a work area (`RecLock(cAlias, .T.)` + `MsUnlock()`, veja `skills/query-builder/patterns-workarea.md`, Padrão 1.4).
 
 ## Dicas de Performance
 
-1. **Usar declaracoes `column`** para evitar conversoes de tipo pos-query
-2. **Usar JOINs** em vez de subqueries quando possivel
-3. **Filtrar cedo** com WHERE, nao apos ler todas as linhas em ADVPL
-4. **Sem hints de lock**: nao fixe `WITH(NOLOCK)` -- existe so no SQL Server e permite leitura suja. O `ChangeQuery()`, que o Embedded SQL aplica salvo com `%noparser%`, remove `NOLOCK`/`(NOLOCK)` da query, e o TDN nao documenta macro `%nolock%`
+1. **Usar declarações `column`** para evitar conversões de tipo pós-query
+2. **Usar JOINs** em vez de subqueries quando possível
+3. **Filtrar cedo** com WHERE, não após ler todas as linhas em ADVPL
+4. **Sem hints de lock**: não fixe `WITH(NOLOCK)` -- existe só no SQL Server e permite leitura suja. O `ChangeQuery()`, que o Embedded SQL aplica salvo com `%noparser%`, remove `NOLOCK`/`(NOLOCK)` da query, e o TDN não documenta macro `%nolock%`
 5. **Usar TOP N** quando precisar apenas de resultados limitados
-6. **Fechar aliases** imediatamente apos uso para liberar work areas
-7. **Evitar loops com BeginSQL dentro** - construir uma query que retorna todos os dados necessarios
+6. **Fechar aliases** imediatamente após uso para liberar work areas
+7. **Evitar loops com BeginSQL dentro** - construir uma query que retorna todos os dados necessários
 
-## Migracao de TCQuery para BeginSQL
+## Migração de TCQuery para BeginSQL
 
-**Antes (concatenacao de strings):**
+**Antes (concatenação de strings):**
 
 {/* advpl-lint: anti-exemplo */}
 ```c
@@ -400,7 +400,7 @@ cQuery += "AND A1_TIPO = '" + cTipo + "'"
 TCQuery cQuery New Alias "QRY_CLI"
 ```
 
-**Depois (Embedded SQL) -- `cTipo` e um valor interno da rotina:**
+**Depois (Embedded SQL) -- `cTipo` é um valor interno da rotina:**
 ```c
 Local cAlias := GetNextAlias()
 Local cTipo  := "F"   // definido pela rotina, nao digitado pelo usuario
@@ -414,6 +414,6 @@ BeginSQL Alias cAlias
 EndSQL
 ```
 
-Se `cTipo` vier do usuario ou de fora, migre para `FWPreparedStatement` (veja "SQL Injection e Entrada do Usuario").
+Se `cTipo` vier do usuário ou de fora, migre para `FWPreparedStatement` (veja "SQL Injection e Entrada do Usuário").
 
-Beneficios: sem `RetSqlName` manual, sem `D_E_L_E_T_`, sem `xFilial()`, sem aspas manuais. `%exp:` nao torna a query imune a injecao -- nao e parametro de binding.
+Benefícios: sem `RetSqlName` manual, sem `D_E_L_E_T_`, sem `xFilial()`, sem aspas manuais. `%exp:` não torna a query imune a injeção -- não é parâmetro de binding.
