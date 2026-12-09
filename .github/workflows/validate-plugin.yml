@@ -323,3 +323,9 @@ jobs:
 
       - name: Testes unitários
         run: npm test
+
+      - name: Instalar o Chromium para a imagem de compartilhamento
+        run: npx playwright install --with-deps chromium
+
+      - name: Gerar a imagem de compartilhamento
+        run: npm run og

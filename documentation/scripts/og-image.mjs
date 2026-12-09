@@ -71,6 +71,14 @@ async function main() {
       const ok = await page.evaluate((f) => document.fonts.check(f), font);
       if (!ok) throw new Error(`og-image: fonte não carregou (${font}) — a imagem sairia com fonte substituta`);
     }
+    const faces = await page.evaluate(() =>
+      [...document.fonts].map((f) => ({ family: f.family.replace(/['"]/g, ''), status: f.status })),
+    );
+    for (const family of ['Inter Tight', 'JetBrains Mono']) {
+      if (!faces.some((f) => f.family === family && f.status === 'loaded')) {
+        throw new Error(`og-image: nenhuma face "${family}" com status loaded em document.fonts — a imagem sairia com fonte substituta`);
+      }
+    }
     await page.screenshot({ path: target, type: 'png' });
   } finally {
     await browser.close();
