@@ -24,6 +24,11 @@ test('cabeçalho das docs mostra logotipo, versão e links no chrome visível', 
   await expect(stars).toHaveAttribute('href', 'https://github.com/thalysjuvenal/advpl-specialist');
 });
 
+test('link de estrelas tem nome descritivo', async ({ page }) => {
+  await page.goto('docs');
+  await expect(page.getByRole('link', { name: /^\d+ estrelas no GitHub$/ }).first()).toBeVisible();
+});
+
 test('docs abrem no tema escuro com destaque teal', async ({ page }) => {
   await page.goto('docs');
   await expect(page.locator('html')).toHaveClass(/dark/);

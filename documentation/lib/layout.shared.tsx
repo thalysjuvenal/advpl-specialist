@@ -35,7 +35,22 @@ export function baseOptions(repo?: RepoStats, version?: string): BaseLayoutProps
       },
       { text: 'Novidades', url: '/docs/changelog' },
       ...(repo
-        ? [{ text: `★ ${repo.stars}`, url: GITHUB_URL, external: true }]
+        ? [
+            {
+              type: 'custom' as const,
+              children: (
+                <a
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  aria-label={`${repo.stars} estrelas no GitHub`}
+                  className="text-sm text-fd-muted-foreground transition-colors hover:text-fd-accent-foreground"
+                >
+                  {`★ ${repo.stars}`}
+                </a>
+              ),
+            },
+          ]
         : []),
     ],
     githubUrl: GITHUB_URL,

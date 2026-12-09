@@ -202,6 +202,11 @@ test('404 estilizada', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Abrir a documentação' })).toHaveAttribute('href', '/advpl-specialist/docs');
 });
 
+test('404 tem título próprio', async ({ page }) => {
+  await page.goto('nao-existe');
+  await expect(page).toHaveTitle('Página não encontrada | advpl-specialist');
+});
+
 test('hierarquia de títulos sem saltos (h1 → h2 → h3)', async ({ page }) => {
   await page.goto('./');
   const levels = await page.locator('.home-root h1, .home-root h2, .home-root h3, .home-root h4, .home-root h5, .home-root h6')
