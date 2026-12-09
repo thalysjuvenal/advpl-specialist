@@ -4,6 +4,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Link from 'next/link';
 import { useEffect, useRef, type ReactNode } from 'react';
+import { lintRange } from '@/lib/lint-range';
 
 interface Card {
   href: string;
@@ -14,7 +15,8 @@ interface Card {
   extra?: ReactNode;
 }
 
-const CARDS: Card[] = [
+function cards(lintRules: number): Card[] {
+  return [
   {
     href: '/docs/comandos/generate',
     label: '/generate',
@@ -37,7 +39,7 @@ const CARDS: Card[] = [
     href: '/docs/comandos/validate',
     label: '/review · /validate',
     title: 'Revisa e valida.',
-    text: 'Lint ADV001–ADV022 e checagens de SX3, MVC e pontos de entrada.',
+    text: `Lint ${lintRange(lintRules)} e checagens de SX3, MVC e pontos de entrada.`,
   },
   {
     href: '/docs/comandos/migrate',
@@ -97,8 +99,9 @@ const CARDS: Card[] = [
     text: 'ProBat para TLPP e roteiros ADVPR.',
   },
 ];
+}
 
-export function Capabilities() {
+export function Capabilities({ lintRules }: { lintRules: number }) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -153,7 +156,7 @@ export function Capabilities() {
         </h2>
       </div>
       <div className="home-bento" data-bento>
-        {CARDS.map((c) => (
+        {cards(lintRules).map((c) => (
           <Link href={c.href} key={c.href} data-card className={`home-card${c.variant ? ` ${c.variant.split(' ').map((v) => `is-${v}`).join(' ')}` : ''}`}>
             <span className="home-card-lbl">{c.label}</span>
             <h3>{c.title}</h3>

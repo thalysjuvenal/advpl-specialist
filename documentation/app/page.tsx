@@ -22,7 +22,7 @@ export default async function Home() {
           <Hero stats={stats} />
           <Statement />
           <HowItWorks lintRules={stats.lintRules} />
-          <Capabilities />
+          <Capabilities lintRules={stats.lintRules} />
           <Community repo={repo} stats={stats} />
           <OtherAis />
         </main>
