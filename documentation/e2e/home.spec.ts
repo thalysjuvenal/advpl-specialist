@@ -265,3 +265,17 @@ test('cada botão Copiar tem nome acessível único e copia exatamente uma linha
   ]);
   for (const c of copiados) expect(c).not.toContain('\n');
 });
+
+test('ir às docs durante a contagem não gera erro', async ({ page }) => {
+  const erros: string[] = [];
+  page.on('pageerror', (e) => erros.push(e.message));
+  page.on('console', (m) => {
+    if (m.type() === 'error') erros.push(m.text());
+  });
+  await page.goto('./');
+  await page.locator('[data-stats]').scrollIntoViewIfNeeded();
+  await page.getByRole('link', { name: 'Documentação' }).first().click();
+  await expect(page).toHaveURL(/\/docs/);
+  await page.waitForLoadState('networkidle');
+  expect(erros).toEqual([]);
+});

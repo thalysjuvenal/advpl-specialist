@@ -16,7 +16,7 @@ export function Community({ repo, stats }: { repo: RepoStats; stats: PluginStats
     if (!root) return;
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia(root);
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    mm.add('(prefers-reduced-motion: no-preference)', (context) => {
       const els = Array.from(root.querySelectorAll<HTMLElement>('[data-count]'));
       const finais = els.map((el) => el.textContent ?? '');
       const trigger = ScrollTrigger.create({
@@ -28,17 +28,20 @@ export function Community({ repo, stats }: { repo: RepoStats; stats: PluginStats
             const alvo = Number(el.dataset.count);
             const obj = { v: 0 };
             el.textContent = '0';
-            gsap.to(obj, {
-              v: alvo,
-              duration: 1.6,
-              ease: 'power2.out',
-              onUpdate: () => {
-                el.textContent = String(Math.round(obj.v));
-              },
-              onComplete: () => {
-                el.textContent = String(alvo);
-              },
-            });
+            // Criado depois do setup do matchMedia: `context.add` o registra para o revert.
+            context.add(() =>
+              gsap.to(obj, {
+                v: alvo,
+                duration: 1.6,
+                ease: 'power2.out',
+                onUpdate: () => {
+                  el.textContent = String(Math.round(obj.v));
+                },
+                onComplete: () => {
+                  el.textContent = String(alvo);
+                },
+              }),
+            );
           });
         },
       });

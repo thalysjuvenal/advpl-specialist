@@ -46,6 +46,7 @@ export function TerminalDemo({ lintRules }: { lintRules: number }) {
     let next = 0;
     let visible = false;
 
+    // Tweens criados em timers e eventos nascem depois do setup: `ctx.add` os registra para o revert.
     const ctx = gsap.context(() => {
       gsap.set(els, { opacity: 0, y: 4 });
 
@@ -63,7 +64,7 @@ export function TerminalDemo({ lintRules }: { lintRules: number }) {
 
       const show = () => {
         const el = els[next];
-        gsap.to(el, { opacity: 1, y: 0, duration: 0.25 });
+        ctx.add(() => gsap.to(el, { opacity: 1, y: 0, duration: 0.25 }));
         const hold = holds[next];
         next += 1;
         pending = true;
@@ -90,9 +91,9 @@ export function TerminalDemo({ lintRules }: { lintRules: number }) {
           const r = term.getBoundingClientRect();
           const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
           const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
-          gsap.to(term, { rotationY: nx * MAX_TILT, rotationX: -ny * MAX_TILT, transformPerspective: 900, duration: 0.4, overwrite: 'auto' });
+          ctx.add(() => gsap.to(term, { rotationY: nx * MAX_TILT, rotationX: -ny * MAX_TILT, transformPerspective: 900, duration: 0.4, overwrite: 'auto' }));
         };
-        const onLeave = () => gsap.to(term, { rotationY: 0, rotationX: 0, duration: 0.6, overwrite: 'auto' });
+        const onLeave = () => ctx.add(() => gsap.to(term, { rotationY: 0, rotationX: 0, duration: 0.6, overwrite: 'auto' }));
         term.addEventListener('mousemove', onMove);
         term.addEventListener('mouseleave', onLeave);
         tilt = () => {
