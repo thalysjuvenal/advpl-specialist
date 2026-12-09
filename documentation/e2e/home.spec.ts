@@ -289,10 +289,13 @@ test('ir às docs durante a contagem não gera erro', async ({ page }) => {
 
 test('título usa a fonte local no peso 900', async ({ page }) => {
   await page.goto('./');
-  const ok = await page.evaluate(async () => {
+  const r = await page.evaluate(async () => {
     await document.fonts.ready;
-    const fam = getComputedStyle(document.querySelector('h1')!).fontFamily.split(',')[0].trim();
-    return document.fonts.check(`900 48px ${fam}`) && [...document.fonts].filter((f) => f.status === 'loaded').length >= 3;
+    const fam = getComputedStyle(document.querySelector('h1')!).fontFamily.split(',')[0].trim().replace(/^["']|["']$/g, '');
+    const face = [...document.fonts].find((f) => f.family.replace(/^["']|["']$/g, '') === fam);
+    return { fam, status: face?.status, weight: face?.weight, loaded: [...document.fonts].filter((f) => f.status === 'loaded').length };
   });
-  expect(ok).toBe(true);
+  expect(r.status, JSON.stringify(r)).toBe('loaded');
+  expect(r.weight).toBe('400 900');
+  expect(r.loaded).toBeGreaterThanOrEqual(3);
 });

@@ -18,7 +18,7 @@ describe('fontes locais', () => {
   });
 
   it('as fontes e as licenças estão no repositório', () => {
-    for (const f of ['inter-tight-latin.woff2', 'inter-latin.woff2', 'jetbrains-mono-latin.woff2', 'OFL-Inter.txt', 'OFL-JetBrainsMono.txt'])
+    for (const f of ['inter-tight-latin.woff2', 'inter-latin.woff2', 'jetbrains-mono-latin.woff2', 'OFL-Inter.txt', 'OFL-InterTight.txt', 'OFL-JetBrainsMono.txt'])
       expect(fs.existsSync(path.join(__dirname, '..', 'fonts', f)), f).toBe(true);
   });
 });
