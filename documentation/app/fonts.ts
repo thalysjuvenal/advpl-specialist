@@ -1,22 +1,20 @@
-import { Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 
-export const fontDisplay = Inter_Tight({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800', '900'],
+// Variable latin-subset woff2, served from the repository (no network at build time).
+export const fontDisplay = localFont({
+  src: [{ path: '../fonts/inter-tight-latin.woff2', weight: '400 900', style: 'normal' }],
   display: 'swap',
   variable: '--font-display',
 });
 
-export const fontBody = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+export const fontBody = localFont({
+  src: [{ path: '../fonts/inter-latin.woff2', weight: '400 600', style: 'normal' }],
   display: 'swap',
   variable: '--font-body',
 });
 
-export const fontMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+export const fontMono = localFont({
+  src: [{ path: '../fonts/jetbrains-mono-latin.woff2', weight: '400 700', style: 'normal' }],
   display: 'swap',
   variable: '--font-jetbrains',
 });

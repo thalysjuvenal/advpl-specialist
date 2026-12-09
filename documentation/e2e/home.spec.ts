@@ -286,3 +286,13 @@ test('ir às docs durante a contagem não gera erro', async ({ page }) => {
   await page.waitForLoadState('networkidle');
   expect(erros).toEqual([]);
 });
+
+test('título usa a fonte local no peso 900', async ({ page }) => {
+  await page.goto('./');
+  const ok = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const fam = getComputedStyle(document.querySelector('h1')!).fontFamily.split(',')[0].trim();
+    return document.fonts.check(`900 48px ${fam}`) && [...document.fonts].filter((f) => f.status === 'loaded').length >= 3;
+  });
+  expect(ok).toBe(true);
+});
