@@ -71,7 +71,17 @@ export function HowItWorks({ lintRules }: { lintRules: number }) {
           onUpdate: (self) => paint(self.progress),
         },
       });
+      // O navegador pula para a âncora antes de o pin ganhar altura: recalcula e rola de novo.
+      let cancelled = false;
+      const realign = () => {
+        if (cancelled) return;
+        ScrollTrigger.refresh();
+        const alvo = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+        if (alvo) window.scrollTo({ top: alvo.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
+      };
+      document.fonts.ready.then(realign);
       return () => {
+        cancelled = true;
         root.classList.remove('is-pinned');
         gsap.set(fill, { clearProps: 'width' });
         dots.forEach((d) => d.classList.remove('on'));

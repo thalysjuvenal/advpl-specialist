@@ -198,3 +198,17 @@ test('hierarquia de títulos sem saltos (h1 → h2 → h3)', async ({ page }) =>
   expect(levels.length).toBeGreaterThan(3);
   for (let i = 1; i < levels.length; i++) expect(levels[i] - levels[i - 1]).toBeLessThanOrEqual(1);
 });
+
+test.describe('desktop 1440x900', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+  test('link direto para /#instalar chega à seção mesmo com a seção presa', async ({ page }) => {
+    await page.goto('./#instalar');
+    await expect.poll(
+      () => page.evaluate(() => {
+        const r = document.querySelector('#instalar')!.getBoundingClientRect();
+        return r.top >= -5 && r.top < window.innerHeight;
+      }),
+      { timeout: 5000 },
+    ).toBe(true);
+  });
+});
