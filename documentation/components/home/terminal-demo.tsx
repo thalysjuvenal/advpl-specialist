@@ -45,6 +45,7 @@ export function TerminalDemo({ lintRules }: { lintRules: number }) {
     let timer: ReturnType<typeof setTimeout> | undefined;
     let next = 0;
     let visible = false;
+    let disposed = false;
 
     const ctx = gsap.context(() => {
       gsap.set(els, { opacity: 0, y: 4 });
@@ -53,6 +54,7 @@ export function TerminalDemo({ lintRules }: { lintRules: number }) {
       let pending = false;
 
       const advance = () => {
+        if (disposed) return;
         pending = false;
         if (next >= els.length) {
           gsap.set(els, { opacity: 0, y: 4 });
@@ -62,6 +64,7 @@ export function TerminalDemo({ lintRules }: { lintRules: number }) {
       };
 
       const show = () => {
+        if (disposed) return;
         const el = els[next];
         gsap.to(el, { opacity: 1, y: 0, duration: 0.25 });
         const hold = holds[next];
@@ -77,6 +80,7 @@ export function TerminalDemo({ lintRules }: { lintRules: number }) {
       };
 
       const io = new IntersectionObserver(([entry]) => {
+        if (disposed) return;
         visible = entry.isIntersecting;
         clearTimeout(timer);
         if (visible) resume();
@@ -108,6 +112,7 @@ export function TerminalDemo({ lintRules }: { lintRules: number }) {
     }, term);
 
     return () => {
+      disposed = true;
       clearTimeout(timer);
       // Tweens de timers e eventos são repetidos; `ctx.add` faria `ctx.data` crescer sem limite, então são mortos aqui.
       gsap.killTweensOf(els);

@@ -1,5 +1,4 @@
-/* Home: sempre clara, independente do tema salvo (next-themes) das docs. */
-
+/* Home: estilos da página inicial. A base compartilhada com a 404 (tokens, html claro, logo, botão escuro) vive em home-base.css. */
 /* Cabeçalho */
 .home-header {
   position: sticky;

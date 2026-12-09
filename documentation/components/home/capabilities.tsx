@@ -15,7 +15,7 @@ interface Card {
   extra?: ReactNode;
 }
 
-function cards(lintRules: number): Card[] {
+function buildCards(lintRules: number): Card[] {
   return [
   {
     href: '/docs/comandos/generate',
@@ -156,7 +156,7 @@ export function Capabilities({ lintRules }: { lintRules: number }) {
         </h2>
       </div>
       <div className="home-bento" data-bento>
-        {cards(lintRules).map((c) => (
+        {buildCards(lintRules).map((c) => (
           <Link href={c.href} key={c.href} data-card className={`home-card${c.variant ? ` ${c.variant.split(' ').map((v) => `is-${v}`).join(' ')}` : ''}`}>
             <span className="home-card-lbl">{c.label}</span>
             <h3>{c.title}</h3>
