@@ -52,6 +52,12 @@ jobs:
       - name: Conferir links e recursos do site
         run: cd documentation && npm run check:links
 
+      - name: Instalar o Chromium para a imagem de compartilhamento
+        run: cd documentation && npx playwright install --with-deps chromium
+
+      - name: Gerar a imagem de compartilhamento
+        run: cd documentation && npm run og
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 

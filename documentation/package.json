@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "check:code": "node scripts/code-integrity.mjs",
-    "check:links": "node scripts/check-links.mjs out /advpl-specialist"
+    "check:links": "node scripts/check-links.mjs out /advpl-specialist",
+    "og": "node scripts/og-image.mjs"
   },
   "keywords": [],
   "author": "",

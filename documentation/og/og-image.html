@@ -1,16 +1,14 @@
 <!doctype html>
 <!--
-  Imagem de compartilhamento (1200x630). Renderizada por `public/og-image.png`.
-  ATENCAO: os numeros nas etiquetas abaixo sao estaticos. Atualize-os a mao
-  sempre que a quantidade de comandos, agentes, skills ou regras de lint mudar.
+  Imagem de compartilhamento (1200x630): gerada por scripts/og-image.mjs a partir de
+  out/stats.json. As etiquetas abaixo sao preenchidas pelo script.
 -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
+  @font-face { font-family: 'Inter Tight'; src: url('../fonts/inter-tight-latin.woff2') format('woff2'); font-weight: 400 900; font-style: normal; }
+  @font-face { font-family: 'JetBrains Mono'; src: url('../fonts/jetbrains-mono-latin.woff2') format('woff2'); font-weight: 400 700; font-style: normal; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
   body {
@@ -55,6 +53,6 @@
     <h1>advpl<span>-</span>specialist</h1>
     <p class="tag">A IA que fala ADVPL de verdade.</p>
   </div>
-  <div class="chips">16 comandos · 10 agentes · 19 skills · 22 regras de lint</div>
+  <div class="chips" data-og="chips">16 comandos · 10 agentes · 19 skills · 22 regras de lint</div>
 </body>
 </html>
