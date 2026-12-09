@@ -1,41 +1,45 @@
 ---
 title: /process
-description: Consulta processos de negocio do Protheus ERP, workflows de modulos, rotinas e integracoes
+description: Consulta processos de negócio do Protheus ERP, workflows de módulos, rotinas e integrações
 ---
 
 # /advpl-specialist:process
 
-Consulta processos de negocio do Protheus ERP, workflows de modulos, rotinas e integracoes.
+Consulta processos de negócio do Protheus ERP, workflows de módulos, rotinas e integrações.
 
 ## Uso
+
+<Command tags={['somente leitura', 'agente: process-consultant']}>
 
 ```bash
 /advpl-specialist:process <query> [options]
 ```
 
-## Opcoes
+</Command>
 
-| Flag | Descricao | Padrao |
+## Opções
+
+| Flag | Descrição | Padrão |
 |------|-----------|--------|
 | `--type` | Tipo de consulta: `process`, `routine`, `module`, `integration` | auto-detectar |
 
 ## Processo
 
-1. **Carregar referencia** - Carregar referencia `protheus-business`
-2. **Analisar consulta** - Extrair termo de busca e opcoes
-3. **Classificar tipo de consulta** - Se `--type` nao especificado, auto-detectar:
-   - Contem codigo de rotina (ex.: MATA410, FINA040) -> routine
-   - Contem nome de modulo (Compras, Faturamento, Estoque, etc.) -> module
-   - Contem dois nomes de modulo ou palavras-chave como "integracao" / "integration" -> integration
-   - Caso contrario -> process
-4. **Pesquisar referencia local** - Verificar arquivos de modulos da referencia protheus-business (modulo-compras.md, modulo-estoque.md, etc.)
-5. **Pesquisar TDN** - Se nao encontrado localmente, pesquisar TDN online:
+1. **Carregar referência** - Carregar referência `protheus-business`
+2. **Analisar consulta** - Extrair termo de busca e opções
+3. **Classificar tipo de consulta** - Se `--type` não especificado, auto-detectar:
+   - Contém código de rotina (ex.: MATA410, FINA040) -> routine
+   - Contém nome de módulo (Compras, Faturamento, Estoque, etc.) -> module
+   - Contém dois nomes de módulo ou palavras-chave como "integração" / "integration" -> integration
+   - Caso contrário -> process
+4. **Pesquisar referência local** - Verificar arquivos de módulos da referência protheus-business (modulo-compras.md, modulo-estoque.md, etc.)
+5. **Pesquisar TDN** - Se não encontrado localmente, pesquisar TDN online:
    - Processo: `site:tdn.totvs.com "<processo>" protheus fluxo`
    - Rotina: `site:tdn.totvs.com "<CODIGO_ROTINA>" rotina`
-   - Modulo: `site:tdn.totvs.com "<modulo>" modulo protheus`
-   - Integracao: `site:tdn.totvs.com "<moduloA>" "<moduloB>" integracao`
+   - Módulo: `site:tdn.totvs.com "<modulo>" modulo protheus`
+   - Integração: `site:tdn.totvs.com "<moduloA>" "<moduloB>" integracao`
 6. **Fallback com Playwright** - Se WebSearch/WebFetch falharem:
-   - Se URL disponivel: `browser_navigate` -> `browser_snapshot` -> `browser_take_screenshot` se necessario
+   - Se URL disponível: `browser_navigate` -> `browser_snapshot` -> `browser_take_screenshot` se necessário
    - Se sem URL: `browser_navigate` para `https://tdn.totvs.com` -> `browser_fill_form` busca -> `browser_click` submit -> `browser_snapshot` resultados -> navegar para melhor resultado
    - **Sempre** `browser_close` ao finalizar para liberar recursos
 7. **Entregar resposta** - Formatar resposta baseado no tipo de consulta
@@ -45,36 +49,36 @@ Consulta processos de negocio do Protheus ERP, workflows de modulos, rotinas e i
 Adaptativo baseado no tipo de consulta:
 
 **Consulta de processo:**
-- Descricao do processo
+- Descrição do processo
 - Fluxo passo a passo com rotinas e tabelas em cada etapa
-- Integracoes com outros modulos
-- Pontos de entrada disponiveis
+- Integrações com outros módulos
+- Pontos de entrada disponíveis
 
 **Consulta de rotina:**
 - O que a rotina faz
-- Tabelas que le/grava
-- Parametros MV que utiliza
+- Tabelas que lê/grava
+- Parâmetros MV que utiliza
 - A qual processo pertence
-- Pontos de entrada disponiveis
+- Pontos de entrada disponíveis
 
-**Consulta de modulo:**
-- Visao geral do modulo
+**Consulta de módulo:**
+- Visão geral do módulo
 - Tabelas principais
 - Rotinas principais
-- Processos de negocio chave
-- Integracoes com outros modulos
+- Processos de negócio chave
+- Integrações com outros módulos
 
-**Consulta de integracao:**
-- Fluxo de dados entre modulos
-- Tabelas de ligacao
+**Consulta de integração:**
+- Fluxo de dados entre módulos
+- Tabelas de ligação
 - Rotinas envolvidas em cada lado
-- Direcao do fluxo de dados
+- Direção do fluxo de dados
 
-## Referencias Cruzadas
+## Referências Cruzadas
 
-Quando o usuario precisa de mais detalhes, carregar referencias adicionais:
-- **protheus-reference** - para detalhes de funcoes nativas (sintaxe, parametros, valores de retorno)
-- **advpl-code-generation** - para exemplos de codigo e padroes de implementacao
+Quando o usuário precisa de mais detalhes, carregar referências adicionais:
+- **protheus-reference** - para detalhes de funções nativas (sintaxe, parâmetros, valores de retorno)
+- **advpl-code-generation** - para exemplos de código e padrões de implementação
 - **embedded-sql** - para exemplos de consultas usando Embedded SQL
 
 ## Exemplos
@@ -99,9 +103,9 @@ Quando o usuario precisa de mais detalhes, carregar referencias adicionais:
 /advpl-specialist:process contas a pagar
 ```
 
-## Saida
+## Saída
 
-- Explicacao clara e estruturada adaptada ao tipo de consulta
-- Referencias a rotinas, tabelas e pontos de entrada
-- Citacao de fonte (referencia local ou TDN)
-- Sugestoes de referencias relacionadas quando mais detalhes forem necessarios
+- Explicação clara e estruturada adaptada ao tipo de consulta
+- Referências a rotinas, tabelas e pontos de entrada
+- Citação de fonte (referência local ou TDN)
+- Sugestões de referências relacionadas quando mais detalhes forem necessários

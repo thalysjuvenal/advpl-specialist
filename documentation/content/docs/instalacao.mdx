@@ -1,18 +1,18 @@
 ---
-title: Instalacao
+title: Instalação
 description: Como instalar o plugin advpl-specialist no Claude Code
 ---
 
-## Pre-requisitos
+## Pré-requisitos
 
-Antes de instalar o plugin, certifique-se de que voce tem:
+Antes de instalar o plugin, certifique-se de que você tem:
 
 - **Node.js 18+** instalado ([download](https://nodejs.org/))
-- **Claude Code** instalado e configurado ([documentacao oficial](https://docs.anthropic.com/en/docs/claude-code))
+- **Claude Code** instalado e configurado ([documentação oficial](https://docs.anthropic.com/en/docs/claude-code))
 
-## Opcao 1: Via Marketplace (recomendado)
+## Opção 1: Via Marketplace (recomendado)
 
-A forma mais simples de instalar e pelo marketplace oficial. Dentro do Claude Code, execute:
+A forma mais simples de instalar é pelo marketplace oficial. Dentro do Claude Code, execute:
 
 ```bash
 # 1. Adicione o marketplace do plugin
@@ -22,11 +22,11 @@ A forma mais simples de instalar e pelo marketplace oficial. Dentro do Claude Co
 /plugin install advpl-specialist@thalysjuvenal-advpl-specialist
 ```
 
-Pronto! O plugin ja esta disponivel em todas as sessoes do Claude Code.
+Pronto! O plugin já está disponível em todas as sessões do Claude Code.
 
-## Opcao 2: Instalacao local (para teste/desenvolvimento)
+## Opção 2: Instalação local (para teste/desenvolvimento)
 
-Se voce quer contribuir com o plugin ou testa-lo localmente, clone o repositorio e inicie o Claude Code apontando para o diretorio:
+Se você quer contribuir com o plugin ou testá-lo localmente, clone o repositório e inicie o Claude Code apontando para o diretório:
 
 ```bash
 # Clone o repositorio
@@ -36,39 +36,39 @@ git clone https://github.com/thalysjuvenal/advpl-specialist.git
 claude --plugin-dir ./advpl-specialist
 ```
 
-Nessa opcao, o plugin so estara disponivel enquanto voce usar a flag `--plugin-dir`.
+Nessa opção, o plugin só estará disponível enquanto você usar a flag `--plugin-dir`.
 
-## Opcao 3: Outras IAs (Copilot, Cursor, Gemini CLI, Codex)
+## Opção 3: Outras IAs (Copilot, Cursor, Gemini CLI, Codex)
 
-Nao usa Claude Code? As 19 skills do plugin sao instalaveis em mais de 70 agentes de IA com um unico comando:
+Não usa Claude Code? As 19 skills do plugin são instaláveis em mais de 70 agentes de IA com um único comando:
 
 ```bash
 npx skills add thalysjuvenal/advpl-specialist
 ```
 
-O guia completo — incluindo os templates de instrucoes (`AGENTS.md`, `copilot-instructions.md`) e os comandos para cada plataforma — esta na pagina [Outras IAs](/docs/outras-ias).
+O guia completo — incluindo os templates de instruções (`AGENTS.md`, `copilot-instructions.md`) e os comandos para cada plataforma — está na página [Outras IAs](/docs/outras-ias).
 
-## Verificacao
+## Verificação
 
-Apos a instalacao, abra o Claude Code em qualquer diretorio e verifique se o plugin esta ativo:
+Após a instalação, abra o Claude Code em qualquer diretório e verifique se o plugin está ativo:
 
 ```bash
 /advpl-specialist:docs FWExecView
 ```
 
-Se o plugin responder com a documentacao da funcao `FWExecView`, a instalacao foi bem-sucedida.
+Se o plugin responder com a documentação da função `FWExecView`, a instalação foi bem-sucedida.
 
-## Deteccao automatica de projetos
+## Detecção automática de projetos
 
-O plugin detecta automaticamente projetos Protheus ao iniciar uma sessao. Ele procura por arquivos com as extensoes `.prw`, `.tlpp`, `.prx`, `.th` e `.ch` no diretorio atual. Quando encontra, ativa todo o contexto especializado.
+O plugin detecta automaticamente projetos Protheus ao iniciar uma sessão. Ele procura por arquivos com as extensões `.prw`, `.tlpp`, `.prx`, `.th` e `.ch` no diretório atual. Quando encontra, ativa todo o contexto especializado.
 
 ## Windows
 
-Os hooks do plugin sao scripts bash e precisam do Git Bash no Windows (o Claude Code executa os hooks pelo Git Bash quando ele esta instalado; sem ele, os hooks rodam no PowerShell e podem nao executar ou exibir um erro nao bloqueante em quase toda chamada de ferramenta, porque ha hooks para Read, Bash, Write e Edit). Apenas o hook PreToolUse declara `onFailure: continue`; PostToolUse e SessionStart nao tem esse campo. Para uso manual sem bash, as skills trazem scripts PowerShell: `skills/advpl-code-review/scripts/advpl-lint.ps1` e `skills/advpl-code-generation/scripts/convert-encoding.ps1`.
+Os hooks do plugin são scripts bash e precisam do Git Bash no Windows (o Claude Code executa os hooks pelo Git Bash quando ele está instalado; sem ele, os hooks rodam no PowerShell e podem não executar ou exibir um erro não bloqueante em quase toda chamada de ferramenta, porque há hooks para Read, Bash, Write e Edit). Apenas o hook PreToolUse declara `onFailure: continue`; PostToolUse e SessionStart não têm esse campo. Para uso manual sem bash, as skills trazem scripts PowerShell: `skills/advpl-code-review/scripts/advpl-lint.ps1` e `skills/advpl-code-generation/scripts/convert-encoding.ps1`.
 
 ## Plugins e MCPs recomendados
 
-Para uma experiencia completa, recomendamos instalar o **Playwright MCP** (usado como fallback quando o TDN bloqueia `WebFetch`) e o plugin **superpowers** (skills de planejamento, debugging sistematico e verificacao):
+Para uma experiência completa, recomendamos instalar o **Playwright MCP** (usado como fallback quando o TDN bloqueia `WebFetch`) e o plugin **superpowers** (skills de planejamento, debugging sistemático e verificação):
 
 ```bash
 # Playwright MCP — fallback para documentacao do TDN
@@ -79,10 +79,10 @@ claude mcp add playwright -- npx @playwright/mcp@latest
 /plugin install superpowers@claude-plugins-official
 ```
 
-A pagina [Plugins complementares](/docs/plugins-complementares) cobre o combo completo (context-mode, error-memory, taskmanager, prd-builder, docs-specialist) com o pareamento detalhado de cada um com os comandos do `advpl-specialist`.
+A página [Plugins complementares](/docs/plugins-complementares) cobre o combo completo (context-mode, error-memory, taskmanager, prd-builder, docs-specialist) com o pareamento detalhado de cada um com os comandos do `advpl-specialist`.
 
-## Proximos passos
+## Próximos passos
 
-- [Primeiro comando](/docs/primeiro-comando) — Tutorial rapido para comecar a usar
+- [Primeiro comando](/docs/primeiro-comando) — Tutorial rápido para começar a usar
 - [Plugins complementares](/docs/plugins-complementares) — Outros plugins que potencializam o advpl-specialist
-- [Comandos](/docs/comandos) — Lista completa de comandos disponiveis
+- [Comandos](/docs/comandos/generate) — Lista completa de comandos disponíveis

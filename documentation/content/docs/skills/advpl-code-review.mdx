@@ -1,31 +1,31 @@
 ---
 title: ADVPL/TLPP Code Review
-description: Metodologia sistematica de revisao de codigo ADVPL/TLPP para boas praticas, performance, seguranca e modernizacao
+description: Metodologia sistemática de revisão de código ADVPL/TLPP para boas práticas, performance, segurança e modernização
 ---
 
 # ADVPL/TLPP Code Review
 
-Metodologia sistematica de revisao de codigo para ADVPL/TLPP no TOTVS Protheus. Esta referencia fornece regras estruturadas para identificar problemas relacionados a boas praticas, gargalos de performance, vulnerabilidades de seguranca e oportunidades de modernizacao em codebases existentes.
+Metodologia sistemática de revisão de código para ADVPL/TLPP no TOTVS Protheus. Esta referência fornece regras estruturadas para identificar problemas relacionados a boas práticas, gargalos de performance, vulnerabilidades de segurança e oportunidades de modernização em codebases existentes.
 
 ## Quando Usar
 
-- Revisar codigo ADVPL/TLPP antes de merge ou deploy
-- Auditar codigo existente para qualidade e conformidade
+- Revisar código ADVPL/TLPP antes de merge ou deploy
+- Auditar código existente para qualidade e conformidade
 - Identificar gargalos de performance em rotinas lentas
-- Verificar vulnerabilidades de seguranca (SQL injection, exposicao de credenciais)
-- Avaliar codigo para prontidao de migracao de .prw para .tlpp
-- Revisoes de onboarding para reforcar padroes de codificacao do time
+- Verificar vulnerabilidades de segurança (SQL injection, exposição de credenciais)
+- Avaliar código para prontidão de migração de .prw para .tlpp
+- Revisões de onboarding para reforçar padrões de codificação do time
 
-## Categorias de Revisao
+## Categorias de Revisão
 
 | Categoria | Arquivo | Foco | Faixa de Severidade |
 |-----------|---------|------|---------------------|
-| Boas Praticas | `rules-best-practices.md` | Pareamento RecLock/MsUnlock, escopo de variaveis, gerenciamento de area, tratamento de erros, documentacao | CRITICAL - INFO |
-| Performance | `rules-performance.md` | Otimizacao de SQL embutido, eficiencia de loops, operacoes de string, uso de indices | CRITICAL - INFO |
-| Seguranca | `rules-security.md` | SQL injection, validacao de input, exposicao de credenciais, logging de dados sensiveis | CRITICAL - WARNING |
-| Modernizacao | `rules-modernization.md` | Migracao TLPP, uso de namespace, padroes OOP, frameworks de UI modernos | INFO |
+| Boas Práticas | `rules-best-practices.md` | Pareamento RecLock/MsUnlock, escopo de variáveis, gerenciamento de área, tratamento de erros, documentação | CRITICAL - INFO |
+| Performance | `rules-performance.md` | Otimização de SQL embutido, eficiência de loops, operações de string, uso de índices | CRITICAL - INFO |
+| Segurança | `rules-security.md` | SQL injection, validação de input, exposição de credenciais, logging de dados sensíveis | CRITICAL - WARNING |
+| Modernização | `rules-modernization.md` | Migração TLPP, uso de namespace, padrões OOP, frameworks de UI modernos | INFO |
 
-## Formato de Saida
+## Formato de Saída
 
 Cada achado deve incluir:
 
@@ -36,41 +36,41 @@ Cada achado deve incluir:
   Fix: Como corrigir
 ```
 
-### Niveis de Severidade
+### Níveis de Severidade
 
-| Nivel | Significado | Acao Requerida |
+| Nível | Significado | Ação Requerida |
 |-------|-----------|----------------|
-| **CRITICAL** | Risco de corrupcao de dados, brecha de seguranca ou falha de sistema | Deve corrigir antes do deploy |
-| **WARNING** | Degradacao de performance, carga de manutencao ou bugs potenciais | Deve corrigir no sprint atual |
-| **INFO** | Oportunidade de melhoria, sugestao de estilo ou dica de modernizacao | Corrigir ao tocar no codigo |
+| **CRITICAL** | Risco de corrupção de dados, brecha de segurança ou falha de sistema | Deve corrigir antes do deploy |
+| **WARNING** | Degradação de performance, carga de manutenção ou bugs potenciais | Deve corrigir no sprint atual |
+| **INFO** | Oportunidade de melhoria, sugestão de estilo ou dica de modernização | Corrigir ao tocar no código |
 
-## Processo de Revisao
+## Processo de Revisão
 
-1. **Escanear includes e cabecalhos** - Verificar includes obsoletos (`protheus.ch` obsoleto; use `#include "totvs.ch"` em minusculas), cabecalhos de documentacao faltantes
-2. **Analisar declaracoes de variaveis** - Verificar escopo (`Local` preferido), convencoes de nomenclatura (notacao hungara), e que TODAS as declaracoes Local estejam no topo da funcao (nunca dentro de If/While/For)
-3. **Verificar operacoes de banco** - Validar pareamento `RecLock`/`MsUnlock`, uso de `GetArea`/`RestArea`, tratamento de erros em operacoes de DB
-4. **Avaliar queries** - Revisar SQL embutido para `SELECT *`, uso correto de macros (`%exp:`, `%table:`, `%notDel%`), alinhamento de indices
-5. **Inspecionar superficie de seguranca** - Procurar vetores de SQL injection, credenciais hardcoded, dados sensiveis em logs, input REST nao validado
-6. **Avaliar modernizacao** - Identificar candidatos para migracao TLPP, refatoracao OOP, padroes de UI modernos
+1. **Escanear includes e cabeçalhos** - Verificar includes obsoletos (`protheus.ch` obsoleto; use `#include "totvs.ch"` em minúsculas), cabeçalhos de documentação faltantes
+2. **Analisar declarações de variáveis** - Verificar escopo (`Local` preferido), convenções de nomenclatura (notação húngara), e que TODAS as declarações Local estejam no topo da função (nunca dentro de If/While/For)
+3. **Verificar operações de banco** - Validar pareamento `RecLock`/`MsUnlock`, uso de `GetArea`/`RestArea`, tratamento de erros em operações de DB
+4. **Avaliar queries** - Revisar SQL embutido para `SELECT *`, uso correto de macros (`%exp:`, `%table:`, `%notDel%`), alinhamento de índices
+5. **Inspecionar superfície de segurança** - Procurar vetores de SQL injection, credenciais hardcoded, dados sensíveis em logs, input REST não validado
+6. **Avaliar modernização** - Identificar candidatos para migração TLPP, refatoração OOP, padrões de UI modernos
 
 ## Formato de ID das Regras
 
 | Prefixo | Categoria | Exemplo |
 |---------|----------|---------|
-| `BP` | Boas Praticas | `[BP-001]` RecLock sem MsUnlock, `[BP-009]` Palavra-chave `Function` em codigo de cliente, `[BP-010]` Nome de identificador excede o limite efetivo de tamanho |
+| `BP` | Boas Práticas | `[BP-001]` RecLock sem MsUnlock, `[BP-009]` Palavra-chave `Function` em código de cliente, `[BP-010]` Nome de identificador excede o limite efetivo de tamanho |
 | `PERF` | Performance | `[PERF-001]` SELECT * em SQL embutido |
-| `SEC` | Seguranca | `[SEC-001]` SQL injection via concatenacao de string |
-| `MOD` | Modernizacao | `[MOD-001]` Classe .prw candidata para .tlpp |
+| `SEC` | Segurança | `[SEC-001]` SQL injection via concatenação de string |
+| `MOD` | Modernização | `[MOD-001]` Classe .prw candidata para .tlpp |
 
-## Motor de lint deterministico
+## Motor de lint determinístico
 
-Alem da revisao por regras, a skill traz um motor de lint deterministico (`scripts/advpl-lint.sh` e o gemeo `.ps1`) com as regras ADV001 a ADV022. Falsos positivos sao suprimidos no `.advpl-specialist-ignore` do projeto (`rule <ID>`, `path <glob>`, `field <FIELD>`, `function <NAME>`). O comando `/advpl-specialist:validate` roda o lint completo mais checagens semanticas em um relatorio somente leitura.
+Além da revisão por regras, a skill traz um motor de lint determinístico (`scripts/advpl-lint.sh` e o gêmeo `.ps1`) com as regras ADV001 a ADV022. Falsos positivos são suprimidos no `.advpl-specialist-ignore` do projeto (`rule <ID>`, `path <glob>`, `field <FIELD>`, `function <NAME>`). O comando `/advpl-specialist:validate` roda o lint completo mais checagens semânticas em um relatório somente leitura.
 
 ## Arquivos de Suporte
 
-Esta referencia inclui os seguintes arquivos de regras com padroes de deteccao e exemplos de codigo:
+Esta referência inclui os seguintes arquivos de regras com padrões de detecção e exemplos de código:
 
-- **rules-best-practices.md** - Regras de boas praticas
+- **rules-best-practices.md** - Regras de boas práticas
 - **rules-performance.md** - Regras de performance
-- **rules-security.md** - Regras de seguranca
-- **rules-modernization.md** - Regras de modernizacao
+- **rules-security.md** - Regras de segurança
+- **rules-modernization.md** - Regras de modernização

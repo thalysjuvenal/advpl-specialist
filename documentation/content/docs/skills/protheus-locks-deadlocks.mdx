@@ -1,40 +1,40 @@
 ---
 title: Protheus Locks & Deadlocks
-description: Semantica de locks (RecLock/MsUnlock/DBAccess), leaks, prevencao e diagnostico de deadlocks no Protheus
+description: Semântica de locks (RecLock/MsUnlock/DBAccess), leaks, prevenção e diagnóstico de deadlocks no Protheus
 ---
 
 # Protheus Locks & Deadlocks
 
-O Protheus usa um modelo de lock **hibrido**: locks de registro no nivel de Workarea (`RecLock`/`MsUnlock`) coordenados pelo **DBAccess** sobre o banco de dados subjacente (PostgreSQL, MSSQL ou Oracle). Leaks de lock, deadlocks e contencao sao os problemas de producao mais frequentes. Esta skill documenta a semantica de lock, padroes de leak, regras de prevencao e procedimentos de diagnostico.
+O Protheus usa um modelo de lock **híbrido**: locks de registro no nível de Workarea (`RecLock`/`MsUnlock`) coordenados pelo **DBAccess** sobre o banco de dados subjacente (PostgreSQL, MSSQL ou Oracle). Leaks de lock, deadlocks e contenção são os problemas de produção mais frequentes. Esta skill documenta a semântica de lock, padrões de leak, regras de prevenção e procedimentos de diagnóstico.
 
 ## Quando Usar
 
-- Investigar erros "Registro bloqueado por usuario XYZ" em producao
-- Diagnosticar degradacao de performance sob carga concorrente
-- Revisar codigo que usa `RecLock`, `TCSqlExec` ou `BeginTran`
+- Investigar erros "Registro bloqueado por usuário XYZ" em produção
+- Diagnosticar degradação de performance sob carga concorrente
+- Revisar código que usa `RecLock`, `TCSqlExec` ou `BeginTran`
 - Projetar jobs batch que atualizam grandes volumes de dados
-- Suspeita de lock leak (lock persiste sem usuario ativo)
-- Suspeita de deadlock (duas operacoes bloqueando uma a outra)
+- Suspeita de lock leak (lock persiste sem usuário ativo)
+- Suspeita de deadlock (duas operações bloqueando uma a outra)
 
-## Modelo de Lock Hibrido
+## Modelo de Lock Híbrido
 
-| API | Granularidade | Bloqueia Outros? | Liberacao | Uso Tipico |
+| API | Granularidade | Bloqueia Outros? | Liberação | Uso Típico |
 |-----|--------------|-----------------|-----------|------------|
-| `RecLock(alias, lInsert)` | Registro unico | Sim, ate `MsUnlock` | `MsUnlock()` / `MsUnlockAll()` / fim do processo | Gravacao direta de um registro; nao executa `X3_VALID` nem gatilhos SX7 |
-| `SoftLock(alias)` | Registro unico (otimista) | Nao — retorna `.F.` se ja bloqueado | Automatica ao mover cursor | Batch onde espera e indesejada |
-| `LockByName(cName, lShared, lFile)` | Lock global nomeado | Sim (outros chamadores esperam) | `UnLockByName()` | Coordenacao a nivel de aplicacao |
-| `TCSqlExec(cQuery)` (DML) | Lock de transacao DB | Sim, durante transacao DB | Commit/rollback DB | DML em lote no banco; como o `RecLock`, sem validacoes do dicionario nem gatilhos |
-| `BeginTran` / `EndTran` | Escopo multi-registro | Sim, todos os registros tocados | `EndTran` (commit) / `DisarmTransaction` (rollback) | Consistencia transacional |
+| `RecLock(alias, lInsert)` | Registro único | Sim, até `MsUnlock` | `MsUnlock()` / `MsUnlockAll()` / fim do processo | Gravação direta de um registro; não executa `X3_VALID` nem gatilhos SX7 |
+| `SoftLock(alias)` | Registro único (otimista) | Não — retorna `.F.` se já bloqueado | Automática ao mover cursor | Batch onde espera é indesejada |
+| `LockByName(cName, lShared, lFile)` | Lock global nomeado | Sim (outros chamadores esperam) | `UnLockByName()` | Coordenação a nível de aplicação |
+| `TCSqlExec(cQuery)` (DML) | Lock de transação DB | Sim, durante transação DB | Commit/rollback DB | DML em lote no banco; como o `RecLock`, sem validações do dicionário nem gatilhos |
+| `BeginTran` / `EndTran` | Escopo multi-registro | Sim, todos os registros tocados | `EndTran` (commit) / `DisarmTransaction` (rollback) | Consistência transacional |
 
-Atribuir um campo depois do `RecLock` grava o valor como esta: nao roda a validacao `X3_VALID` nem os gatilhos SX7. Quando essas regras do dicionario forem necessarias, use `MsExecAuto` conforme o exemplo documentado da rotina, ou a API do modelo MVC (`FWLoadModel` + `SetValue` + `VldData` + `CommitData`).
+Atribuir um campo depois do `RecLock` grava o valor como está: não roda a validação `X3_VALID` nem os gatilhos SX7. Quando essas regras do dicionário forem necessárias, use `MsExecAuto` conforme o exemplo documentado da rotina, ou a API do modelo MVC (`FWLoadModel` + `SetValue` + `VldData` + `CommitData`).
 
-## Padroes de Prevencao
+## Padrões de Prevenção
 
 ### Regra de Ouro
 
-Todo `RecLock` deve ser pareado com `MsUnlock` em **todo** caminho de codigo, incluindo caminhos de erro. O unico jeito confiavel de garantir isso em ADVPL/TLPP e envolver o lock em `BEGIN SEQUENCE / RECOVER USING` e desbloquear nos dois ramos.
+Todo `RecLock` deve ser pareado com `MsUnlock` em **todo** caminho de código, incluindo caminhos de erro. O único jeito confiável de garantir isso em ADVPL/TLPP e envolver o lock em `BEGIN SEQUENCE / RECOVER USING` e desbloquear nos dois ramos.
 
-### Padrao 1 — Atualizacao de Registro Unico com Recovery
+### Padrão 1 — Atualização de Registro Único com Recovery
 
 ```c
 #include "totvs.ch"
@@ -73,9 +73,9 @@ User Function FlagCust(cCustCode, cLoja, cFlag)
 Return lOk
 ```
 
-O flag `lLocked` rastreia se `RecLock` teve sucesso — `MsUnlock` so e chamado se houver lock adquirido. O `RestArea` e o unlock ficam **fora** do `END SEQUENCE`, garantindo execucao.
+O flag `lLocked` rastreia se `RecLock` teve sucesso — `MsUnlock` só é chamado se houver lock adquirido. O `RestArea` e o unlock ficam **fora** do `END SEQUENCE`, garantindo execução.
 
-### Padrao 2 — Transacao Multi-Registro
+### Padrão 2 — Transação Multi-Registro
 
 ```c
 #include "totvs.ch"
@@ -125,9 +125,9 @@ User Function ApproveOrder(cOrderNum)
 Return lOk
 ```
 
-A **ordem de lock** deve ser consistente em todo o projeto (ex: alfabetica por alias). Documente a convencao e aplique em code review. As tabelas precisam ter `X2_TTS = Sim` para que a transacao funcione corretamente.
+A **ordem de lock** deve ser consistente em todo o projeto (ex: alfabética por alias). Documente a convenção e aplique em code review. As tabelas precisam ter `X2_TTS = Sim` para que a transação funcione corretamente.
 
-### Padrao 3 — Batch com SoftLock (Nao Bloqueante)
+### Padrão 3 — Batch com SoftLock (Não Bloqueante)
 
 ```c
 #include "totvs.ch"
@@ -158,36 +158,36 @@ User Function BatchProcess()
 Return nProcessed
 ```
 
-`SoftLock` retorna imediatamente e e liberado automaticamente ao mover o cursor — sem `MsUnlock` explicito. Registros pulados devem ser reprocessados em uma segunda passagem.
+`SoftLock` retorna imediatamente e é liberado automaticamente ao mover o cursor — sem `MsUnlock` explícito. Registros pulados devem ser reprocessados em uma segunda passagem.
 
-## Padroes Comuns de Deadlock
+## Padrões Comuns de Deadlock
 
-Um deadlock ocorre quando duas threads cada uma segura um lock que a outra precisa. O DBAccess detecta a maioria e aborta uma das operacoes.
+Um deadlock ocorre quando duas threads cada uma segura um lock que a outra precisa. O DBAccess detecta a maioria e aborta uma das operações.
 
-| Padrao | Causa | Correcao |
+| Padrão | Causa | Correção |
 |--------|-------|----------|
-| Ordem inversa de locks | Thread A bloqueia SA1 depois SE1; Thread B faz o inverso | Convencao de ordem de lock em todo o projeto |
+| Ordem inversa de locks | Thread A bloqueia SA1 depois SE1; Thread B faz o inverso | Convenção de ordem de lock em todo o projeto |
 | Workarea + DML na mesma tabela | `RecLock("SA1")` ativo enquanto `TCSqlExec("UPDATE SA1...")` roda | Escolha um modelo por fluxo de trabalho |
-| Lock cascateante por trigger | O gatilho SX7, executado pela tela, pelo `MsExecAuto` ou pelo `SetValue` do modelo (o `RecLock` direto nao dispara gatilhos), chama uma funcao que faz `RecLock` em registro ja bloqueado | Mantenha expressoes SX7 somente leitura e curtas |
-| Lock de longa duracao | `RecLock` mantido durante computacao lenta ou input do usuario | Compute primeiro; lock+escrita+unlock o mais rapido possivel |
+| Lock cascateante por trigger | O gatilho SX7, executado pela tela, pelo `MsExecAuto` ou pelo `SetValue` do modelo (o `RecLock` direto não dispara gatilhos), chama uma função que faz `RecLock` em registro já bloqueado | Mantenha expressões SX7 somente leitura e curtas |
+| Lock de longa duração | `RecLock` mantido durante computação lenta ou input do usuário | Compute primeiro; lock+escrita+unlock o mais rápido possível |
 
-## Parametros de Sistema Relevantes
+## Parâmetros de Sistema Relevantes
 
-| Parametro | Padrao | Proposito |
+| Parâmetro | Padrão | Propósito |
 |-----------|--------|----------|
 | `MV_TIMEOUT` | ~10 (seg) | Tempo que `RecLock` aguarda antes de retornar `.F.` |
-| `MV_LOCKMSG` | (msg sistema) | Mensagem customizada exibida ao usuario quando lock e negado |
+| `MV_LOCKMSG` | (msg sistema) | Mensagem customizada exibida ao usuário quando lock é negado |
 | `MV_TRYLOCK` | `.F.` | Se `.T.`, reintenta locks falhos automaticamente |
-| `MV_TLOCKR` | `3` | Numero de retentativas quando `MV_TRYLOCK` e `.T.` |
+| `MV_TLOCKR` | `3` | Número de retentativas quando `MV_TRYLOCK` é `.T.` |
 
-Nao ajuste `MV_TIMEOUT` para mascarar leaks — corrija o leak.
+Não ajuste `MV_TIMEOUT` para mascarar leaks — corrija o leak.
 
-## Diagnostico
+## Diagnóstico
 
-### Passo 1 — Diferenciar Leak de Contencao
+### Passo 1 — Diferenciar Leak de Contenção
 
-- **Leak:** lock persiste sem usuario ativo ou apos desconexao. O mesmo registro fica bloqueado indefinidamente.
-- **Contencao:** multiplos usuarios competindo genuinamente pelo mesmo registro. Normal sob carga; o problema e a largura do escopo do lock.
+- **Leak:** lock persiste sem usuário ativo ou após desconexão. O mesmo registro fica bloqueado indefinidamente.
+- **Contenção:** múltiplos usuários competindo genuinamente pelo mesmo registro. Normal sob carga; o problema é a largura do escopo do lock.
 
 ### Passo 2 — TopMemoStatus
 
@@ -198,46 +198,46 @@ User Function DiagLocks()
 Return Nil
 ```
 
-Procure sessoes com locks mas sem atividade recente (leaks), sessoes segurando locks de multiplas tabelas (candidatos a deadlock) e locks com timestamp antigo (rotina lenta dentro do escopo de lock).
+Procure sessões com locks mas sem atividade recente (leaks), sessões segurando locks de múltiplas tabelas (candidatos a deadlock) e locks com timestamp antigo (rotina lenta dentro do escopo de lock).
 
-### Passo 3 — Analise no Banco de Dados
+### Passo 3 — Análise no Banco de Dados
 
-Para SQL Server, use `EXEC sp_who2` e `EXEC sp_lock` para sessoes bloqueantes. O deadlock graph fica em `sys.dm_xe_session_targets` com o evento `xml_deadlock_report`.
+Para SQL Server, use `EXEC sp_who2` e `EXEC sp_lock` para sessões bloqueantes. O deadlock graph fica em `sys.dm_xe_session_targets` com o evento `xml_deadlock_report`.
 
 Para PostgreSQL, consulte `pg_stat_activity` com `pg_blocking_pids()` e `pg_locks WHERE granted = false`.
 
 Para Oracle, consulte `v$lock` cruzando com `v$session` para identificar bloqueantes e bloqueados.
 
-### Encerrar uma Sessao (Ultimo Recurso)
+### Encerrar uma Sessão (Último Recurso)
 
 - MSSQL: `KILL` seguido do SPID
 - PostgreSQL: `SELECT pg_terminate_backend(pid)`
 - Oracle: `ALTER SYSTEM KILL SESSION` com sid e serial
 
-Sempre investigue a causa raiz primeiro. Encerrar a sessao libera o lock mas perde a transacao em andamento.
+Sempre investigue a causa raiz primeiro. Encerrar a sessão libera o lock mas perde a transação em andamento.
 
 ### Rastreando uma Rotina com Leak
 
-Se voce identificou a rotina mas nao a linha, adicione logs temporarios antes e depois de `RecLock` e `MsUnlock`. Se o log exibir "RecLock adquirido" sem "MsUnlock executado", voce encontrou o caminho do leak.
+Se você identificou a rotina mas não a linha, adicione logs temporários antes e depois de `RecLock` e `MsUnlock`. Se o log exibir "RecLock adquirido" sem "MsUnlock executado", você encontrou o caminho do leak.
 
-## Anti-Patterns — Referencia Rapida
+## Anti-Patterns — Referência Rápida
 
-| Anti-Pattern | Risco | Correcao |
+| Anti-Pattern | Risco | Correção |
 |-------------|-------|----------|
 | `RecLock` sem `MsUnlock` em todo caminho | Lock leak | `BEGIN SEQUENCE / RECOVER` + unlock nos dois ramos |
 | `Return` entre lock e unlock | Lock leak | Reestruturar o fluxo |
-| Computacao longa dentro de `RecLock` | Contencao | Compute antes; lock+escrita+unlock rapido |
-| Multiplas tabelas bloqueadas em ordem inconsistente | Deadlock | Convencao de ordem de lock no projeto |
+| Computação longa dentro de `RecLock` | Contenção | Compute antes; lock+escrita+unlock rápido |
+| Múltiplas tabelas bloqueadas em ordem inconsistente | Deadlock | Convenção de ordem de lock no projeto |
 | Misturar `RecLock` e `TCSqlExec` na mesma tabela | Deadlock | Escolha um modelo por fluxo |
-| `RecLock` dentro de expressao SX7 | Deadlock cascateante | Mantenha triggers somente leitura |
-| `MsUnlockAll()` dentro de transacao | Quebra atomicidade do `BeginTran` | Use `MsUnlock()` direcionado por alias |
-| Leitura bloqueada por escritor longo (MSSQL) | Leitura espera o escritor | Encurte a transacao do escritor; nao fixe hints de lock especificos de banco (`WITH(NOLOCK)`): nao sao portaveis e o `%nolock%` nao esta documentado no TDN (a confirmar no TDS) |
-| `BeginTran` sem `EndTran` / `DisarmTransaction` em todos os caminhos | Transacao aberta — impacto em todo o DB | Envolva com recovery |
+| `RecLock` dentro de expressão SX7 | Deadlock cascateante | Mantenha triggers somente leitura |
+| `MsUnlockAll()` dentro de transação | Quebra atomicidade do `BeginTran` | Use `MsUnlock()` direcionado por alias |
+| Leitura bloqueada por escritor longo (MSSQL) | Leitura espera o escritor | Encurte a transação do escritor; não fixe hints de lock específicos de banco (`WITH(NOLOCK)`): não são portáveis e o `%nolock%` não está documentado no TDN (a confirmar no TDS) |
+| `BeginTran` sem `EndTran` / `DisarmTransaction` em todos os caminhos | Transação aberta — impacto em todo o DB | Envolva com recovery |
 
 ## Arquivos de Suporte
 
-| Arquivo | Conteudo |
+| Arquivo | Conteúdo |
 |---------|----------|
-| `skills/protheus-locks-deadlocks/reference.md` | Visao geral, APIs de lock, parametros de sistema, padroes de deadlock e checklist de diagnostico rapido |
-| `skills/protheus-locks-deadlocks/patterns-prevention.md` | Templates de codigo prontos para uso: single-record, multi-record transaction, SoftLock batch, LockByName e insert com GetSxeNum; checklist de refatoracao |
-| `skills/protheus-locks-deadlocks/diagnostics.md` | Arvore de decisao de diagnostico, uso de `TopMemoStatus`, queries SQL por banco (MSSQL / PostgreSQL / Oracle), configuracoes de DBAccess e checklist pos-incidente |
+| `skills/protheus-locks-deadlocks/reference.md` | Visão geral, APIs de lock, parâmetros de sistema, padrões de deadlock e checklist de diagnóstico rápido |
+| `skills/protheus-locks-deadlocks/patterns-prevention.md` | Templates de código prontos para uso: single-record, multi-record transaction, SoftLock batch, LockByName e insert com GetSxeNum; checklist de refatoração |
+| `skills/protheus-locks-deadlocks/diagnostics.md` | Árvore de decisão de diagnóstico, uso de `TopMemoStatus`, queries SQL por banco (MSSQL / PostgreSQL / Oracle), configurações de DBAccess e checklist pós-incidente |

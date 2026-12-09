@@ -1,37 +1,41 @@
 ---
 title: /explain
-description: Explica codigo ADVPL/TLPP em linguagem simples para desenvolvedores e consultores funcionais
+description: Explica código ADVPL/TLPP em linguagem simples para desenvolvedores e consultores funcionais
 ---
 
 # /advpl-specialist:explain
 
-Explica codigo ADVPL/TLPP em linguagem simples, adaptado ao nivel do publico.
+Explica código ADVPL/TLPP em linguagem simples, adaptado ao nível do público.
 
 ## Uso
+
+<Command tags={['somente leitura']}>
 
 ```bash
 /advpl-specialist:explain <target> [--level level]
 ```
 
-## Niveis
+</Command>
 
-| Nivel | Publico | Saida |
+## Níveis
+
+| Nível | Público | Saída |
 |-------|---------|-------|
-| `junior` | Dev iniciante | Explicacao detalhada, linha por linha, sem assumir conhecimento previo |
-| `senior` | Dev experiente | Resumo focado na logica de negocio e decisoes de design |
-| `funcional` | Consultor funcional | Explicacao sem termos tecnicos, foco no impacto no negocio |
+| `junior` | Dev iniciante | Explicação detalhada, linha por linha, sem assumir conhecimento prévio |
+| `senior` | Dev experiente | Resumo focado na lógica de negócio e decisões de design |
+| `funcional` | Consultor funcional | Explicação sem termos técnicos, foco no impacto no negócio |
 
-Se `--level` nao for fornecido, o padrao e `junior`.
+Se `--level` não for fornecido, o padrão é `junior`.
 
 ## Processo
 
-1. **Analisar argumentos** - Identificar arquivo/trecho alvo e nivel
-2. **Carregar referencia de explicacao** - Carregar referencia `code-explanation`
-3. **Ler codigo alvo** - Ler o arquivo ou interpretar o trecho
-4. **Carregar referencias de suporte** - Carregar `protheus-reference`, `protheus-business`, `embedded-sql` conforme necessario
-5. **Analisar codigo** - Identificar estrutura, funcoes, variaveis, operacoes de banco, regras de negocio
-6. **Gerar explicacao** - Seguir a estrutura apropriada ao nivel da referencia
-7. **Apresentar resultado** - Explicacao clara e estruturada no idioma do usuario
+1. **Analisar argumentos** - Identificar arquivo/trecho alvo e nível
+2. **Carregar referência de explicação** - Carregar referência `code-explanation`
+3. **Ler código alvo** - Ler o arquivo ou interpretar o trecho
+4. **Carregar referências de suporte** - Carregar `protheus-reference`, `protheus-business`, `embedded-sql` conforme necessário
+5. **Analisar código** - Identificar estrutura, funções, variáveis, operações de banco, regras de negócio
+6. **Gerar explicação** - Seguir a estrutura apropriada ao nível da referência
+7. **Apresentar resultado** - Explicação clara e estruturada no idioma do usuário
 
 ## Exemplos
 
@@ -49,9 +53,9 @@ Se `--level` nao for fornecido, o padrao e `junior`.
 /advpl-specialist:explain src/Utils.prw::fCalcDesconto
 ```
 
-## Saida
+## Saída
 
-Explicacao estruturada adaptada ao publico:
-- **Junior:** Objetivo, includes, variaveis, fluxo passo a passo, funcoes nativas utilizadas, tabelas, avisos
-- **Senior:** Objetivo, logica de negocio, tabelas, dependencias, riscos
-- **Funcional:** O que faz, quando executa, quais dados le/altera, regras de negocio, impacto no modulo
+Explicação estruturada adaptada ao público:
+- **Junior:** Objetivo, includes, variáveis, fluxo passo a passo, funções nativas utilizadas, tabelas, avisos
+- **Senior:** Objetivo, lógica de negócio, tabelas, dependências, riscos
+- **Funcional:** O que faz, quando executa, quais dados lê/altera, regras de negócio, impacto no módulo

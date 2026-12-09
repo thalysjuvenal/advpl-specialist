@@ -3,52 +3,52 @@ title: Outras IAs
 description: Como usar o advpl-specialist no GitHub Copilot, Cursor, Gemini CLI, Codex e outros agentes
 ---
 
-O `advpl-specialist` nasceu como plugin do Claude Code, mas todo o conhecimento tecnico (as 19 skills) e as instrucoes de repositorio sao portaveis para outros agentes de IA: GitHub Copilot, Cursor, Gemini CLI, Codex e mais de 70 agentes suportados pelo `skills.sh`.
+O `advpl-specialist` nasceu como plugin do Claude Code, mas todo o conhecimento técnico (as 19 skills) e as instruções de repositório são portáveis para outros agentes de IA: GitHub Copilot, Cursor, Gemini CLI, Codex e mais de 70 agentes suportados pelo `skills.sh`.
 
 ## Passo 1: Skills (qualquer agente)
 
-Instale as 19 skills no seu agente de preferencia com um unico comando:
+Instale as 19 skills no seu agente de preferência com um único comando:
 
 ```bash
 npx skills add thalysjuvenal/advpl-specialist
 ```
 
-Esse comando instala as skills em Copilot CLI, Codex, Cursor, Gemini CLI, OpenCode e 70+ agentes compativeis com o `skills.sh`.
+Esse comando instala as skills em Copilot CLI, Codex, Cursor, Gemini CLI, OpenCode e 70+ agentes compatíveis com o `skills.sh`.
 
-## Passo 2: Instrucoes de repositorio
+## Passo 2: Instruções de repositório
 
-Copie os arquivos de instrucoes para a raiz do seu repositorio Protheus:
+Copie os arquivos de instruções para a raiz do seu repositório Protheus:
 
 - `AGENTS.md`
 - `.github/copilot-instructions.md`
 - `CLAUDE.md`
 
-Esses arquivos concentram as convencoes ADVPL/TLPP, os padroes de nomenclatura e as regras de boas praticas que orientam o agente durante a geracao e revisao de codigo.
+Esses arquivos concentram as convenções ADVPL/TLPP, os padrões de nomenclatura e as regras de boas práticas que orientam o agente durante a geração e revisão de código.
 
 ## Passo 3: Comandos (opcional)
 
-Se quiser reproduzir os comandos do plugin (`/advpl-specialist:generate`, `/advpl-specialist:diagnose`, etc.) na sua plataforma, copie a pasta correspondente para o seu repositorio:
+Se quiser reproduzir os comandos do plugin (`/advpl-specialist:generate`, `/advpl-specialist:diagnose`, etc.) na sua plataforma, copie a pasta correspondente para o seu repositório:
 
-- `.github/prompts/` — GitHub Copilot (funciona no VS Code, Visual Studio e JetBrains; NAO funciona em github.com nem no coding agent)
+- `.github/prompts/` — GitHub Copilot (funciona no VS Code, Visual Studio e JetBrains; NÃO funciona em github.com nem no coding agent)
 - `.cursor/commands/` — Cursor
 - `.gemini/commands/` — Gemini CLI
 
 ### Nota Codex
 
-O Codex ja e coberto pelo `AGENTS.md` combinado com as skills instaladas via `npx skills add`. Os custom prompts do Codex estao deprecated; as skills passam a residir em `.agents/skills/` dentro do projeto.
+O Codex já é coberto pelo `AGENTS.md` combinado com as skills instaladas via `npx skills add`. Os custom prompts do Codex estão deprecated; as skills passam a residir em `.agents/skills/` dentro do projeto.
 
-### Nota de manutencao
+### Nota de manutenção
 
-Os comandos distribuidos em `.github/prompts/`, `.cursor/commands/` e `.gemini/commands/` sao gerados automaticamente a partir de `ai-commands/src/`, usando o compilador `scripts/build-ai-commands.mjs`. Nao edite essas saidas manualmente — qualquer ajuste deve ser feito na fonte e recompilado.
+Os comandos distribuídos em `.github/prompts/`, `.cursor/commands/` e `.gemini/commands/` são gerados automaticamente a partir de `ai-commands/src/`, usando o compilador `scripts/build-ai-commands.mjs`. Não edite essas saídas manualmente — qualquer ajuste deve ser feito na fonte e recompilado.
 
-## Verificacao do fonte sem hooks
+## Verificação do fonte sem hooks
 
-No Claude Code, os hooks do plugin rodam o lint a cada gravacao e convertem o encoding no fim do turno. As outras IAs nao tem hooks, entao as skills trazem scripts avulsos que o agente (ou voce) executa depois de gravar o fonte:
+No Claude Code, os hooks do plugin rodam o lint a cada gravação e convertem o encoding no fim do turno. As outras IAs não têm hooks, então as skills trazem scripts avulsos que o agente (ou você) executa depois de gravar o fonte:
 
 | Etapa | Script bash | Script PowerShell |
 |---|---|---|
 | Lint (regras ADV001 a ADV022) | `skills/advpl-code-review/scripts/advpl-lint.sh` | `skills/advpl-code-review/scripts/advpl-lint.ps1` |
-| Encoding (UTF-8 para Windows-1252), por ultimo | `skills/advpl-code-generation/scripts/convert-encoding.sh` | `skills/advpl-code-generation/scripts/convert-encoding.ps1` |
+| Encoding (UTF-8 para Windows-1252), por último | `skills/advpl-code-generation/scripts/convert-encoding.sh` | `skills/advpl-code-generation/scripts/convert-encoding.ps1` |
 
 ```bash
 # 1. Lint do arquivo inteiro; saida 1 significa erros a corrigir
@@ -70,13 +70,13 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File skills/advpl-code-review/scripts/a
 pwsh -NoProfile -ExecutionPolicy Bypass -File skills/advpl-code-generation/scripts/convert-encoding.ps1 .\src\FATA001.prw
 ```
 
-As skills `advpl-code-generation`, `advpl-refactoring`, `advpl-to-tlpp-migration`, `smartx-development` e `smartview-development` trazem a secao "After writing the source" com esse roteiro: rodar o lint, corrigir os erros ate zerar, avaliar os avisos, converter o encoding como ultimo passo, e nunca dizer que o codigo compilou, porque a compilacao e a validacao no TDS / extensao TOTVS do VS Code continuam pendentes. Falsos positivos podem ser suprimidos no `.advpl-specialist-ignore`. Detalhes das regras, das diretivas e do encoding em [Validacao](/docs/referencia/validacao).
+As skills `advpl-code-generation`, `advpl-refactoring`, `advpl-to-tlpp-migration`, `smartx-development` e `smartview-development` trazem a seção "After writing the source" com esse roteiro: rodar o lint, corrigir os erros até zerar, avaliar os avisos, converter o encoding como último passo, e nunca dizer que o código compilou, porque a compilação e a validação no TDS / extensão TOTVS do VS Code continuam pendentes. Falsos positivos podem ser suprimidos no `.advpl-specialist-ignore`. Detalhes das regras, das diretivas e do encoding em [Validação](/docs/referencia/validacao).
 
-O comando `/validate` tambem existe nas outras plataformas: ele e compilado a partir de `ai-commands/src/validate.md` e distribuido como `.github/prompts/validate.prompt.md`, `.cursor/commands/validate.md` e `.gemini/commands/validate.toml`. Ele roda o lint no arquivo inteiro e faz a passada semantica S1 a S6.
+O comando `/validate` também existe nas outras plataformas: ele é compilado a partir de `ai-commands/src/validate.md` e distribuído como `.github/prompts/validate.prompt.md`, `.cursor/commands/validate.md` e `.gemini/commands/validate.toml`. Ele roda o lint no arquivo inteiro e faz a passada semântica S1 a S6.
 
-## Proximos passos
+## Próximos passos
 
-- [Instalacao](/docs/instalacao) — Instalacao completa no Claude Code
-- [Comandos](/docs/comandos) — Lista completa de comandos disponiveis
-- [Validacao](/docs/referencia/validacao) — Regras do lint, ignore, encoding e Windows
-- [Skills](/docs/skills) — Detalhes das 19 bases de conhecimento internas
+- [Instalação](/docs/instalacao) — Instalação completa no Claude Code
+- [Comandos](/docs/comandos/generate) — Lista completa de comandos disponíveis
+- [Validação](/docs/referencia/validacao) — Regras do lint, ignore, encoding e Windows
+- [Skills](/docs/skills/advpl-code-generation) — Detalhes das 19 bases de conhecimento internas

@@ -1,70 +1,70 @@
 ---
 title: ADVPL to TLPP Migration
-description: Abordagem sistematica para converter codigo ADVPL procedural legado para TLPP moderno com programacao orientada a objetos
+description: Abordagem sistemática para converter código ADVPL procedural legado para TLPP moderno com programação orientada a objetos
 ---
 
 # ADVPL to TLPP Migration
 
-Abordagem sistematica para converter codigo ADVPL procedural legado para TLPP moderno com padroes de programacao orientada a objetos. Esta referencia guia o processo de migracao de arquivos `.prw` com User Functions e Static Functions para arquivos `.tlpp` com namespaces, classes e metodos -- preservando compatibilidade retroativa com chamadores existentes.
+Abordagem sistemática para converter código ADVPL procedural legado para TLPP moderno com padrões de programação orientada a objetos. Esta referência guia o processo de migração de arquivos `.prw` com User Functions e Static Functions para arquivos `.tlpp` com namespaces, classes e métodos -- preservando compatibilidade retroativa com chamadores existentes.
 
 ## Quando Usar
 
-- Converter funcoes ADVPL procedurais para classes TLPP
-- Refatorar User Functions em classes de servico orientadas a objeto
-- Substituir escopo de variaveis Private/Public por propriedades de classe
-- Modernizar multiplas diretivas `#include` para includes TLPP `.th` (`tlpp-core.th`, `tlpp-rest.th`, etc.), mantendo o `totvs.ch` onde o framework e usado, e adicionar declaracoes de `namespace` apropriadas
-- Migrar Static Functions para metodos privados de classe
-- Encapsular chamadas de funcoes legadas para compatibilidade retroativa durante migracao gradual
-- Qualquer conversao de arquivo `.prw` para `.tlpp`
+- Converter funções ADVPL procedurais para classes TLPP
+- Refatorar User Functions em classes de serviço orientadas a objeto
+- Substituir escopo de variáveis Private/Public por propriedades de classe
+- Modernizar múltiplas diretivas `#include` para includes TLPP `.th` (`tlpp-core.th`, `tlpp-rest.th`, etc.), mantendo o `totvs.ch` onde o framework é usado, e adicionar declarações de `namespace` apropriadas
+- Migrar Static Functions para métodos privados de classe
+- Encapsular chamadas de funções legadas para compatibilidade retroativa durante migração gradual
+- Qualquer conversão de arquivo `.prw` para `.tlpp`
 
-## Estrategia de Migracao
+## Estratégia de Migração
 
-1. **Analisar** o arquivo `.prw` de origem para entender todas as funcoes, variaveis e dependencias externas
-2. **Identificar** cada User Function e Static Function, seus parametros e estado compartilhado
-3. **Mapear** funcoes para uma estrutura de classe -- metodos, propriedades, parametros do construtor
-4. **Usuario aprova** o design de classe proposto antes da geracao de codigo
-5. **Gerar** o arquivo `.tlpp` com namespace adequado, definicao de classe e implementacoes de metodos
+1. **Analisar** o arquivo `.prw` de origem para entender todas as funções, variáveis e dependências externas
+2. **Identificar** cada User Function e Static Function, seus parâmetros e estado compartilhado
+3. **Mapear** funções para uma estrutura de classe -- métodos, propriedades, parâmetros do construtor
+4. **Usuário aprova** o design de classe proposto antes da geração de código
+5. **Gerar** o arquivo `.tlpp` com namespace adequado, definição de classe e implementações de métodos
 6. **Executar checklist** do `migration-checklist.md` para verificar completude
-7. **Entregar o relatorio de lacunas** (obrigatorio): tabela `Item | Situacao | Motivo | Acao` do `gap-report.md` com o que nao migrou (`migrado`, `nao migravel` ou `mantido no legado`), em versao preliminar ja no plano (inclusive com `--dry-run`) e final na entrega
-8. **Validar** no TDS / extensao TOTVS do VS Code que o codigo compila e todos os chamadores existentes ainda funcionam (nao ha compilador na CLI; a validacao fica pendente ate esse passo)
+7. **Entregar o relatório de lacunas** (obrigatório): tabela `Item | Situacao | Motivo | Acao` do `gap-report.md` com o que não migrou (`migrado`, `nao migravel` ou `mantido no legado`), em versão preliminar já no plano (inclusive com `--dry-run`) e final na entrega
+8. **Validar** no TDS / extensão TOTVS do VS Code que o código compila e todos os chamadores existentes ainda funcionam (não há compilador na CLI; a validação fica pendente até esse passo)
 
-Se existir um arquivo `.protheus-version` na raiz do projeto, o `/migrate` o respeita: compara a release declarada com o minimo exigido pelos recursos TLPP de destino (por exemplo, `namespace` e TLPP com MVC exigem `12.1.2410`, conforme `skills/protheus-reference/releases.md`) e avisa antes de prosseguir se a release for menor.
+Se existir um arquivo `.protheus-version` na raiz do projeto, o `/migrate` o respeita: compara a release declarada com o mínimo exigido pelos recursos TLPP de destino (por exemplo, `namespace` e TLPP com MVC exigem `12.1.2410`, conforme `skills/protheus-reference/releases.md`) e avisa antes de prosseguir se a release for menor.
 
-## Regras de Conversao Principais
+## Regras de Conversão Principais
 
 | Construto ADVPL | Equivalente TLPP | Notas |
 |-----------------|------------------|-------|
-| `#include "totvs.ch"` | `#include "tlpp-core.th"` e manter `#include "totvs.ch"` quando o codigo usa o framework (PARAMIXB, DEFAULT/FWDEFAULT, MsExecAuto, BeginSQL, MVC...) | O `tlpp-core.th` e recomendado, ainda que opcional em classes migradas de ADVPL (TDN, "Estrutura"); `protheus.ch` e obsoleto, sempre em minusculas. NAO adicionar `using namespace tlpp.core`, `tlpp.rest` ou `tlpp.log` -- usar os includes `.th` |
-| `User Function Name()` | `namespace custom.module.service; class NameService; method execute()` | Ponto de entrada principal se torna o metodo publico primario |
-| `Static Function Helper()` | `method helper() as private` | Funcoes internas se tornam metodos privados |
-| `Private cVar := "x"` | `data cVar as character` (propriedade de classe) | Variaveis Private se tornam declaracoes `data` de classe |
-| `Public nGlobal` | Remover -- passar via construtor/parametros | Variaveis Public devem ser eliminadas completamente |
-| `Local aArray := {}` | Inalterado dentro dos metodos | Variaveis locais permanecem como estao no corpo dos metodos |
+| `#include "totvs.ch"` | `#include "tlpp-core.th"` e manter `#include "totvs.ch"` quando o código usa o framework (PARAMIXB, DEFAULT/FWDEFAULT, MsExecAuto, BeginSQL, MVC...) | O `tlpp-core.th` é recomendado, ainda que opcional em classes migradas de ADVPL (TDN, "Estrutura"); `protheus.ch` é obsoleto, sempre em minúsculas. NÃO adicionar `using namespace tlpp.core`, `tlpp.rest` ou `tlpp.log` -- usar os includes `.th` |
+| `User Function Name()` | `namespace custom.module.service; class NameService; method execute()` | Ponto de entrada principal se torna o método público primário |
+| `Static Function Helper()` | `method helper() as private` | Funções internas se tornam métodos privados |
+| `Private cVar := "x"` | `data cVar as character` (propriedade de classe) | Variáveis Private se tornam declarações `data` de classe |
+| `Public nGlobal` | Remover -- passar via construtor/parâmetros | Variáveis Public devem ser eliminadas completamente |
+| `Local aArray := {}` | Inalterado dentro dos métodos | Variáveis locais permanecem como estão no corpo dos métodos |
 
-## Convencoes de Nomenclatura TLPP (Padrao Oficial TOTVS)
+## Convenções de Nomenclatura TLPP (Padrão Oficial TOTVS)
 
 ### Namespaces
 
-Todos os nomes devem ser em **minusculas**, separados por **pontos**, **sem underscores**.
+Todos os nomes devem ser em **minúsculas**, separados por **pontos**, **sem underscores**.
 
-**Para codigo de produto TOTVS:**
+**Para código de produto TOTVS:**
 ```
 totvs.protheus.<segmento>.<agrupador/servico>
 ```
 
-Segmentos disponiveis: agrobusiness, backoffice, construction, distribution, educational, financial, health, hospitality, legal, manufacturing, retail, services
+Segmentos disponíveis: agrobusiness, backoffice, construction, distribution, educational, financial, health, hospitality, legal, manufacturing, retail, services
 
 Exemplos:
 - `totvs.protheus.backoffice.customer`
 - `totvs.protheus.financial.payment.receive`
 - `totvs.protheus.manufacturing.material.balance`
 
-**Para customizacoes de cliente (mais comum em migracoes):**
+**Para customizações de cliente (mais comum em migrações):**
 ```
 custom.<agrupador>.<servico>
 ```
 
-Comeca com `custom.`, o restante e livre. Exemplos:
+Começa com `custom.`, o restante é livre. Exemplos:
 - `custom.cadastros.cliente`
 - `custom.relatorios.customizados`
 - `custom.faturamento.pedido`
@@ -73,21 +73,25 @@ Comeca com `custom.`, o restante e livre. Exemplos:
 
 **Para produto TOTVS:** `<segmento>.<agrupador/servico>.<funcionalidade>.tlpp`
 
-**Para customizacoes de cliente:** `custom.<agrupador>.<funcionalidade>.tlpp`
+**Para customizações de cliente:** `custom.<agrupador>.<funcionalidade>.tlpp`
 
-### Classes, Funcoes e Metodos
+### Classes, Funções e Métodos
 
-| Elemento | Convencao | Exemplo |
+| Elemento | Convenção | Exemplo |
 |----------|-----------|---------|
 | Classes | **PascalCase** | `ContactsController`, `PedidoService` |
-| Funcoes | **camelCase** | `contactsController()`, `calcTotal()` |
-| Metodos | **camelCase** | `validName()`, `processOrder()` |
+| Funções | **camelCase** | `contactsController()`, `calcTotal()` |
+| Métodos | **camelCase** | `validName()`, `processOrder()` |
 
 **Sem underscores** em nenhum identificador.
 
 ## Exemplo Antes/Depois
 
-### Antes (ADVPL Procedural) -- `CalcPed.prw`
+<BeforeAfter>
+
+<Tab value="Antes">
+
+ADVPL Procedural -- `CalcPed.prw`
 
 {/* advpl-lint: anti-exemplo */}
 ```c
@@ -144,7 +148,11 @@ Static Function fCalcTotal(cPedido)
 Return nSoma
 ```
 
-### Depois (TLPP Orientado a Objetos) -- `custom.faturamento.pedido.tlpp`
+</Tab>
+
+<Tab value="Depois">
+
+TLPP Orientado a Objetos -- `custom.faturamento.pedido.tlpp`
 
 ```c
 #include "tlpp-core.th"
@@ -206,6 +214,10 @@ method somaItens(cPedido as character) as numeric class PedidoService
 return nSoma
 ```
 
+</Tab>
+
+</BeforeAfter>
+
 ### Wrapper de Compatibilidade Retroativa -- `CalcPed.prw` (preservado)
 
 ```c
@@ -224,33 +236,33 @@ User Function CalcPed(cPedido)
 Return oService:calcTotal(cPedido)
 ```
 
-## Decisoes-Chave de Migracao
+## Decisões-Chave de Migração
 
-| Decisao | Diretriz |
+| Decisão | Diretriz |
 |---------|----------|
-| Uma classe por arquivo | Cada arquivo `.tlpp` deve conter uma unica classe com responsabilidade clara |
-| Namespace = convencao oficial TOTVS | Para customizacoes usar `custom.<agrupador>.<servico>`. Para produto TOTVS usar `totvs.protheus.<segmento>.<agrupador>`. Tudo minusculo, sem underscores, separado por pontos |
+| Uma classe por arquivo | Cada arquivo `.tlpp` deve conter uma única classe com responsabilidade clara |
+| Namespace = convenção oficial TOTVS | Para customizações usar `custom.<agrupador>.<servico>`. Para produto TOTVS usar `totvs.protheus.<segmento>.<agrupador>`. Tudo minúsculo, sem underscores, separado por pontos |
 | User Function preservada como wrapper | Manter a User Function original `.prw` como wrapper fino que delega para a nova classe |
-| Migracao gradual | Migrar um grupo de funcoes por vez; wrappers garantem que chamadores existentes nao quebrem |
-| Construtor para estado compartilhado | Valores que eram variaveis `Private`/`Public` compartilhadas entre funcoes devem ser passados pelo construtor ou definidos como propriedades de classe |
+| Migração gradual | Migrar um grupo de funções por vez; wrappers garantem que chamadores existentes não quebrem |
+| Construtor para estado compartilhado | Valores que eram variáveis `Private`/`Public` compartilhadas entre funções devem ser passados pelo construtor ou definidos como propriedades de classe |
 | Logging e erros | Usar `FWLogMsg()` (nunca `Conout()`) e `Try`/`Catch` em classes `.tlpp`; `Begin Sequence`/`Recover` fica para ADVPL `.prw` |
-| Relatorio de lacunas | Toda migracao termina com o relatorio de lacunas (`gap-report.md`): o que nao migrou, por que e o que o usuario deve fazer |
+| Relatório de lacunas | Toda migração termina com o relatório de lacunas (`gap-report.md`): o que não migrou, por que e o que o usuário deve fazer |
 
 ## Erros Comuns
 
-| Erro | Consequencia | Correcao |
+| Erro | Consequência | Correção |
 |------|-------------|----------|
-| Remover User Function sem wrapper | Quebra todos os chamadores externos (`u_FuncName`) | Sempre manter wrapper `.prw` durante migracao |
-| Usar variaveis `Private` dentro de metodos | Variaveis vazam para metodos chamados inesperadamente | Converter para propriedades `data` de classe ou variaveis `Local` |
-| Esquecer prefixo `::` para propriedades de classe | Referencia variavel local indefinida em vez de propriedade | Sempre usar `::propertyName` dentro de metodos |
-| Colocar multiplas classes em um arquivo `.tlpp` | Dificil manter, confusao de namespace | Uma classe por arquivo |
-| Nao preservar `GetArea()`/`RestArea()` | Estado do cursor de banco corrompido para chamadores | Sempre salvar e restaurar area em metodos que acessam DB |
-| Pular `xFilial()` apos migracao | Queries multi-filial retornam dados errados | Sempre usar `xFilial(cAlias)` em operacoes `DbSeek` |
-| Ignorar variaveis Static usadas entre funcoes | Estado compartilhado perdido quando funcoes viram metodos | Converter variaveis `Static` para propriedades `data` de classe |
+| Remover User Function sem wrapper | Quebra todos os chamadores externos (`u_FuncName`) | Sempre manter wrapper `.prw` durante migração |
+| Usar variáveis `Private` dentro de métodos | Variáveis vazam para métodos chamados inesperadamente | Converter para propriedades `data` de classe ou variáveis `Local` |
+| Esquecer prefixo `::` para propriedades de classe | Referencia variável local indefinida em vez de propriedade | Sempre usar `::propertyName` dentro de métodos |
+| Colocar múltiplas classes em um arquivo `.tlpp` | Difícil manter, confusão de namespace | Uma classe por arquivo |
+| Não preservar `GetArea()`/`RestArea()` | Estado do cursor de banco corrompido para chamadores | Sempre salvar e restaurar área em métodos que acessam DB |
+| Pular `xFilial()` após migração | Queries multi-filial retornam dados errados | Sempre usar `xFilial(cAlias)` em operações `DbSeek` |
+| Ignorar variáveis Static usadas entre funções | Estado compartilhado perdido quando funções viram métodos | Converter variáveis `Static` para propriedades `data` de classe |
 
 ## Arquivos de Suporte
 
-Esta referencia inclui os seguintes arquivos de referencia:
+Esta referência inclui os seguintes arquivos de referência:
 
 - **migration-rules.md** - Mapeamento completo de todos os construtos ADVPL para equivalentes TLPP
-- **migration-checklist.md** - Checklist passo a passo para executar e validar uma migracao
+- **migration-checklist.md** - Checklist passo a passo para executar e validar uma migração

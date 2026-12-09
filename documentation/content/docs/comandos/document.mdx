@@ -1,42 +1,46 @@
 ---
 title: /document
-description: Gera documentacao tecnica a partir de codigo-fonte ADVPL/TLPP - cabecalhos Protheus.doc, docs de rotinas, docs de APIs
+description: Gera documentação técnica a partir de código-fonte ADVPL/TLPP - cabeçalhos Protheus.doc, docs de rotinas, docs de APIs
 ---
 
 # /advpl-specialist:document
 
-Gera documentacao tecnica a partir de codigo-fonte ADVPL/TLPP existente.
+Gera documentação técnica a partir de código-fonte ADVPL/TLPP existente.
 
 ## Uso
+
+<Command tags={['agente: doc-generator']}>
 
 ```bash
 /advpl-specialist:document <target> [options]
 ```
 
-## Opcoes
+</Command>
 
-| Flag | Descricao | Padrao |
+## Opções
+
+| Flag | Descrição | Padrão |
 |------|-----------|--------|
-| `--type` | Tipo de documentacao: `header`, `full`, `api` | `full` |
-| `--output` | Caminho do arquivo de saida para a documentacao | Exibir no chat |
+| `--type` | Tipo de documentação: `header`, `full`, `api` | `full` |
+| `--output` | Caminho do arquivo de saída para a documentação | Exibir no chat |
 
-## Tipos de Documentacao
+## Tipos de Documentação
 
 | Tipo | O que gera |
 |------|------------|
-| `header` | Bloco de comentario Protheus.doc (pode ser inserido no fonte) |
-| `full` | Documentacao completa da rotina: objetivo, tabelas, MV_*, pontos de entrada, fluxo, dependencias |
-| `api` | Documentacao de API REST: endpoint, parametros, request/response, autenticacao |
+| `header` | Bloco de comentário Protheus.doc (pode ser inserido no fonte) |
+| `full` | Documentação completa da rotina: objetivo, tabelas, MV_*, pontos de entrada, fluxo, dependências |
+| `api` | Documentação de API REST: endpoint, parâmetros, request/response, autenticação |
 
 ## Processo
 
-1. **Analisar argumentos** - Identificar arquivo alvo e opcoes
-2. **Carregar referencia de documentacao** - Carregar referencia `documentation-patterns`
+1. **Analisar argumentos** - Identificar arquivo alvo e opções
+2. **Carregar referência de documentação** - Carregar referência `documentation-patterns`
 3. **Delegar ao agente doc-generator** - Passar alvo e tipo
-4. **Analisar codigo** - Ler fonte, detectar tabelas, parametros, funcoes, dependencias
-5. **Enriquecer** - Cruzar referencia com referencias protheus-reference e protheus-business
-6. **Gerar** - Aplicar o template correto com os dados extraidos
-7. **Entregar** - Exibir ou salvar no arquivo de saida
+4. **Analisar código** - Ler fonte, detectar tabelas, parâmetros, funções, dependências
+5. **Enriquecer** - Cruzar referência com referências protheus-reference e protheus-business
+6. **Gerar** - Aplicar o template correto com os dados extraídos
+7. **Entregar** - Exibir ou salvar no arquivo de saída
 
 ## Exemplos
 
@@ -57,8 +61,8 @@ Gera documentacao tecnica a partir de codigo-fonte ADVPL/TLPP existente.
 /advpl-specialist:document src/
 ```
 
-## Saida
+## Saída
 
-- **header:** Bloco de comentario Protheus.doc pronto para inserir
-- **full:** Documento Markdown com objetivo, tabelas, MV_*, pontos de entrada, fluxo, dependencias, historico
-- **api:** Documento Markdown com endpoint, metodo HTTP, parametros, exemplos de request/response, autenticacao
+- **header:** Bloco de comentário Protheus.doc pronto para inserir
+- **full:** Documento Markdown com objetivo, tabelas, MV_*, pontos de entrada, fluxo, dependências, histórico
+- **api:** Documento Markdown com endpoint, método HTTP, parâmetros, exemplos de request/response, autenticação

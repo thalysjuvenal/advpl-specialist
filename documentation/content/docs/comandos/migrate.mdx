@@ -1,61 +1,65 @@
 ---
 title: /migrate
-description: Migra codigo ADVPL procedural para codigo TLPP orientado a objetos com classes, namespaces e padroes modernos
+description: Migra código ADVPL procedural para código TLPP orientado a objetos com classes, namespaces e padrões modernos
 ---
 
 # /advpl-specialist:migrate
 
-Converte codigo ADVPL procedural para TLPP com padroes orientados a objetos.
+Converte código ADVPL procedural para TLPP com padrões orientados a objetos.
 
 ## Uso
+
+<Command tags={['agente: migrator']}>
 
 ```bash
 /advpl-specialist:migrate <file.prw> [options]
 ```
 
-## Opcoes
+</Command>
 
-| Flag | Descricao | Padrao |
+## Opções
+
+| Flag | Descrição | Padrão |
 |------|-----------|--------|
-| `--output` | Caminho do arquivo .tlpp de saida | Mesmo nome com extensao .tlpp |
-| `--dry-run` | Mostrar plano de migracao sem gerar arquivos | false |
+| `--output` | Caminho do arquivo .tlpp de saída | Mesmo nome com extensão .tlpp |
+| `--dry-run` | Mostrar plano de migração sem gerar arquivos | false |
 | `--keep-original` | Manter o arquivo .prw original | true |
 | `--wrapper` | Gerar wrapper de compatibilidade retroativa | true |
-| `--namespace` | Sobrescrever namespace | Auto-detectado a partir do modulo |
+| `--namespace` | Sobrescrever namespace | Auto-detectado a partir do módulo |
 
 ## Processo
 
-**OBRIGATORIO: Sempre entra em modo de planejamento antes de migrar codigo. Nunca pula o planejamento.**
+**OBRIGATÓRIO: Sempre entra em modo de planejamento antes de migrar código. Nunca pula o planejamento.**
 
-### Fase de Analise
+### Fase de Análise
 1. **Ler arquivo-fonte** - Ler o arquivo .prw completamente
-2. **Analisar estrutura** - Identificar funcoes, dependencias, variaveis compartilhadas
-3. **Buscar chamadores** - Pesquisar na base de codigo por referencias `u_NomeFuncao`
+2. **Analisar estrutura** - Identificar funções, dependências, variáveis compartilhadas
+3. **Buscar chamadores** - Pesquisar na base de código por referências `u_NomeFuncao`
 
-### Fase de Planejamento (OBRIGATORIA)
-- **Release declarada**: se existir `.protheus-version` na raiz do projeto, o plugin compara a release com o minimo de TLPP com MVC e TLPP com `namespace` (12.1.2410, em `skills/protheus-reference/releases.md`). Se for menor, avisa, dizendo que a fonte desse minimo no TDN ainda esta "a confirmar", e propoe a alternativa (ex.: manter `.prw` e aplicar so as limpezas seguras). Arquivo malformado e ignorado com aviso; sem o arquivo, o plugin segue e sugere cria-lo.
-4. **Carregar referencia** - Carregar referencia `advpl-to-tlpp-migration` para regras e checklist
-5. **Entrar em modo de planejamento** - Usar `EnterPlanMode` para criar um plano estruturado de migracao
-6. **Projetar estrutura de classes** - Mapear funcoes para classes e metodos
-7. **Apresentar plano** - Mostrar ao usuario um plano detalhado de migracao incluindo:
-   - Analise do arquivo-fonte (funcoes encontradas, dependencias, variaveis compartilhadas)
-   - Chamadores externos que serao impactados
-   - Estrutura da classe alvo (nome da classe, namespace, propriedades, metodos)
-   - Mapeamento: qual funcao se torna qual metodo (publico/privado)
-   - Variaveis Private/Public a converter para propriedades de classe
-   - Includes: o `.tlpp` usa `#include "tlpp-core.th"` e tambem `#include "totvs.ch"` quando usa recursos do framework (PARAMIXB, DEFAULT/FWDEFAULT, MsExecAuto, BeginSQL, MVC...); o wrapper `.prw` mantem `#include "totvs.ch"`; sempre em minusculas
-   - Se um wrapper de compatibilidade retroativa e necessario
+### Fase de Planejamento (OBRIGATÓRIA)
+- **Release declarada**: se existir `.protheus-version` na raiz do projeto, o plugin compara a release com o mínimo de TLPP com MVC e TLPP com `namespace` (12.1.2410, em `skills/protheus-reference/releases.md`). Se for menor, avisa, dizendo que a fonte desse mínimo no TDN ainda está "a confirmar", e propõe a alternativa (ex.: manter `.prw` e aplicar só as limpezas seguras). Arquivo malformado é ignorado com aviso; sem o arquivo, o plugin segue e sugere criá-lo.
+4. **Carregar referência** - Carregar referência `advpl-to-tlpp-migration` para regras e checklist
+5. **Entrar em modo de planejamento** - Usar `EnterPlanMode` para criar um plano estruturado de migração
+6. **Projetar estrutura de classes** - Mapear funções para classes e métodos
+7. **Apresentar plano** - Mostrar ao usuário um plano detalhado de migração incluindo:
+   - Análise do arquivo-fonte (funções encontradas, dependências, variáveis compartilhadas)
+   - Chamadores externos que serão impactados
+   - Estrutura da classe alvo (nome da classe, namespace, propriedades, métodos)
+   - Mapeamento: qual função se torna qual método (público/privado)
+   - Variáveis Private/Public a converter para propriedades de classe
+   - Includes: o `.tlpp` usa `#include "tlpp-core.th"` e também `#include "totvs.ch"` quando usa recursos do framework (PARAMIXB, DEFAULT/FWDEFAULT, MsExecAuto, BeginSQL, MVC...); o wrapper `.prw` mantém `#include "totvs.ch"`; sempre em minúsculas
+   - Se um wrapper de compatibilidade retroativa é necessário
    - Quaisquer riscos ou breaking changes
-   - Relatorio de lacunas preliminar: itens ja visiveis no fonte que nao serao migrados, no formato de `skills/advpl-to-tlpp-migration/gap-report.md`
-8. **Aguardar aprovacao** - O usuario deve aprovar o plano antes de qualquer codigo ser escrito. Se o usuario solicitar alteracoes, revisar o plano.
-9. **Se --dry-run** - Parar aqui apos mostrar o plano
-10. **Sair do modo de planejamento** - Usar `ExitPlanMode` apos aprovacao
+   - Relatório de lacunas preliminar: itens já visíveis no fonte que não serão migrados, no formato de `skills/advpl-to-tlpp-migration/gap-report.md`
+8. **Aguardar aprovação** - O usuário deve aprovar o plano antes de qualquer código ser escrito. Se o usuário solicitar alterações, revisar o plano.
+9. **Se --dry-run** - Parar aqui após mostrar o plano
+10. **Sair do modo de planejamento** - Usar `ExitPlanMode` após aprovação
 
-### Fase de Implementacao (somente apos aprovacao)
-11. **Executar migracao** - Gerar arquivo(s) .tlpp seguindo o plano aprovado e referencia `advpl-to-tlpp-migration`
+### Fase de Implementação (somente após aprovação)
+11. **Executar migração** - Gerar arquivo(s) .tlpp seguindo o plano aprovado e referência `advpl-to-tlpp-migration`
 12. **Gerar wrapper** - Criar wrapper .prw de compatibilidade retroativa se --wrapper
 13. **Executar checklist** - Validar contra migration-checklist.md
-14. **Relatar** - Mostrar resumo das alteracoes, seguido do relatorio de lacunas final (obrigatorio): a tabela `Item | Status | Motivo | Acao` de `gap-report.md`, preenchida apos o checklist (status migrado, nao migravel ou mantido no legado)
+14. **Relatar** - Mostrar resumo das alterações, seguido do relatório de lacunas final (obrigatório): a tabela `Item | Status | Motivo | Acao` de `gap-report.md`, preenchida após o checklist (status migrado, não migrável ou mantido no legado)
 
 ## Exemplos
 
@@ -73,14 +77,14 @@ Converte codigo ADVPL procedural para TLPP com padroes orientados a objetos.
 /advpl-specialist:migrate src/FATA001.prw --wrapper false
 ```
 
-## Saida
+## Saída
 
-- Arquivo `.tlpp` com codigo migrado baseado em classes
+- Arquivo `.tlpp` com código migrado baseado em classes
 - Wrapper `.prw` opcional para compatibilidade retroativa
-- Resumo da migracao com o que mudou e por que
-- Relatorio de lacunas (obrigatorio, tambem em `--dry-run` na versao preliminar): o que nao foi migrado
+- Resumo da migração com o que mudou e por que
+- Relatório de lacunas (obrigatório, também em `--dry-run` na versão preliminar): o que não foi migrado
 
-## Notas de migracao
+## Notas de migração
 
-- Tratamento de erros: em `.tlpp`, prefira `Try`/`Catch`/`EndTry` (`Begin Sequence` continua valido); `ErrorBlock` e preservado; o wrapper `.prw` usa `Begin Sequence`/`Recover`.
-- Includes em minusculas; `protheus.ch` e obsoleto.
+- Tratamento de erros: em `.tlpp`, prefira `Try`/`Catch`/`EndTry` (`Begin Sequence` continua válido); `ErrorBlock` é preservado; o wrapper `.prw` usa `Begin Sequence`/`Recover`.
+- Includes em minúsculas; `protheus.ch` é obsoleto.

@@ -1,32 +1,32 @@
 ---
 title: Smart X Development
-description: "Desenvolvimento Smart X - telas web modernas geradas automaticamente a partir de metadados: modelo, interface, launcher, conversao de browse e migracao de legado"
+description: "Desenvolvimento Smart X - telas web modernas geradas automaticamente a partir de metadados: modelo, interface, launcher, conversão de browse e migração de legado"
 ---
 
 # Smart X Development
 
-Smart X e um framework TOTVS que gera telas com interface web moderna automaticamente a partir de metadados. O desenvolvedor descreve a estrutura de dados, as regras de negocio e o layout, e o framework gera e renderiza a interface (PO-UI), eliminando a necessidade de construir componentes visuais manualmente.
+Smart X é um framework TOTVS que gera telas com interface web moderna automaticamente a partir de metadados. O desenvolvedor descreve a estrutura de dados, as regras de negócio e o layout, e o framework gera e renderiza a interface (PO-UI), eliminando a necessidade de construir componentes visuais manualmente.
 
-> O comando `/advpl-specialist:smartx` gera e migra rotinas Smart X seguindo os padroes desta skill automaticamente. Se existir um arquivo `.protheus-version` na raiz do projeto, o comando o le e avisa quando a release declarada esta abaixo do minimo do recurso: 12.1.2510 para rotinas nativas (modelo, interface, launcher) e 12.1.2610 para conversao de browse legado e o campo "Valid Smart X" (minimos em `skills/protheus-reference/releases.md`).
+> O comando `/advpl-specialist:smartx` gera e migra rotinas Smart X seguindo os padrões desta skill automaticamente. Se existir um arquivo `.protheus-version` na raiz do projeto, o comando o lê e avisa quando a release declarada está abaixo do mínimo do recurso: 12.1.2510 para rotinas nativas (modelo, interface, launcher) e 12.1.2610 para conversão de browse legado e o campo "Valid Smart X" (mínimos em `skills/protheus-reference/releases.md`).
 
 ## Arquitetura (Objeto, Modelo, Interface e Launcher)
 
-Toda rotina Smart X e composta por tres artefatos, mais o launcher que a registra no menu. O fluxo e sempre Objeto -> Modelo -> Interface -> Launcher: o Launcher referencia a Interface pelo namespace; a Interface referencia o Modelo via `setModelId()`; o Modelo cria Objetos via `ObjectFromMetadata()` (ou `BuildFromCode()`) a partir do alias da tabela.
+Toda rotina Smart X é composta por três artefatos, mais o launcher que a registra no menu. O fluxo é sempre Objeto -> Modelo -> Interface -> Launcher: o Launcher referencia a Interface pelo namespace; a Interface referencia o Modelo via `setModelId()`; o Modelo cria Objetos via `ObjectFromMetadata()` (ou `BuildFromCode()`) a partir do alias da tabela.
 
-| Artefato | O que e | Arquivo tipico |
+| Artefato | O que é | Arquivo típico |
 |---|---|---|
-| Objeto | Contrato JSON representando uma tabela, gerado via `ObjectFromMetadata()` (dicionario) ou `BuildFromCode()` (declarado em codigo) | gerado em runtime pelo framework |
-| Modelo | Classe TLPP com atributos, relacionamentos entre tabelas e regras de negocio | `namespace.model.tlpp` |
-| Interface | Classe TLPP que define o contrato de UI (browse, formularios de inclusao/edicao/visualizacao) | `namespace.interface.tlpp` |
-| Launcher | Funcao ADVPL/TLPP registrada no menu que instancia `totvs.framework.application.smartx.launcher()` e abre a rotina apontando para a Interface | funcao de menu (ex.: `FINA050SM()`) |
+| Objeto | Contrato JSON representando uma tabela, gerado via `ObjectFromMetadata()` (dicionário) ou `BuildFromCode()` (declarado em código) | gerado em runtime pelo framework |
+| Modelo | Classe TLPP com atributos, relacionamentos entre tabelas e regras de negócio | `namespace.model.tlpp` |
+| Interface | Classe TLPP que define o contrato de UI (browse, formulários de inclusão/edição/visualização) | `namespace.interface.tlpp` |
+| Launcher | Função ADVPL/TLPP registrada no menu que instancia `totvs.framework.application.smartx.launcher()` e abre a rotina apontando para a Interface | função de menu (ex.: `FINA050SM()`) |
 
-Os tres artefatos usam includes proprios (`fw-tlpp-core.th`, `totvs.ch`, `totvs.framework.structure.model.th` no Modelo, `totvs.framework.structure.interface.th` na Interface). O Modelo leva a annotation `@totvsFrameworkStructureModel(...)` e estende `totvs.framework.structure.model.data`; a Interface leva `@totvsFrameworkStructureInterface(...)`.
+Os três artefatos usam includes próprios (`fw-tlpp-core.th`, `totvs.ch`, `totvs.framework.structure.model.th` no Modelo, `totvs.framework.structure.interface.th` na Interface). O Modelo leva a annotation `@totvsFrameworkStructureModel(...)` e estende `totvs.framework.structure.model.data`; a Interface leva `@totvsFrameworkStructureInterface(...)`.
 
-> Sobre os includes: o `totvs.ch` inclui o `protheus.ch`; o TDN ainda grafa `protheus.ch` nos exemplos de Smart X. O TDN tambem grafa `Interface.th` (maiusculo); aqui o include vai em minusculas e a diferenciacao de caixa na compilacao em Linux esta a confirmar no TDS.
+> Sobre os includes: o `totvs.ch` inclui o `protheus.ch`; o TDN ainda grafa `protheus.ch` nos exemplos de Smart X. O TDN também grafa `Interface.th` (maiúsculo); aqui o include vai em minúsculas e a diferenciação de caixa na compilação em Linux está a confirmar no TDS.
 
-## Exemplo Minimo
+## Exemplo Mínimo
 
-Modelo (`model.tlpp`) — cria o objeto principal a partir do dicionario de dados:
+Modelo (`model.tlpp`) — cria o objeto principal a partir do dicionário de dados:
 
 ```c
 #include 'fw-tlpp-core.th'
@@ -73,7 +73,7 @@ method setInterface() class Interface
 return
 ```
 
-Launcher (funcao de menu):
+Launcher (função de menu):
 
 ```c
 function FINA050SM()
@@ -84,11 +84,11 @@ function FINA050SM()
 Return
 ```
 
-## Conversao de Browse (rotina MVC existente)
+## Conversão de Browse (rotina MVC existente)
 
-E possivel modernizar apenas a listagem (grid) de uma rotina MVC classica sem reescrever Modelo/Interface, usando `SetSmartX()` (funcao global, dentro da mesma funcao que chama `mBrowse`) ou `FWMBrowse():setSmartX()`. Sempre condicione a ativacao a `hasSmartX()` — ambientes que nao atendem aos pre-requisitos devem continuar no browse classico.
+É possível modernizar apenas a listagem (grid) de uma rotina MVC clássica sem reescrever Modelo/Interface, usando `SetSmartX()` (função global, dentro da mesma função que chama `mBrowse`) ou `FWMBrowse():setSmartX()`. Sempre condicione a ativação a `hasSmartX()` — ambientes que não atendem aos pré-requisitos devem continuar no browse clássico.
 
-**Pre-requisitos:** Release 12.1.2610 ou superior em ambientes produtivos; RPO D-1 em desenvolvimento interno; include `fwmbrowse.ch` atualizado para `hasSmartX()`.
+**Pré-requisitos:** Release 12.1.2610 ou superior em ambientes produtivos; RPO D-1 em desenvolvimento interno; include `fwmbrowse.ch` atualizado para `hasSmartX()`.
 
 ```c
 Function MEUFONTMVC()
@@ -103,51 +103,51 @@ Function MEUFONTMVC()
 Return Nil
 ```
 
-Avisos: `DbSetFilter` na workarea e ignorado no browse convertido; personalizacoes visuais (cor/fonte, papel de trabalho) nao sao aplicadas; use `oBrowse:isSmartX()` para confirmar se a rotina esta em modo Smart X apos a ativacao. No MenuDef, apenas a primeira operacao de inclusao vira `pageAction` automaticamente — use o comando `PAGEACTION` do `ADD OPTION` para forcar outras acoes.
+Avisos: `DbSetFilter` na workarea é ignorado no browse convertido; personalizações visuais (cor/fonte, papel de trabalho) não são aplicadas; use `oBrowse:isSmartX()` para confirmar se a rotina está em modo Smart X após a ativação. No MenuDef, apenas a primeira operação de inclusão vira `pageAction` automaticamente — use o comando `PAGEACTION` do `ADD OPTION` para forçar outras ações.
 
 ## Pontos de Entrada do Smart X
 
-O Smart X implementa PEs disparados nas operacoes de inclusao, alteracao e delecao, manipulando o objeto de dados TLPP (nunca componentes visuais).
+O Smart X implementa PEs disparados nas operações de inclusão, alteração e deleção, manipulando o objeto de dados TLPP (nunca componentes visuais).
 
 | PE | Momento | Pode abortar? |
 |---|---|---|
-| `formPre` | Carregamento do formulario (create/update); permite desabilitar entidades/campos | Nao (retorno e array) |
-| `formPos` | Confirmacao do formulario, antes da transacao | Sim |
-| `beforeCommit` | Antes da persistencia, fora da transacao | Nao |
-| `beforeCommitInTransaction` | Antes da persistencia, dentro da transacao | Sim |
-| `afterCommitInTransaction` | Apos a persistencia, dentro da transacao | Sim |
-| `afterCommit` | Apos a persistencia, fora da transacao | Nao |
+| `formPre` | Carregamento do formulário (create/update); permite desabilitar entidades/campos | Não (retorno e array) |
+| `formPos` | Confirmação do formulário, antes da transação | Sim |
+| `beforeCommit` | Antes da persistência, fora da transação | Não |
+| `beforeCommitInTransaction` | Antes da persistência, dentro da transação | Sim |
+| `afterCommitInTransaction` | Após a persistência, dentro da transação | Sim |
+| `afterCommit` | Após a persistência, fora da transação | Não |
 
-O namespace do PE segue o namespace do Modelo, substituindo o prefixo por `custom.entrypoint` — por exemplo, `totvs.protheus.faturamento.model` vira `custom.entrypoint.protheus.faturamento.model`. Cada PE e uma User Function nomeada exatamente como o PE.
+O namespace do PE segue o namespace do Modelo, substituindo o prefixo por `custom.entrypoint` — por exemplo, `totvs.protheus.faturamento.model` vira `custom.entrypoint.protheus.faturamento.model`. Cada PE é uma User Function nomeada exatamente como o PE.
 
-## Migracao de Legado
+## Migração de Legado
 
-A migracao para Smart X e uma mudanca de paradigma **Stateful -> Stateless**: o frontend roda em thread apartada, consumindo apenas JSON via API, sem cursor ativo entre requisicoes. Isso afeta variaveis `Private`/`Static`, workarea e alias de tabela temporaria (nao suportado).
+A migração para Smart X é uma mudança de paradigma **Stateful -> Stateless**: o frontend roda em thread apartada, consumindo apenas JSON via API, sem cursor ativo entre requisições. Isso afeta variáveis `Private`/`Static`, workarea e alias de tabela temporária (não suportado).
 
-Ha dois caminhos: **A — incremental** (apenas o browse via `setSmartX()`, preservando ModelDef/ViewDef/MenuDef) e **B — reescrita completa** (novo Modelo + Interface + Launcher nativos, mantendo o fonte legado para compatibilidade com ExecAuto/Rotina Automatica).
+Há dois caminhos: **A — incremental** (apenas o browse via `setSmartX()`, preservando ModelDef/ViewDef/MenuDef) e **B — reescrita completa** (novo Modelo + Interface + Launcher nativos, mantendo o fonte legado para compatibilidade com ExecAuto/Rotina Automática).
 
-Recursos que **nao migram** na Release 2610: `AxCadastro`, Tree (`FWTree`/`TreeModel`), Papel de Trabalho (SIGACFG), `MarkBrowse` em grid interno, `aHeader`/`aCols`, tabelas temporarias, `X3_WHEN`, `ViewDef` manual (`CreateHorizontalBox`/`CreateVerticalBox`), `AddOtherObject`, array `aFixe` e Painel Mestre/Detalhe na mesma tela.
+Recursos que **não migram** na Release 2610: `AxCadastro`, Tree (`FWTree`/`TreeModel`), Papel de Trabalho (SIGACFG), `MarkBrowse` em grid interno, `aHeader`/`aCols`, tabelas temporárias, `X3_WHEN`, `ViewDef` manual (`CreateHorizontalBox`/`CreateVerticalBox`), `AddOtherObject`, array `aFixe` e Painel Mestre/Detalhe na mesma tela.
 
-### Relatorio de lacunas (obrigatorio)
+### Relatório de lacunas (obrigatório)
 
-Toda migracao para Smart X e entregue com o relatorio de lacunas no formato do `gap-report.md` da skill `advpl-to-tlpp-migration`: tabela `Item | Situacao | Motivo | Acao`, com situacao `migrado`, `nao migravel` ou `mantido no legado`, uma linha por ocorrencia. Ele cobre o checklist geral (`VerifyAccess`, `SuperGetMV`/`MV_`, `FwAliasInDic`, `cPaisLoc`, pontos de entrada, `ExistBlock`, gatilhos SX7, filtros, legendas, permissoes), os recursos que nao migram e, no Caminho B, o `ModelDef`/`ViewDef`/`MenuDef` e o handler de ExecAuto preservados como `mantido no legado`. Sem o relatorio, a migracao nao esta concluida. O Passo 9 de `patterns-migration.md` detalha o formato.
+Toda migração para Smart X é entregue com o relatório de lacunas no formato do `gap-report.md` da skill `advpl-to-tlpp-migration`: tabela `Item | Situacao | Motivo | Acao`, com situação `migrado`, `nao migravel` ou `mantido no legado`, uma linha por ocorrência. Ele cobre o checklist geral (`VerifyAccess`, `SuperGetMV`/`MV_`, `FwAliasInDic`, `cPaisLoc`, pontos de entrada, `ExistBlock`, gatilhos SX7, filtros, legendas, permissões), os recursos que não migram e, no Caminho B, o `ModelDef`/`ViewDef`/`MenuDef` e o handler de ExecAuto preservados como `mantido no legado`. Sem o relatório, a migração não está concluída. O Passo 9 de `patterns-migration.md` detalha o formato.
 
 ## Troubleshooting
 
-- Para gerar os contratos JSON de uma rotina e investigar inconsistencias: RPO D-1, `FWTRACELOG=1` na secao do ambiente do `appserver.ini`, acessar a rotina — os arquivos sao gravados na pasta `smartx` do `rootPath`.
-- Validacao de campo com `Valid` do dicionario que dependia de contexto visual classico nao roda automaticamente no Smart X — use o campo **X3_VLDSMX** para apontar a validacao compativel (`serverValidate`).
-- Use `hasSmartX()` antes de qualquer ativacao e `oBrowse:isSmartX()`/`totvs.framework.smartx.context.amIIn()` para diagnosticar se o contexto de execucao e Smart X ou MVC classico.
+- Para gerar os contratos JSON de uma rotina e investigar inconsistências: RPO D-1, `FWTRACELOG=1` na seção do ambiente do `appserver.ini`, acessar a rotina — os arquivos são gravados na pasta `smartx` do `rootPath`.
+- Validação de campo com `Valid` do dicionário que dependia de contexto visual clássico não roda automaticamente no Smart X — use o campo **X3_VLDSMX** para apontar a validação compatível (`serverValidate`).
+- Use `hasSmartX()` antes de qualquer ativação e `oBrowse:isSmartX()`/`totvs.framework.smartx.context.amIIn()` para diagnosticar se o contexto de execução é Smart X ou MVC clássico.
 
 ## Arquivos de Suporte
 
-Esta skill inclui os seguintes arquivos de referencia:
+Esta skill inclui os seguintes arquivos de referência:
 
-| Arquivo | Conteudo |
+| Arquivo | Conteúdo |
 |---|---|
-| `reference.md` | Conceito, arquitetura Objeto/Modelo/Interface/Launcher, exemplo minimo completo |
-| `patterns-model.md` | Padroes de construcao do Modelo (objeto principal, relacionamentos 1:1 e 1:N) |
-| `patterns-interface.md` | Padroes de construcao da Interface (DataView, DataNew/Edit/Detail, eventos, legendas) |
-| `patterns-launcher-browse.md` | Launcher nativo e conversao incremental de browse (`SetSmartX`/`hasSmartX`) |
-| `patterns-advpl-integration.md` | Chamada de funcoes ADVPL a partir da interface e Pontos de Entrada do Smart X |
-| `patterns-migration.md` | Migracao de rotinas legadas (MBrowse/AxCadastro/MVC) para Smart X |
-| `troubleshooting.md` | Erros comuns, mudancas de comportamento e validacao de ambiente |
+| `reference.md` | Conceito, arquitetura Objeto/Modelo/Interface/Launcher, exemplo mínimo completo |
+| `patterns-model.md` | Padrões de construção do Modelo (objeto principal, relacionamentos 1:1 e 1:N) |
+| `patterns-interface.md` | Padrões de construção da Interface (DataView, DataNew/Edit/Detail, eventos, legendas) |
+| `patterns-launcher-browse.md` | Launcher nativo e conversão incremental de browse (`SetSmartX`/`hasSmartX`) |
+| `patterns-advpl-integration.md` | Chamada de funções ADVPL a partir da interface e Pontos de Entrada do Smart X |
+| `patterns-migration.md` | Migração de rotinas legadas (MBrowse/AxCadastro/MVC) para Smart X |
+| `troubleshooting.md` | Erros comuns, mudanças de comportamento e validação de ambiente |

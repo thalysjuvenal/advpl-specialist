@@ -1,43 +1,49 @@
 ---
 title: /validate
-description: Valida arquivos ADVPL/TLPP com o lint completo e checagens semanticas S1-S6 em um unico relatorio
+description: Valida arquivos ADVPL/TLPP com o lint completo e checagens semânticas S1-S6 em um único relatório
 ---
 
 # /advpl-specialist:validate
 
-Valida fontes ADVPL/TLPP sob demanda: primeiro roda o motor de lint deterministico sobre o arquivo inteiro (`--scope all`, incluindo as regras de escopo de arquivo ADV019 a ADV021 que o hook PostToolUse nao executa nas edicoes) e depois faz uma passada semantica (S1 a S6) com as skills de referencia do plugin. O comando e somente leitura: reporta, nunca edita os arquivos.
+Valida fontes ADVPL/TLPP sob demanda: primeiro roda o motor de lint determinístico sobre o arquivo inteiro (`--scope all`, incluindo as regras de escopo de arquivo ADV019 a ADV021 que o hook PostToolUse não executa nas edições) e depois faz uma passada semântica (S1 a S6) com as skills de referência do plugin. O comando é somente leitura: reporta, nunca edita os arquivos.
 
 ## Uso
+
+<Command tags={['somente leitura']}>
 
 ```bash
 /advpl-specialist:validate <arquivo|glob|diretorio>... [--errors-only]
 ```
 
-## Opcoes
+</Command>
 
-| Opcao | Descricao |
+<CompilePending />
+
+## Opções
+
+| Opção | Descrição |
 |-------|-----------|
-| `--errors-only` | Omite a secao de avisos do lint no relatorio (o resumo continua mostrando a contagem de avisos) |
+| `--errors-only` | Omite a seção de avisos do lint no relatório (o resumo continua mostrando a contagem de avisos) |
 
 ## Processo
 
-1. **Resolver os alvos** - Arquivos, globs ou diretorios (extensoes `.prw`, `.prx`, `.tlpp`, `.th`, sem diferenciar caixa). Sem alvo, o comando pergunta quais arquivos validar; nunca varre o projeto por conta propria
-2. **Rodar o motor de lint** - `advpl-lint.sh --scope all` (ou o gemeo PowerShell `advpl-lint.ps1`, com saida e codigos de saida identicos), a partir da raiz do projeto para respeitar o `.advpl-specialist-ignore`
-3. **Passada semantica (S1 a S6)** - Leitura completa de cada fonte, sem repetir o que o lint ja reportou
-4. **Relatorio** - Resumo, erros, avisos, suprimidos e achados semanticos
+1. **Resolver os alvos** - Arquivos, globs ou diretórios (extensões `.prw`, `.prx`, `.tlpp`, `.th`, sem diferenciar caixa). Sem alvo, o comando pergunta quais arquivos validar; nunca varre o projeto por conta própria
+2. **Rodar o motor de lint** - `advpl-lint.sh --scope all` (ou o gêmeo PowerShell `advpl-lint.ps1`, com saída e códigos de saída idênticos), a partir da raiz do projeto para respeitar o `.advpl-specialist-ignore`
+3. **Passada semântica (S1 a S6)** - Leitura completa de cada fonte, sem repetir o que o lint já reportou
+4. **Relatório** - Resumo, erros, avisos, suprimidos e achados semânticos
 
-## Checagens semanticas
+## Checagens semânticas
 
 | ID | Checagem |
 |----|----------|
-| **S1** | Assinatura de funcao nativa: numero e tipo dos parametros em cada chamada |
-| **S2** | Campos SX3 de tabelas fora da cobertura da referencia local; campos customizados `_X*` sempre listados para confirmacao |
-| **S3** | Ponto de entrada usando contexto indisponivel: posicoes e tipos de PARAMIXB, tipo de retorno, variaveis da rotina chamadora |
-| **S4** | Coerencia MVC entre `ModelDef` e `ViewDef`: mesma tabela e estrutura, `FWLoadModel` do proprio fonte e IDs de componentes iguais |
+| **S1** | Assinatura de função nativa: número e tipo dos parâmetros em cada chamada |
+| **S2** | Campos SX3 de tabelas fora da cobertura da referência local; campos customizados `_X*` sempre listados para confirmação |
+| **S3** | Ponto de entrada usando contexto indisponível: posições e tipos de PARAMIXB, tipo de retorno, variáveis da rotina chamadora |
+| **S4** | Coerência MVC entre `ModelDef` e `ViewDef`: mesma tabela e estrutura, `FWLoadModel` do próprio fonte e IDs de componentes iguais |
 | **S5** | ADVPL/TLPP misturados de forma incorreta: `Function` solta, namespace ausente ou malformado, `using namespace tlpp.*`, identificador acima do limite |
-| **S6** | Automacao: qualquer uso de `FWMVCRotAuto` (restrita) e codigos de operacao de `MsExecAuto` e da API de modelo (3 inclusao, 4 alteracao, 5 exclusao) |
+| **S6** | Automação: qualquer uso de `FWMVCRotAuto` (restrita) e códigos de operação de `MsExecAuto` e da API de modelo (3 inclusão, 4 alteração, 5 exclusão) |
 
-Achados semanticos nunca sao erros de lint: nao entram nas contagens do motor e nunca mudam o veredito dele. O que nenhuma fonte confirma e reportado como **a confirmar**, nunca como fato.
+Achados semânticos nunca são erros de lint: não entram nas contagens do motor e nunca mudam o veredito dele. O que nenhuma fonte confirma é reportado como **a confirmar**, nunca como fato.
 
 ## Exemplos
 
@@ -52,12 +58,42 @@ Achados semanticos nunca sao erros de lint: nao entram nas contagens do motor e 
 /advpl-specialist:validate "src/REST/*.tlpp"
 ```
 
-## Saida
+<BeforeAfter items={['Diferença', 'Antes', 'Depois']}>
 
-- Resumo em uma linha: quantidade de arquivos, resumo do motor (`advpl-lint: N error(s), M warning(s), K suppressed`) e quantidade de achados semanticos
+<Tab value="Diferença">
+
+```diff
+-ConOut("Gravando pedido " + SC5->C5_NUM)
++FWLogMsg("INFO", , "FATA001", "FATA001", , "01", "Gravando pedido " + SC5->C5_NUM)
+```
+
+</Tab>
+
+<Tab value="Antes">
+
+{/* advpl-lint: anti-exemplo */}
+```c
+ConOut("Gravando pedido " + SC5->C5_NUM)
+```
+
+</Tab>
+
+<Tab value="Depois">
+
+```c
+FWLogMsg("INFO", , "FATA001", "FATA001", , "01", "Gravando pedido " + SC5->C5_NUM)
+```
+
+</Tab>
+
+</BeforeAfter>
+
+## Saída
+
+- Resumo em uma linha: quantidade de arquivos, resumo do motor (`advpl-lint: N error(s), M warning(s), K suppressed`) e quantidade de achados semânticos
 - Erros e avisos copiados literalmente do motor, no formato `ARQUIVO:LINHA: error|warning ID MENSAGEM [REF]`
 - Itens suprimidos pelo `.advpl-specialist-ignore`
-- Achados semanticos rotulados com `semantico`, com sugestao de correcao, fonte e situacao (`confirmado` ou `a confirmar`)
-- Encerramento sempre informando que a compilacao e a validacao no TDS / extensao TOTVS do VS Code continuam pendentes: um relatorio limpo nao significa que o codigo compila
+- Achados semânticos rotulados com `semantico`, com sugestão de correção, fonte e situação (`confirmado` ou `a confirmar`)
+- Encerramento sempre informando que a compilação e a validação no TDS / extensão TOTVS do VS Code continuam pendentes: um relatório limpo não significa que o código compila
 
-O motor termina com codigo `0` (sem erros), `1` (erros encontrados) ou `2` (erro de uso ou de leitura); no codigo `2` o comando reporta a mensagem do motor e para, sem relatorio.
+O motor termina com código `0` (sem erros), `1` (erros encontrados) ou `2` (erro de uso ou de leitura); no código `2` o comando reporta a mensagem do motor e para, sem relatório.

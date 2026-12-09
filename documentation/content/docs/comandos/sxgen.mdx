@@ -1,65 +1,69 @@
 ---
 title: /sxgen
-description: Gera scripts de configuracao do dicionario de dados SX do Protheus - tabelas SX2, campos SX3, indices SIX, grupos SXG, pastas SXA, perguntas SX1, tabelas genericas SX5, consultas SXB, gatilhos SX7, parametros SX6 e relacionamentos SX9
+description: Gera scripts de configuração do dicionário de dados SX do Protheus - tabelas SX2, campos SX3, índices SIX, grupos SXG, pastas SXA, perguntas SX1, tabelas genéricas SX5, consultas SXB, gatilhos SX7, parâmetros SX6 e relacionamentos SX9
 ---
 
 # /advpl-specialist:sxgen
 
-Gera scripts de configuracao do dicionario de dados do Protheus para tabelas SX.
+Gera scripts de configuração do dicionário de dados do Protheus para tabelas SX.
 
 ## Uso
+
+<Command tags={['agente: sx-configurator']}>
 
 ```bash
 /advpl-specialist:sxgen [options]
 ```
 
-Descreva o que voce precisa em linguagem natural apos o comando. O agente ira analisar sua descricao e gerar a configuracao.
+</Command>
 
-## Opcoes
+Descreva o que você precisa em linguagem natural após o comando. O agente irá analisar sua descrição e gerar a configuração.
 
-| Flag | Descricao | Padrao |
+## Opções
+
+| Flag | Descrição | Padrão |
 |------|-----------|--------|
-| `--type` | Tipo SX: `sx2`, `sx3`, `six`, `sxg`, `sxa`, `sx1`, `sx5`, `sxb`, `sx7`, `sx6`, `sx9` | Auto-detectar a partir da descricao |
+| `--type` | Tipo SX: `sx2`, `sx3`, `six`, `sxg`, `sxa`, `sx1`, `sx5`, `sxb`, `sx7`, `sx6`, `sx9` | Auto-detectar a partir da descrição |
 | `--output` | Salvar script em arquivo | Exibir no chat |
 
-## Tipos de Configuracao
+## Tipos de Configuração
 
 | Tipo | O que gera |
 |------|------------|
 | `sx2` | Mapeamento de tabelas (X2_ARQUIVO, X2_CHAVE, X2_PATH, X2_MODO) |
-| `sx3` | Definicoes de campos (X3_ARQUIVO, X3_CAMPO, X3_TIPO, etc.) + gatilhos SX7 |
-| `six` | Definicoes de indices (INDICE, ORDEM, CHAVE, NICKNAME) |
+| `sx3` | Definições de campos (X3_ARQUIVO, X3_CAMPO, X3_TIPO, etc.) + gatilhos SX7 |
+| `six` | Definições de índices (INDICE, ORDEM, CHAVE, NICKNAME) |
 | `sxg` | Grupos de campos / tamanhos padronizados (XG_GRUPO, XG_TAMANHO, XG_DECIMAL) |
 | `sxa` | Pastas de cadastro (XA_ALIAS, XA_ORDEM, XA_DESCRIC) |
-| `sx1` | Definicoes de perguntas de relatorio (X1_GRUPO, X1_PERGUNT, X1_TIPO) |
-| `sx5` | Entradas de tabela generica (X5_TABELA, X5_CHAVE, X5_DESCRI) |
-| `sxb` | Consultas padrao / lookups F3 (XB_ALIAS, XB_TIPO, XB_SEQ, XB_CHAVE) |
+| `sx1` | Definições de perguntas de relatório (X1_GRUPO, X1_PERGUNT, X1_TIPO) |
+| `sx5` | Entradas de tabela genérica (X5_TABELA, X5_CHAVE, X5_DESCRI) |
+| `sxb` | Consultas padrão / lookups F3 (XB_ALIAS, XB_TIPO, XB_SEQ, XB_CHAVE) |
 | `sx7` | Gatilhos de campo (X7_CAMPO, X7_SEQUENC, X7_REGRA, X7_CDOMAIN) |
-| `sx6` | Parametro de sistema `MV_*` (X6_FIL, X6_VAR, X6_TIPO, X6_DESCRIC, X6_CONTEUD, X6_PROPRI) |
+| `sx6` | Parâmetro de sistema `MV_*` (X6_FIL, X6_VAR, X6_TIPO, X6_DESCRIC, X6_CONTEUD, X6_PROPRI) |
 | `sx9` | Relacionamento entre tabelas (X9_DOM, X9_IDENT, X9_CDOM, X9_EXPDOM, X9_EXPCDOM, X9_LIGDOM, X9_LIGCDOM) |
 
-SX6 e SX9 usam somente campos confirmados no TDN; onde o TDN nao define valor ou obrigatoriedade, o script traz "a confirmar no TDS". O TDN nao marca campos obrigatorios do SX6 e do SX9: o conjunto do SX6 e um minimo pratico e o do SX9 lista todos os campos documentados.
+SX6 e SX9 usam somente campos confirmados no TDN; onde o TDN não define valor ou obrigatoriedade, o script traz "a confirmar no TDS". O TDN não marca campos obrigatórios do SX6 e do SX9: o conjunto do SX6 é um mínimo prático e o do SX9 lista todos os campos documentados.
 
-## Validacoes Automaticas
+## Validações Automáticas
 
 O comando automaticamente:
 - Valida tipos e tamanhos de campos
-- Gera pictures baseadas no tipo (moeda, data, codigo)
-- Adiciona NaoVazio() para campos obrigatorios
+- Gera pictures baseadas no tipo (moeda, data, código)
+- Adiciona NaoVazio() para campos obrigatórios
 - Adiciona ExistCpo() para campos com consulta F3
-- Adiciona Pertence() para campos com opcoes combo
+- Adiciona Pertence() para campos com opções combo
 - Gera gatilhos SX7 para campos com consulta F3
 - Inclui suporte a 3 idiomas (pt-BR, es, en)
-- Garante que FILIAL e o primeiro campo nos indices
+- Garante que FILIAL é o primeiro campo nos índices
 
 ## Processo
 
-1. **Analisar entrada** - Identificar tipo e especificacoes de campos a partir de linguagem natural
-2. **Carregar referencia de configuracao SX** - Carregar referencia `sx-configuration` (para `sx6` e `sx9`, tambem `patterns-sx6-sx9.md`)
+1. **Analisar entrada** - Identificar tipo e especificações de campos a partir de linguagem natural
+2. **Carregar referência de configuração SX** - Carregar referência `sx-configuration` (para `sx6` e `sx9`, também `patterns-sx6-sx9.md`)
 3. **Delegar ao agente sx-configurator** - Passar requisitos analisados
-4. **Validar** - Verificar tipos, tamanhos, pictures, validacoes
+4. **Validar** - Verificar tipos, tamanhos, pictures, validações
 5. **Gerar script** - Blocos de chave-valor formatados com todos os campos
-6. **Entregar** - Exibir ou salvar no arquivo de saida
+6. **Entregar** - Exibir ou salvar no arquivo de saída
 
 ## Exemplos
 
@@ -102,18 +106,18 @@ Relacionamento SA1 -> ZA1: A1_COD+A1_LOJA com ZA1_CLIENT+ZA1_LOJA, um cliente pa
 /advpl-specialist:sxgen --type sx3 --output config/ZA1-campos.txt
 ```
 
-## Saida
+## Saída
 
-Script de configuracao formatado com:
-- Cabecalho com nome da tabela, data e informacao do gerador
-- Definicoes completas de campos com todos os atributos necessarios
-- Validacoes e pictures geradas automaticamente
+Script de configuração formatado com:
+- Cabeçalho com nome da tabela, data e informação do gerador
+- Definições completas de campos com todos os atributos necessários
+- Validações e pictures geradas automaticamente
 - Gatilhos SX7 (para SX3 com consultas F3)
-- Pronto para entrada manual no Configurador ou referencia para importacao APSDU/UPDDISTR
+- Pronto para entrada manual no Configurador ou referência para importação APSDU/UPDDISTR
 
 ### SX6 e SX9 em resumo
 
-Para `MV_XDIASVC`, o bloco SX6 traz `X6_VAR = MV_XDIASVC`, `X6_TIPO = N`, descricoes pt-BR/es/en, `X6_CONTEUD = 30` (sempre caractere) e `X6_PROPRI = U`. Para ZA1 e SA1, o bloco SX9 traz `X9_DOM = SA1`, `X9_CDOM = ZA1`, `X9_EXPDOM = A1_COD+A1_LOJA`, `X9_EXPCDOM = ZA1_CLIENT+ZA1_LOJA`, cardinalidade `X9_LIGDOM = 1` e `X9_LIGCDOM = N`. O proximo `X9_IDENT` livre de SA1 deve ser conferido no Configurador.
+Para `MV_XDIASVC`, o bloco SX6 traz `X6_VAR = MV_XDIASVC`, `X6_TIPO = N`, descrições pt-BR/es/en, `X6_CONTEUD = 30` (sempre caractere) e `X6_PROPRI = U`. Para ZA1 e SA1, o bloco SX9 traz `X9_DOM = SA1`, `X9_CDOM = ZA1`, `X9_EXPDOM = A1_COD+A1_LOJA`, `X9_EXPCDOM = ZA1_CLIENT+ZA1_LOJA`, cardinalidade `X9_LIGDOM = 1` e `X9_LIGCDOM = N`. O próximo `X9_IDENT` livre de SA1 deve ser conferido no Configurador.
 
-- As entradas sao criadas pelo Configurador ou por pacote UPDDISTR, nunca por `RecLock` direto no SX
-- Em tempo de execucao, o parametro e lido com `SuperGetMV("MV_XDIASVC", .F., 30)`, uma unica vez antes de qualquer laco
+- As entradas são criadas pelo Configurador ou por pacote UPDDISTR, nunca por `RecLock` direto no SX
+- Em tempo de execução, o parâmetro é lido com `SuperGetMV("MV_XDIASVC", .F., 30)`, uma única vez antes de qualquer laço

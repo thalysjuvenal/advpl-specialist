@@ -1,70 +1,74 @@
 ---
 title: /test
-description: Gera testes unitarios ProBat para classes e funcoes TLPP
+description: Gera testes unitários ProBat para classes e funções TLPP
 ---
 
 # /advpl-specialist:test
 
-Gera testes unitarios ProBat para classes e funcoes TLPP no TOTVS Protheus.
+Gera testes unitários ProBat para classes e funções TLPP no TOTVS Protheus.
 
 ## Uso
+
+<Command>
 
 ```bash
 /advpl-specialist:test <target> [options]
 ```
 
-Onde `<target>` e um caminho de arquivo `.tlpp` ou um nome de funcao/classe.
+</Command>
+
+Onde `<target>` é um caminho de arquivo `.tlpp` ou um nome de função/classe.
 
 ## Tipos
 
-| Tipo | Descricao | Saida |
+| Tipo | Descrição | Saída |
 |------|-----------|-------|
-| `unit` | Teste unitario para funcoes ou metodos de classe | arquivo `.tlpp` com `@TestFixture` e assertions |
+| `unit` | Teste unitário para funções ou métodos de classe | arquivo `.tlpp` com `@TestFixture` e assertions |
 | `api` | Teste de endpoint de API REST | arquivo `.tlpp` usando `tlpp.rest.runTestSimple` |
 
-## Opcoes
+## Opções
 
-| Flag | Descricao | Padrao |
+| Flag | Descrição | Padrão |
 |------|-----------|--------|
 | `--type` | Tipo de teste: `unit` ou `api` | `unit` |
-| `--output` | Caminho do arquivo de saida | `test/unit/test_<name>.tlpp` |
-| `--suite` | Nome da suite para execucao agrupada | Nenhum |
-| `--owner` | Identificador do time/autor para `@TestFixture` | Pergunta ao usuario |
+| `--output` | Caminho do arquivo de saída | `test/unit/test_<name>.tlpp` |
+| `--suite` | Nome da suite para execução agrupada | Nenhum |
+| `--owner` | Identificador do time/autor para `@TestFixture` | Pergunta ao usuário |
 
-## Importante: ProBat e Somente TLPP
+## Importante: ProBat é Somente TLPP
 
 ProBat funciona apenas com TLPP (arquivos `.tlpp`). Se um arquivo `.prw` for passado:
 
-1. Informar ao usuario que ProBat requer TLPP
+1. Informar ao usuário que ProBat requer TLPP
 2. Sugerir usar `/advpl-specialist:migrate` primeiro para converter o fonte para TLPP
-3. O arquivo de teste em si e sempre `.tlpp`, mesmo ao testar funcoes ADVPL
+3. O arquivo de teste em si é sempre `.tlpp`, mesmo ao testar funções ADVPL
 
 ## Processo
 
-1. **Analisar argumentos** - Extrair arquivo/funcao alvo, tipo e flags
-2. **Ler fonte alvo** - Analisar o arquivo ou funcao para entender o que testar
-3. **Carregar referencia** - Carregar referencia `probat-testing`
-4. **Carregar padroes** - Ler `patterns-unit-tests.md` para o template apropriado
+1. **Analisar argumentos** - Extrair arquivo/função alvo, tipo e flags
+2. **Ler fonte alvo** - Analisar o arquivo ou função para entender o que testar
+3. **Carregar referência** - Carregar referência `probat-testing`
+4. **Carregar padrões** - Ler `patterns-unit-tests.md` para o template apropriado
 5. **Identificar casos de teste** - Determinar:
-   - Funcoes/metodos a testar
-   - Parametros de entrada e saidas esperadas
-   - Casos extremos (valores NIL, strings vazias, tipos invalidos, valores limite)
-   - Cenarios de erro
-6. **Apresentar plano** - Mostrar ao usuario:
+   - Funções/métodos a testar
+   - Parâmetros de entrada e saídas esperadas
+   - Casos extremos (valores NIL, strings vazias, tipos inválidos, valores limite)
+   - Cenários de erro
+6. **Apresentar plano** - Mostrar ao usuário:
    - Nome e caminho do arquivo de teste
-   - Nome da classe/funcao de teste
-   - Lista de metodos de teste com descricoes
+   - Nome da classe/função de teste
+   - Lista de métodos de teste com descrições
    - Assertions a serem usadas
    - Necessidades de Setup/TearDown (se houver)
-7. **Aguardar aprovacao** - O usuario deve aprovar antes de gerar codigo
-8. **Gerar codigo de teste** - Criar o arquivo `.tlpp` de teste seguindo convencoes ProBat:
-   - `#include "tlpp-probat.th"` (e `"tlpp-core.th"` se necessario)
+7. **Aguardar aprovação** - O usuário deve aprovar antes de gerar código
+8. **Gerar código de teste** - Criar o arquivo `.tlpp` de teste seguindo convenções ProBat:
+   - `#include "tlpp-probat.th"` (e `"tlpp-core.th"` se necessário)
    - Namespace apropriado (`test.<module>` ou `custom.tests.<module>`)
    - `@TestFixture` com propriedades `owner` e `target`
-   - `@Test` com descricoes obrigatorias descritivas
-   - Declaracoes de variaveis tipadas
+   - `@Test` com descrições obrigatórias descritivas
+   - Declarações de variáveis tipadas
    - Assertions apropriadas da biblioteca de assertions ProBat
-9. **Gravar arquivo** - Salvar com extensao `.tlpp`
+9. **Gravar arquivo** - Salvar com extensão `.tlpp`
 10. **Relatar** - Mostrar o que foi criado e como executar os testes
 
 ## Exemplos
@@ -86,15 +90,15 @@ ProBat funciona apenas com TLPP (arquivos `.tlpp`). Se um arquivo `.prw` for pas
 /advpl-specialist:test src/financeiro/ --suite financeiro
 ```
 
-## Saida
+## Saída
 
-Um arquivo de teste `.tlpp` completo e compilavel salvo no projeto com:
+Um arquivo de teste `.tlpp` completo e compilável salvo no projeto com:
 
-- Cabecalho `#include "tlpp-probat.th"`
-- Declaracao de namespace apropriada
+- Cabeçalho `#include "tlpp-probat.th"`
+- Declaração de namespace apropriada
 - `@TestFixture` com metadados owner e target
-- Metodos de teste com anotacoes `@Test` e nomes descritivos
-- Variaveis locais tipadas
+- Métodos de teste com anotações `@Test` e nomes descritivos
+- Variáveis locais tipadas
 - Assertions apropriadas (`assertEquals`, `assertTrue`, etc.)
-- Metodos Setup/TearDown quando necessario (`@OneTimeSetUp`, `@Setup`, `@TearDown`, `@OneTimeTearDown`)
-- Retorno `.T.` de todas as funcoes/metodos de teste
+- Métodos Setup/TearDown quando necessário (`@OneTimeSetUp`, `@Setup`, `@TearDown`, `@OneTimeTearDown`)
+- Retorno `.T.` de todas as funções/métodos de teste

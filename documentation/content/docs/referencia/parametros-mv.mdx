@@ -1,57 +1,57 @@
 ---
-title: Parametros MV
-description: Referencia dos parametros de sistema MV_* do TOTVS Protheus armazenados na tabela SX6
+title: Parâmetros MV
+description: Referência dos parâmetros de sistema MV_* do TOTVS Protheus armazenados na tabela SX6
 ---
 
-# Parametros MV (SX6)
+# Parâmetros MV (SX6)
 
-Os parametros MV (tambem chamados de parametros de sistema) controlam o comportamento dos modulos do Protheus. Eles sao armazenados na tabela **SX6** do dicionario de dados e seguem a convencao de nomenclatura `MV_*` (por exemplo, `MV_ESTADO`, `MV_MOEDA1`, `MV_1DUP`).
+Os parâmetros MV (também chamados de parâmetros de sistema) controlam o comportamento dos módulos do Protheus. Eles são armazenados na tabela **SX6** do dicionário de dados e seguem a convenção de nomenclatura `MV_*` (por exemplo, `MV_ESTADO`, `MV_MOEDA1`, `MV_1DUP`).
 
 ---
 
-## O que sao Parametros MV?
+## O que são Parâmetros MV?
 
-Parametros MV sao valores de configuracao do sistema que definem comportamentos padrao, taxas, feature flags, caminhos de arquivos e diversas outras configuracoes. Cada parametro possui:
+Parâmetros MV são valores de configuração do sistema que definem comportamentos padrão, taxas, feature flags, caminhos de arquivos e diversas outras configurações. Cada parâmetro possui:
 
-- **Nome** (`X6_VAR`): Identificador unico, sempre com prefixo `MV_`
-- **Tipo** (`X6_TIPO`): Tipo do valor -- "C" (Caractere), "N" (Numerico), "D" (Data), "L" (Logico)
-- **Conteudo** (`X6_CONTEUD`): Valor armazenado (sempre como caractere internamente)
-- **Descricao** (`X6_DESCRIC`): Descricao do parametro em portugues
-- **Filial** (`X6_FIL`): Codigo da filial (vazio = todas as filiais, ou filial especifica)
+- **Nome** (`X6_VAR`): Identificador único, sempre com prefixo `MV_`
+- **Tipo** (`X6_TIPO`): Tipo do valor -- "C" (Caractere), "N" (Numérico), "D" (Data), "L" (Lógico)
+- **Conteúdo** (`X6_CONTEUD`): Valor armazenado (sempre como caractere internamente)
+- **Descrição** (`X6_DESCRIC`): Descrição do parâmetro em português
+- **Filial** (`X6_FIL`): Código da filial (vazio = todas as filiais, ou filial específica)
 
 ---
 
 ## Estrutura da Tabela SX6
 
-| Campo | Tipo | Tam | Descricao |
+| Campo | Tipo | Tam | Descrição |
 |-------|------|-----|-----------|
-| X6_FIL | C | 8 | Codigo da filial (vazio = todas as filiais) |
-| X6_VAR | C | 10 | Nome do parametro (ex: "MV_ESTADO", "MV_1DUP") |
+| X6_FIL | C | 8 | Código da filial (vazio = todas as filiais) |
+| X6_VAR | C | 10 | Nome do parâmetro (ex: "MV_ESTADO", "MV_1DUP") |
 | X6_TIPO | C | 1 | Tipo do valor: "C", "N", "D", "L" |
-| X6_CONTEUD | C | 250 | Valor do parametro (armazenado como caractere) |
-| X6_DESCRIC | C | 60 | Descricao em portugues |
-| X6_DSCSPA | C | 60 | Descricao em espanhol |
-| X6_DSCENG | C | 60 | Descricao em ingles |
-| X6_CONTSPA / X6_CONTENG | C | 250 | Valor do parametro em espanhol / ingles |
-| X6_PROPRI | C | 1 | Proprietario: "S" (Sistema) ou "U" (Usuario) |
+| X6_CONTEUD | C | 250 | Valor do parâmetro (armazenado como caractere) |
+| X6_DESCRIC | C | 60 | Descrição em português |
+| X6_DSCSPA | C | 60 | Descrição em espanhol |
+| X6_DSCENG | C | 60 | Descrição em inglês |
+| X6_CONTSPA / X6_CONTENG | C | 250 | Valor do parâmetro em espanhol / inglês |
+| X6_PROPRI | C | 1 | Proprietário: "S" (Sistema) ou "U" (Usuário) |
 
-A tabela completa (X6_VALID, X6_PYME, X6_DEFPOR/SPA/ENG, X6_ACTIVE, X6_EXPDEST) e a nota sobre `X6_PRIORI`/`X6_PROPRI` estao em Dicionario SX. A chave e `X6_FIL` + `X6_VAR`.
+A tabela completa (X6_VALID, X6_PYME, X6_DEFPOR/SPA/ENG, X6_ACTIVE, X6_EXPDEST) e a nota sobre `X6_PRIORI`/`X6_PROPRI` estão em Dicionário SX. A chave é `X6_FIL` + `X6_VAR`.
 
 ---
 
-## Funcoes para Leitura de Parametros
+## Funções para Leitura de Parâmetros
 
 ### SuperGetMV (Recomendada)
 
-A funcao mais recomendada para leitura de parametros MV. Utiliza cache para melhor performance e permite definir um valor padrao caso o parametro nao exista.
+A função mais recomendada para leitura de parâmetros MV. Utiliza cache para melhor performance e permite definir um valor padrão caso o parâmetro não exista.
 
 **Sintaxe:** `SuperGetMV( cParamName [, lHelp [, xDefault]] ) --> xValue`
 
-| Param | Tipo | Descricao |
+| Param | Tipo | Descrição |
 |-------|------|-----------|
-| cParamName | C | Nome do parametro |
-| lHelp | L | Exibir help se nao encontrado (padrao: .T.) |
-| xDefault | U | Valor padrao se o parametro nao existir |
+| cParamName | C | Nome do parâmetro |
+| lHelp | L | Exibir help se não encontrado (padrão: .T.) |
+| xDefault | U | Valor padrão se o parâmetro não existir |
 
 ```c
 // Leitura com valor padrao (recomendado)
@@ -70,7 +70,7 @@ EndIf
 
 ### GetMV (Legado)
 
-Funcao mais antiga para leitura de parametros. Nao possui cache nem valor padrao.
+Função mais antiga para leitura de parâmetros. Não possui cache nem valor padrão.
 
 **Sintaxe:** `GetMV( cParamName ) --> xValue`
 
@@ -82,7 +82,7 @@ Local cEstado := GetMV("MV_ESTADO")
 
 ### GetNewPar (Alternativa)
 
-Alternativa ao GetMV com suporte a valor padrao.
+Alternativa ao GetMV com suporte a valor padrão.
 
 **Sintaxe:** `GetNewPar( cParamName, xDefault ) --> xValue`
 
@@ -94,7 +94,7 @@ Local cEstado := GetNewPar("MV_ESTADO", "SP")
 
 ### PutMV (Escrita)
 
-Grava ou atualiza o valor de um parametro MV na SX6.
+Grava ou atualiza o valor de um parâmetro MV na SX6.
 
 **Sintaxe:** `PutMV( cParamName, xValue ) --> NIL`
 
@@ -104,9 +104,9 @@ PutMV("MV_ESTADO", "RJ")  // Altera o parametro de estado para "RJ"
 
 ---
 
-## Leitura Direta da SX6 (nao recomendada)
+## Leitura Direta da SX6 (não recomendada)
 
-> **Aviso**: o acesso direto a SX6 via `DbSelectArea`/`DbSeek` e o padrao desencorajado (bloqueado pelas regras SonarQube da TOTVS). Para ler ou gravar um parametro, use `SuperGetMV()`, `GetMV()` e `PutMV()`; para checar existencia, `FWSX6Util():ExistsParam()`. Nao ha API documentada para listar parametros por prefixo, entao o exemplo abaixo serve apenas para ilustrar a estrutura da tabela.
+> **Aviso**: o acesso direto a SX6 via `DbSelectArea`/`DbSeek` é o padrão desencorajado (bloqueado pelas regras SonarQube da TOTVS). Para ler ou gravar um parâmetro, use `SuperGetMV()`, `GetMV()` e `PutMV()`; para checar existência, `FWSX6Util():ExistsParam()`. Não há API documentada para listar parâmetros por prefixo, então o exemplo abaixo serve apenas para ilustrar a estrutura da tabela.
 
 {/* advpl-lint: anti-exemplo */}
 ```c
@@ -133,12 +133,12 @@ Return
 
 ---
 
-## Parametros por Filial
+## Parâmetros por Filial
 
-Um parametro pode ter valores diferentes por filial. O campo `X6_FIL` determina o escopo:
+Um parâmetro pode ter valores diferentes por filial. O campo `X6_FIL` determina o escopo:
 
-- **Vazio**: O parametro se aplica a todas as filiais
-- **Codigo da filial**: O parametro se aplica apenas aquela filial
+- **Vazio**: O parâmetro se aplica a todas as filiais
+- **Código da filial**: O parâmetro se aplica apenas àquela filial
 
 Isso permite que ambientes multi-filial se comportem de forma diferente conforme a filial ativa.
 
@@ -152,7 +152,7 @@ Local cEstado := SuperGetMV("MV_ESTADO", .F., "SP")
 
 ## Casos de Uso Comuns
 
-### Configuracao do Sistema
+### Configuração do Sistema
 
 ```c
 // Estado padrao
@@ -189,7 +189,7 @@ Local nICMS := SuperGetMV("MV_TXICMS", .F., 18)
 Local nDescMax := SuperGetMV("MV_XDSCMAX", .F., 10)
 ```
 
-### Caminhos e Configuracoes
+### Caminhos e Configurações
 
 ```c
 // Caminho para exportacao
@@ -201,15 +201,15 @@ Local cEmail := SuperGetMV("MV_XADMEML", .F., "admin@empresa.com")
 
 ---
 
-## Boas Praticas
+## Boas Práticas
 
-1. **Sempre use `SuperGetMV` com valor padrao** em vez de `GetMV`, para evitar erros quando o parametro nao existir e aproveitar o cache.
+1. **Sempre use `SuperGetMV` com valor padrão** em vez de `GetMV`, para evitar erros quando o parâmetro não existir e aproveitar o cache.
 
-2. **Use o prefixo `MV_X`** para parametros customizados, evitando conflitos com parametros padrao do sistema.
+2. **Use o prefixo `MV_X`** para parâmetros customizados, evitando conflitos com parâmetros padrão do sistema.
 
-3. **Documente parametros customizados** criando-os pelo Configurador (SIGACFG) com descricoes claras em portugues, espanhol e ingles.
+3. **Documente parâmetros customizados** criando-os pelo Configurador (SIGACFG) com descrições claras em português, espanhol e inglês.
 
-4. **Evite leituras repetidas** em loops. Leia o parametro uma vez e armazene em variavel local:
+4. **Evite leituras repetidas** em loops. Leia o parâmetro uma vez e armazene em variável local:
 
 ```c
 // Correto: leitura unica
@@ -226,12 +226,12 @@ While !Eof()
 EndDo
 ```
 
-5. **Parametros por filial** sao uteis quando diferentes unidades possuem regras fiscais ou operacionais distintas.
+5. **Parâmetros por filial** são úteis quando diferentes unidades possuem regras fiscais ou operacionais distintas.
 
 ---
 
-## Referencia Cruzada
+## Referência Cruzada
 
-Para mais detalhes sobre a estrutura completa da tabela SX6 e sua relacao com outras tabelas do dicionario de dados, consulte a pagina [Dicionario SX](/docs/referencia/dicionario-sx).
+Para mais detalhes sobre a estrutura completa da tabela SX6 e sua relação com outras tabelas do dicionário de dados, consulte a página [Dicionário SX](/docs/referencia/dicionario-sx).
 
-Para funcoes de leitura e escrita de parametros (`SuperGetMV`, `GetMV`, `PutMV`), veja a secao de System Functions na pagina [Funcoes Nativas](/docs/referencia/funcoes-nativas).
+Para funções de leitura e escrita de parâmetros (`SuperGetMV`, `GetMV`, `PutMV`), veja a seção de System Functions na página [Funções Nativas](/docs/referencia/funcoes-nativas).

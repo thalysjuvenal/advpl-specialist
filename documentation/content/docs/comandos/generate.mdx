@@ -1,21 +1,27 @@
 ---
 title: /generate
-description: Gera codigo ADVPL/TLPP - funcoes, classes, estruturas MVC, APIs REST, Web Services e pontos de entrada para TOTVS Protheus
+description: Gera código ADVPL/TLPP - funções, classes, estruturas MVC, APIs REST, Web Services e pontos de entrada para TOTVS Protheus
 ---
 
 # /advpl-specialist:generate
 
-Gera novo codigo ADVPL ou TLPP seguindo as convencoes e boas praticas do Protheus.
+Gera novo código ADVPL ou TLPP seguindo as convenções e boas práticas do Protheus.
 
 ## Uso
+
+<Command tags={['agente: code-generator']}>
 
 ```bash
 /advpl-specialist:generate <type> [name] [--module <module>]
 ```
 
+</Command>
+
+<CompilePending />
+
 ## Tipos
 
-| Tipo | Descricao | Saida |
+| Tipo | Descrição | Saída |
 |------|-----------|-------|
 | `function` | User Function | arquivo .prw |
 | `class` | Classe TLPP | arquivo .tlpp |
@@ -23,84 +29,84 @@ Gera novo codigo ADVPL ou TLPP seguindo as convencoes e boas praticas do Protheu
 | `rest` | Endpoint de API REST | arquivo .prw ou .tlpp |
 | `ponto-entrada` | Ponto de entrada | arquivo .prw |
 | `webservice` | Web Service SOAP | arquivo .prw |
-| `treport` | Relatorio TReport | arquivo .prw |
+| `treport` | Relatório TReport | arquivo .prw |
 | `fwformbrowse` | Tela FWFormBrowse/FWExecView | arquivo .prw |
 | `job` | Job batch / processo agendado | arquivo .prw ou .tlpp |
-| `workflow` | Processo de workflow de aprovacao | arquivo .prw |
+| `workflow` | Processo de workflow de aprovação | arquivo .prw |
 
-## Opcoes
+## Opções
 
-| Flag | Descricao | Padrao |
+| Flag | Descrição | Padrão |
 |------|-----------|--------|
-| `--module` | Prefixo do modulo (COM, FAT, FIN, etc.). Para saida TLPP, tambem usado como agrupador de namespace: `custom.<module>.<servico>` | Pergunta ao usuario |
+| `--module` | Prefixo do módulo (COM, FAT, FIN, etc.). Para saída TLPP, também usado como agrupador de namespace: `custom.<module>.<servico>` | Pergunta ao usuário |
 | `--lang` | Linguagem: advpl ou tlpp | advpl para function/mvc/pe, tlpp para class |
-| `--output` | Caminho do arquivo de saida | Diretorio atual + nome + extensao. **NAO varre o projeto para inferir o caminho** — se o usuario quiser um local especifico, deve passar `--output` explicitamente ou responder a uma pergunta sobre isso. |
+| `--output` | Caminho do arquivo de saída | Diretório atual + nome + extensão. **NÃO varre o projeto para inferir o caminho** — se o usuário quiser um local específico, deve passar `--output` explicitamente ou responder a uma pergunta sobre isso. |
 
-> **Namespace TLPP (obrigatorio para arquivos `.tlpp`):** todo arquivo `.tlpp` gerado declara uma linha `namespace custom.<agrupador>.<servico>` logo apos os includes. O gerador deriva o namespace de `--module` (como agrupador) mais o nome do servico/classe (como servico), tudo em lowercase e sem underscores. Se `--module` nao for fornecido, o gerador pergunta ao usuario o agrupador durante a Fase de Planejamento.
+> **Namespace TLPP (obrigatório para arquivos `.tlpp`):** todo arquivo `.tlpp` gerado declara uma linha `namespace custom.<agrupador>.<servico>` logo após os includes. O gerador deriva o namespace de `--module` (como agrupador) mais o nome do serviço/classe (como serviço), tudo em lowercase e sem underscores. Se `--module` não for fornecido, o gerador pergunta ao usuário o agrupador durante a Fase de Planejamento.
 
 ## Processo
 
-**OBRIGATORIO: Sempre entra em modo de planejamento antes de gerar codigo. Nunca pula o planejamento.**
+**OBRIGATÓRIO: Sempre entra em modo de planejamento antes de gerar código. Nunca pula o planejamento.**
 
-### Sem Varredura de Fontes do Projeto (CRITICO)
+### Sem Varredura de Fontes do Projeto (CRÍTICO)
 
-**NAO varre os arquivos-fonte do projeto do cliente.** O plugin e baseado em templates — todo o codigo e gerado a partir dos templates e skills do proprio plugin. Ler arquivos `.prw` / `.tlpp` / `.prx` existentes do projeto do cliente **nao e necessario** para nenhum cenario de `/generate` e deve ser evitado porque:
+**NÃO varre os arquivos-fonte do projeto do cliente.** O plugin é baseado em templates — todo o código é gerado a partir dos templates e skills do próprio plugin. Ler arquivos `.prw` / `.tlpp` / `.prx` existentes do projeto do cliente **não é necessário** para nenhum cenário de `/generate` e deve ser evitado porque:
 
-- Projetos Protheus rotineiramente possuem milhares de arquivos-fonte — varre-los e proibitivamente lento e desperdica o tempo do usuario
-- O codigo gerado vem dos templates do plugin, nao do codigo-base do cliente
-- Convencoes de nomenclatura, estilo e padroes vem da referencia (`advpl-code-generation`), nao de arquivos existentes
-- O chamador ja fornece tudo que o gerador precisa: `type`, `name`, `--module`, requisitos de negocio
+- Projetos Protheus rotineiramente possuem milhares de arquivos-fonte — varrê-los é proibitivamente lento e desperdiça o tempo do usuário
+- O código gerado vem dos templates do plugin, não do código-base do cliente
+- Convenções de nomenclatura, estilo e padrões vêm da referência (`advpl-code-generation`), não de arquivos existentes
+- O chamador já fornece tudo que o gerador precisa: `type`, `name`, `--module`, requisitos de negócio
 
 **Usos permitidos de `Read` / `Glob` / `Grep`:**
-- Leitura de arquivos **dentro do proprio plugin** — `skills/*`, `templates-*.md`, `patterns-*.md`, `agents/code-generator.md`
+- Leitura de arquivos **dentro do próprio plugin** — `skills/*`, `templates-*.md`, `patterns-*.md`, `agents/code-generator.md`
 - `Write` do arquivo `.prw` / `.tlpp` final gerado em disco
-- `Read` de um **arquivo especifico** que o usuario referenciou explicitamente em sua solicitacao (arquivo unico, caminho exato fornecido pelo usuario)
+- `Read` de um **arquivo específico** que o usuário referenciou explicitamente em sua solicitação (arquivo único, caminho exato fornecido pelo usuário)
 
 **Usos proibidos:**
 - `Glob "**/*.prw"`, `Glob "**/*.tlpp"`, `Glob "src/**/*"` — nunca lista arquivos-fonte do cliente
-- `Grep` na arvore de fontes do cliente para "encontrar padroes" ou "checar nomenclatura existente"
-- `Read` de arquivos-fonte do cliente "para entender o codigo-base" — os templates sao auto-suficientes
-- `Bash ls`, `Bash find`, `Bash tree` na raiz do projeto do cliente — mesma proibicao
+- `Grep` na árvore de fontes do cliente para "encontrar padrões" ou "checar nomenclatura existente"
+- `Read` de arquivos-fonte do cliente "para entender o código-base" — os templates são auto-suficientes
+- `Bash ls`, `Bash find`, `Bash tree` na raiz do projeto do cliente — mesma proibição
 
-**Regra do caminho de saida:** Salva o arquivo gerado no **diretorio de trabalho atual** usando `<nome>.<ext>` (ou no caminho passado via `--output`). Nunca usa `Glob` para descobrir pastas de modulo, nunca "adivinha" o local correto varrendo. Se o usuario tem uma localizacao preferida, ou ele passa `--output` ou o gerador faz uma pergunta direta.
+**Regra do caminho de saída:** Salva o arquivo gerado no **diretório de trabalho atual** usando `<nome>.<ext>` (ou no caminho passado via `--output`). Nunca usa `Glob` para descobrir pastas de módulo, nunca "adivinha" o local correto varrendo. Se o usuário tem uma localização preferida, ou ele passa `--output` ou o gerador faz uma pergunta direta.
 
-**Unica excecao:** O usuario referencia explicitamente um arquivo existente em sua solicitacao (ex.: *"gere um REST similar ao que esta em `src/fontes/FATA001.prw`"*). Nesse caso, `Read` e permitido **somente** no caminho exato fornecido pelo usuario — nunca expandido para uma varredura completa do projeto.
+**Única exceção:** O usuário referencia explicitamente um arquivo existente em sua solicitação (ex.: *"gere um REST similar ao que está em `src/fontes/FATA001.prw`"*). Nesse caso, `Read` é permitido **somente** no caminho exato fornecido pelo usuário — nunca expandido para uma varredura completa do projeto.
 
-### Fase de Planejamento (OBRIGATORIA)
+### Fase de Planejamento (OBRIGATÓRIA)
 1. **Analisar argumentos** - Extrair tipo, nome e flags
-2. **Pedir detalhes faltantes** - Se nome ou modulo nao foram fornecidos, perguntar ao usuario. **Para geracao TLPP (saida `.tlpp`), tambem coleta o agrupador de namespace: se `--module <agrupador>` for fornecido, infere `namespace custom.<agrupador>.<servico>` automaticamente; se `--module` estiver ausente, pergunta ao usuario explicitamente o agrupador antes de entrar em modo de planejamento. Nunca omite o namespace silenciosamente e nunca inventa um padrao.**
-2a. **Validar tamanho do identificador (BLOQUEANTE)** - Calcula `len(name)` e compara com o limite efetivo para a linguagem/construcao escolhida: `User Function` em `.prw` deve ter ≤ 8 chars, `Static Function` em `.prw` deve ter ≤ 10 chars, TLPP com `namespace` aceita ate 255 chars. Se o nome exceder o limite, **NAO entra em modo de planejamento**. Apresenta ao usuario duas opcoes explicitas e aguarda a escolha:
-   - **(A) Encurtar o nome** — sugere 2-3 alternativas seguindo convencoes Protheus (prefixo de modulo + sequencia como `FATA100`, abreviacao mnemonica, ou abreviacao funcional). Nunca oferece truncamentos aleatorios.
-   - **(B) Mudar para TLPP com namespace** — explica que TLPP com namespace suporta ate 255 chars (disponivel a partir do release 12.1.2410 do Protheus). Pede o agrupador (`--module`) se ausente.
-   So prossegue para o proximo passo apos o usuario escolher (A) + nome encurtado, ou (B) + agrupador de namespace. **Nunca gera codigo que dependa de `longnameclass` como workaround — TLPP com namespace e a alternativa moderna oficialmente suportada.**
-3. **Pedir requisitos de negocio** - O que o codigo deve fazer?
-4. **Carregar referencia** - Carregar referencia `advpl-code-generation`
-5. **Carregar padroes** - Ler arquivo de suporte apropriado para o tipo
-6. **Resolver metadados do ponto de entrada** - **Se o tipo for `ponto-entrada`**, resolve PARAMIXB, tipo de retorno, rotina chamadora e momento de execucao nesta ordem:
-   1. **Tier 1 — cache local primeiro:** le `skills/advpl-code-generation/catalogo-top-50-pes.md` e procura o nome exato do PE. Se encontrado com metadados completos, extrai PARAMIXB, retorno, rotina chamadora e momento direto do catalogo. **Nao consulta o TDN.** Cobertura inicial: 20 PEs nos modulos COM, FAT, EST e FIN.
-   2. **Tier 2+ — fallback TDN:** se o PE nao esta no catalogo local, aplica a estrategia completa documentada em `skills/tdn-lookup/reference.md` (WebFetch na API REST do Confluence, depois Playwright como fallback). Extrai os mesmos metadados da pagina do TDN.
+2. **Pedir detalhes faltantes** - Se nome ou módulo não foram fornecidos, perguntar ao usuário. **Para geração TLPP (saída `.tlpp`), também coleta o agrupador de namespace: se `--module <agrupador>` for fornecido, infere `namespace custom.<agrupador>.<servico>` automaticamente; se `--module` estiver ausente, pergunta ao usuário explicitamente o agrupador antes de entrar em modo de planejamento. Nunca omite o namespace silenciosamente e nunca inventa um padrão.**
+2a. **Validar tamanho do identificador (BLOQUEANTE)** - Calcula `len(name)` e compara com o limite efetivo para a linguagem/construção escolhida: `User Function` em `.prw` deve ter ≤ 8 chars, `Static Function` em `.prw` deve ter ≤ 10 chars, TLPP com `namespace` aceita até 255 chars. Se o nome exceder o limite, **NÃO entra em modo de planejamento**. Apresenta ao usuário duas opções explícitas e aguarda a escolha:
+   - **(A) Encurtar o nome** — sugere 2-3 alternativas seguindo convenções Protheus (prefixo de módulo + sequência como `FATA100`, abreviação mnemônica, ou abreviação funcional). Nunca oferece truncamentos aleatórios.
+   - **(B) Mudar para TLPP com namespace** — explica que TLPP com namespace suporta até 255 chars (disponível a partir do release 12.1.2410 do Protheus). Pede o agrupador (`--module`) se ausente.
+   Só prossegue para o próximo passo após o usuário escolher (A) + nome encurtado, ou (B) + agrupador de namespace. **Nunca gera código que dependa de `longnameclass` como workaround — TLPP com namespace é a alternativa moderna oficialmente suportada.**
+3. **Pedir requisitos de negócio** - O que o código deve fazer?
+4. **Carregar referência** - Carregar referência `advpl-code-generation`
+5. **Carregar padrões** - Ler arquivo de suporte apropriado para o tipo
+6. **Resolver metadados do ponto de entrada** - **Se o tipo for `ponto-entrada`**, resolve PARAMIXB, tipo de retorno, rotina chamadora e momento de execução nesta ordem:
+   1. **Tier 1 — cache local primeiro:** lê `skills/advpl-code-generation/catalogo-top-50-pes.md` e procura o nome exato do PE. Se encontrado com metadados completos, extrai PARAMIXB, retorno, rotina chamadora e momento direto do catálogo. **Não consulta o TDN.** Cobertura inicial: 20 PEs nos módulos COM, FAT, EST e FIN.
+   2. **Tier 2+ — fallback TDN:** se o PE não está no catálogo local, aplica a estratégia completa documentada em `skills/tdn-lookup/reference.md` (WebFetch na API REST do Confluence, depois Playwright como fallback). Extrai os mesmos metadados da página do TDN.
 
-   Essa estrategia cache-first reduz a latencia em ~70% para os PEs mais comuns e mantem o TDN como fallback para garantir correcao. O codigo gerado deve citar a fonte usada (catalogo ou URL do TDN) em comentario, para que revisores consigam rastrear de onde veio o PARAMIXB.
-7. **Entrar em modo de planejamento** - Usar `EnterPlanMode` para criar um plano estruturado de implementacao
-8. **Apresentar plano** - Mostrar ao usuario um plano claro incluindo:
-   - Arquivo(s) a serem criados (nome, caminho, extensao)
-   - Estrutura do codigo (funcoes, classes, metodos a implementar)
-   - **Declaracao explicita da palavra-chave da funcao** a ser usada para cada funcao no plano: `User Function` (padrao para codigo chamavel pelo cliente), `Static Function` (helper interno), ou `Method ... Class` (classe TLPP). **Nunca** planeja uma palavra-chave `Function` pura para codigo de cliente — ela e reservada para o RPO core da TOTVS e nao compila em RPO de cliente.
-   - **Para cada arquivo `.tlpp`, a declaracao exata de `namespace` a ser emitida**, seguindo a convencao `custom.<agrupador>.<servico>` (tudo em lowercase, com pontos como separadores, sem underscores). Mostra como uma linha literal (ex.: `namespace custom.compras.purchase`) derivada de `--module` + o nome do servico/classe. Se `--module` nao foi fornecido, isso deve ter sido resolvido no passo 2.
-   - **Resultado da verificacao de tamanho do identificador** — confirma explicitamente no plano que cada nome de funcao/metodo cabe no limite efetivo da linguagem escolhida: `User Function` ≤ 8 chars (`.prw`), `Static Function` ≤ 10 chars (`.prw`), TLPP com `namespace` ≤ 255 chars. Se o nome foi encurtado no passo 2a, tambem menciona o nome original para rastreabilidade (ex.: `FATA100 (encurtado de ProcessaValidacaoItens)`).
-   - Includes e dependencias
-   - Padroes-chave a aplicar (MVC, REST, SOAP, etc.)
-   - Convencoes de nomenclatura a seguir (notacao hungara, prefixo do modulo)
-   - Tratamento de erros e padroes de operacao com banco de dados
-   - **Para pontos de entrada:** fonte dos metadados (catalogo local `catalogo-top-50-pes.md` ou URL especifica do TDN) — parametros PARAMIXB, tipo de retorno, rotina chamadora e momento de execucao
-   - **Para endpoints REST (TLPP baseado em anotacoes):** confirma que o plano usa `User Function` com anotacoes `@Get/@Post/@Put/@Patch/@Delete`, seguindo o sample oficial TOTVS `totvs/tlpp-sample-rest/rest-mod02.tlpp`. A variante baseada em classe (`rest-mod03.tlpp`) tambem e suportada — usa quando multiplos metodos compartilham estado. **Ambas as variantes exigem a declaracao de `namespace`.**
-9. **Aguardar aprovacao** - O usuario deve aprovar o plano antes de qualquer codigo ser escrito. Se o usuario solicitar alteracoes, revisar o plano.
-10. **Sair do modo de planejamento** - Usar `ExitPlanMode` apos aprovacao
+   Essa estratégia cache-first reduz a latência em ~70% para os PEs mais comuns e mantém o TDN como fallback para garantir correção. O código gerado deve citar a fonte usada (catálogo ou URL do TDN) em comentário, para que revisores consigam rastrear de onde veio o PARAMIXB.
+7. **Entrar em modo de planejamento** - Usar `EnterPlanMode` para criar um plano estruturado de implementação
+8. **Apresentar plano** - Mostrar ao usuário um plano claro incluindo:
+   - Arquivo(s) a serem criados (nome, caminho, extensão)
+   - Estrutura do código (funções, classes, métodos a implementar)
+   - **Declaração explícita da palavra-chave da função** a ser usada para cada função no plano: `User Function` (padrão para código chamável pelo cliente), `Static Function` (helper interno), ou `Method ... Class` (classe TLPP). **Nunca** planeja uma palavra-chave `Function` pura para código de cliente — ela é reservada para o RPO core da TOTVS e não compila em RPO de cliente.
+   - **Para cada arquivo `.tlpp`, a declaração exata de `namespace` a ser emitida**, seguindo a convenção `custom.<agrupador>.<servico>` (tudo em lowercase, com pontos como separadores, sem underscores). Mostra como uma linha literal (ex.: `namespace custom.compras.purchase`) derivada de `--module` + o nome do serviço/classe. Se `--module` não foi fornecido, isso deve ter sido resolvido no passo 2.
+   - **Resultado da verificação de tamanho do identificador** — confirma explicitamente no plano que cada nome de função/método cabe no limite efetivo da linguagem escolhida: `User Function` ≤ 8 chars (`.prw`), `Static Function` ≤ 10 chars (`.prw`), TLPP com `namespace` ≤ 255 chars. Se o nome foi encurtado no passo 2a, também menciona o nome original para rastreabilidade (ex.: `FATA100 (encurtado de ProcessaValidacaoItens)`).
+   - Includes e dependências
+   - Padrões-chave a aplicar (MVC, REST, SOAP, etc.)
+   - Convenções de nomenclatura a seguir (notação húngara, prefixo do módulo)
+   - Tratamento de erros e padrões de operação com banco de dados
+   - **Para pontos de entrada:** fonte dos metadados (catálogo local `catalogo-top-50-pes.md` ou URL específica do TDN) — parâmetros PARAMIXB, tipo de retorno, rotina chamadora e momento de execução
+   - **Para endpoints REST (TLPP baseado em anotações):** confirma que o plano usa `User Function` com anotações `@Get/@Post/@Put/@Patch/@Delete`, seguindo o sample oficial TOTVS `totvs/tlpp-sample-rest/rest-mod02.tlpp`. A variante baseada em classe (`rest-mod03.tlpp`) também é suportada — usa quando múltiplos métodos compartilham estado. **Ambas as variantes exigem a declaração de `namespace`.**
+9. **Aguardar aprovação** - O usuário deve aprovar o plano antes de qualquer código ser escrito. Se o usuário solicitar alterações, revisar o plano.
+10. **Sair do modo de planejamento** - Usar `ExitPlanMode` após aprovação
 
-### Fase de Implementacao (somente apos aprovacao)
-11. **Gerar codigo** - Criar codigo completo, pronto para producao, seguindo o plano aprovado
-12. **Gravar arquivo** - Salvar com extensao correta (.prw ou .tlpp)
-13. **Relatar** - Mostrar o que foi criado e decisoes-chave
+### Fase de Implementação (somente após aprovação)
+11. **Gerar código** - Criar código completo, pronto para produção, seguindo o plano aprovado
+12. **Gravar arquivo** - Salvar com extensão correta (.prw ou .tlpp)
+13. **Relatar** - Mostrar o que foi criado e decisões-chave
 
 ## Exemplos
 
@@ -138,34 +144,34 @@ Gera novo codigo ADVPL ou TLPP seguindo as convencoes e boas praticas do Protheu
 /advpl-specialist:generate workflow AprovacaoPedido --module COM
 ```
 
-## Verificacoes antes de planejar
+## Verificações antes de planejar
 
-- **Release declarada (`.protheus-version`)**: se o arquivo existir na raiz do projeto, o plugin compara a release com o minimo da funcionalidade pedida (linha correspondente em `skills/protheus-reference/releases.md`, por exemplo TLPP com MVC ou com `namespace`, 12.1.2410). Se a release for menor, avisa, dizendo que a fonte desse minimo no TDN ainda esta "a confirmar", e propoe a alternativa (ex.: `.prw` ADVPL). Um arquivo malformado e ignorado com um aviso; sem o arquivo, o plugin segue normalmente e sugere criar `.protheus-version`.
-- **Tamanho do identificador**: `User Function` em `.prw` ate 8 caracteres, `Static Function` ate 10, TLPP com `namespace` ate 255. Se o nome excede o limite, o plano nao e aberto: voce escolhe entre encurtar o nome ou migrar para TLPP com `namespace`.
-- **Regras criticas**: o gerador le `skills/advpl-code-generation/critical-rules.md` (palavra-chave de funcao, `namespace` em TLPP, tamanho de identificador) antes de gerar.
+- **Release declarada (`.protheus-version`)**: se o arquivo existir na raiz do projeto, o plugin compara a release com o mínimo da funcionalidade pedida (linha correspondente em `skills/protheus-reference/releases.md`, por exemplo TLPP com MVC ou com `namespace`, 12.1.2410). Se a release for menor, avisa, dizendo que a fonte desse mínimo no TDN ainda está "a confirmar", e propõe a alternativa (ex.: `.prw` ADVPL). Um arquivo malformado é ignorado com um aviso; sem o arquivo, o plugin segue normalmente e sugere criar `.protheus-version`.
+- **Tamanho do identificador**: `User Function` em `.prw` até 8 caracteres, `Static Function` até 10, TLPP com `namespace` até 255. Se o nome excede o limite, o plano não é aberto: você escolhe entre encurtar o nome ou migrar para TLPP com `namespace`.
+- **Regras críticas**: o gerador lê `skills/advpl-code-generation/critical-rules.md` (palavra-chave de função, `namespace` em TLPP, tamanho de identificador) antes de gerar.
 
-## Saida
+## Saída
 
-Um arquivo-fonte completo e compilavel salvo no diretorio do projeto com:
-- Cabecalho de documentacao Protheus.doc
-- Includes apropriados (`#include "totvs.ch"` em minusculas para `.prw`; `tlpp-core.th` / `tlpp-rest.th` para `.tlpp`, mais `totvs.ch` quando o fonte usa recursos do framework)
-- **Linha obrigatoria `namespace custom.<agrupador>.<servico>` para cada arquivo `.tlpp` gerado**
-- Implementacao completa seguindo convencoes
+Um arquivo-fonte completo e compilável salvo no diretório do projeto com:
+- Cabeçalho de documentação Protheus.doc
+- Includes apropriados (`#include "totvs.ch"` em minúsculas para `.prw`; `tlpp-core.th` / `tlpp-rest.th` para `.tlpp`, mais `totvs.ch` quando o fonte usa recursos do framework)
+- **Linha obrigatória `namespace custom.<agrupador>.<servico>` para cada arquivo `.tlpp` gerado**
+- Implementação completa seguindo convenções
 - Tratamento de erros
-- Save/restore de area para operacoes com banco de dados
+- Save/restore de área para operações com banco de dados
 
-### Autoverificacao apos gravar
+### Autoverificação após gravar
 
-No Claude Code, os hooks do plugin rodam o lint nas linhas introduzidas a cada gravacao e convertem o arquivo para Windows-1252 (decodificador proprio, sem `iconv`) no fim do turno. Para lintar o arquivo inteiro sob demanda, use `/advpl-specialist:validate`. A compilacao e a validacao continuam pendentes no TDS / extensao TOTVS do VS Code.
+No Claude Code, os hooks do plugin rodam o lint nas linhas introduzidas a cada gravação e convertem o arquivo para Windows-1252 (decodificador próprio, sem `iconv`) no fim do turno. Para lintar o arquivo inteiro sob demanda, use `/advpl-specialist:validate`. A compilação e a validação continuam pendentes no TDS / extensão TOTVS do VS Code.
 
 ## Cache local de pontos de entrada
 
-Disponivel a partir da v1.1.2. Quando voce gera um ponto de entrada com `/advpl-specialist:generate ponto-entrada NOME`, o plugin aplica uma estrategia de lookup em 2 niveis:
+Disponível a partir da v1.1.2. Quando você gera um ponto de entrada com `/advpl-specialist:generate ponto-entrada NOME`, o plugin aplica uma estratégia de lookup em 2 níveis:
 
-1. **Tier 1 — cache local:** consulta o arquivo `skills/advpl-code-generation/catalogo-top-50-pes.md` do plugin. Se o PE estiver catalogado (cobertura inicial: 20 PEs em COM, FAT, EST, FIN), extrai PARAMIXB, momento, rotina chamadora e retorno diretamente. **Nao consulta o TDN.**
-2. **Tier 2+ — fallback TDN:** se o PE nao esta no cache local, cai na estrategia completa da skill `tdn-lookup` (API REST do Confluence + fallbacks Playwright)
+1. **Tier 1 — cache local:** consulta o arquivo `skills/advpl-code-generation/catalogo-top-50-pes.md` do plugin. Se o PE estiver catalogado (cobertura inicial: 20 PEs em COM, FAT, EST, FIN), extrai PARAMIXB, momento, rotina chamadora e retorno diretamente. **Não consulta o TDN.**
+2. **Tier 2+ — fallback TDN:** se o PE não está no cache local, cai na estratégia completa da skill `tdn-lookup` (API REST do Confluence + fallbacks Playwright)
 
-**Ganho medido:** ~70% menos latencia para PEs comuns, porque o cache responde em zero tokens de rede.
+**Ganho medido:** ~70% menos latência para PEs comuns, porque o cache responde em zero tokens de rede.
 
 ### PEs atualmente catalogados
 
@@ -174,15 +180,15 @@ Disponivel a partir da v1.1.2. Quando voce gera um ponto de entrada com `/advpl-
 - **EST:** MA030TOK, MT240PRO, MT116NT, MT250GRV, MA030GRV
 - **FIN:** F050TIT, F080FIL, M460MVF, MF370FIL, F240FIL
 
-Outros PEs continuam funcionando via TDN — so nao tem o boost do cache.
+Outros PEs continuam funcionando via TDN — só não têm o boost do cache.
 
-### Como sugerir novos PEs para o catalogo
+### Como sugerir novos PEs para o catálogo
 
-Quer que um PE especifico entre no catalogo? Abra uma issue em [github.com/thalysjuvenal/advpl-specialist/issues](https://github.com/thalysjuvenal/advpl-specialist/issues) informando:
+Quer que um PE específico entre no catálogo? Abra uma issue em [github.com/thalysjuvenal/advpl-specialist/issues](https://github.com/thalysjuvenal/advpl-specialist/issues) informando:
 
 - **Nome do PE** e **rotina chamadora** (ex.: `MA440CAN` na `MATA440`)
-- **PARAMIXB** real (validado contra TDN — o plugin **nao aceita PEs inventados no catalogo**)
-- **Link TDN** da documentacao oficial
-- **Modulo** e **momento** de execucao
+- **PARAMIXB** real (validado contra TDN — o plugin **não aceita PEs inventados no catálogo**)
+- **Link TDN** da documentação oficial
+- **Módulo** e **momento** de execução
 
 Roadmap para chegar a 50 PEs catalogados em `skills/advpl-code-generation/catalogo-top-50-pes.md`.

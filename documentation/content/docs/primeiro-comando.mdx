@@ -1,18 +1,18 @@
 ---
 title: Primeiro comando
-description: Tutorial rapido para comecar a usar o advpl-specialist no Claude Code
+description: Tutorial rápido para começar a usar o advpl-specialist no Claude Code
 ---
 
-## Antes de comecar
+## Antes de começar
 
 Certifique-se de que:
 
-1. O plugin esta [instalado](/docs/instalacao)
-2. Voce esta com o Claude Code aberto em um diretorio de projeto Protheus (com arquivos `.prw`, `.tlpp` ou `.ch`)
+1. O plugin está [instalado](/docs/instalacao)
+2. Você está com o Claude Code aberto em um diretório de projeto Protheus (com arquivos `.prw`, `.tlpp` ou `.ch`)
 
-## Gerando sua primeira funcao
+## Gerando sua primeira função
 
-Vamos gerar uma User Function para o modulo de faturamento. No Claude Code, digite:
+Vamos gerar uma User Function para o módulo de faturamento. No Claude Code, digite:
 
 ```bash
 /advpl-specialist:generate function FATA050 --module FAT
@@ -20,47 +20,47 @@ Vamos gerar uma User Function para o modulo de faturamento. No Claude Code, digi
 
 ### O que acontece?
 
-1. O plugin identifica que voce quer gerar uma **funcao** para o modulo **FAT** (Faturamento)
-2. O agent `code-generator` e acionado com a referencia `advpl-code-generation`
-3. O codigo e gerado seguindo as convencoes TOTVS, incluindo:
-   - Cabecalho Protheus.doc com descricao, autor, data e parametros
-   - `#include "totvs.ch"` em minusculas (e nao o obsoleto `protheus.ch`); em `.tlpp` com recursos do framework, `tlpp-core.th` mais `totvs.ch`
-   - Estrutura de funcao com tratamento de erros
-   - Comentarios explicativos
+1. O plugin identifica que você quer gerar uma **função** para o módulo **FAT** (Faturamento)
+2. O agent `code-generator` é acionado com a referência `advpl-code-generation`
+3. O código é gerado seguindo as convenções TOTVS, incluindo:
+   - Cabeçalho Protheus.doc com descrição, autor, data e parâmetros
+   - `#include "totvs.ch"` em minúsculas (e não o obsoleto `protheus.ch`); em `.tlpp` com recursos do framework, `tlpp-core.th` mais `totvs.ch`
+   - Estrutura de função com tratamento de erros
+   - Comentários explicativos
 
-O resultado e um arquivo `.prw` pronto para ser compilado no ambiente Protheus.
+O resultado é um arquivo `.prw` pronto para ser compilado no ambiente Protheus.
 
-## Outros exemplos rapidos
+## Outros exemplos rápidos
 
-### Revisar codigo existente
+### Revisar código existente
 
-Analise um arquivo com foco em boas praticas, performance e seguranca:
+Analise um arquivo com foco em boas práticas, performance e segurança:
 
 ```bash
 /advpl-specialist:review src/FATA001.prw
 ```
 
-O plugin retorna uma analise detalhada com 26 regras de revisao e o catalogo SonarQube de 44 codigos, apontando problemas e sugerindo melhorias.
+O plugin retorna uma análise detalhada com 26 regras de revisão e o catálogo SonarQube de 44 códigos, apontando problemas e sugerindo melhorias.
 
-### Consultar documentacao
+### Consultar documentação
 
-Consulte a documentacao de qualquer funcao nativa do Protheus:
+Consulte a documentação de qualquer função nativa do Protheus:
 
 ```bash
 /advpl-specialist:docs FWExecView
 ```
 
-O plugin busca primeiro na referencia local (180+ funcoes documentadas). Se nao encontrar, consulta automaticamente o TDN (TOTVS Developer Network).
+O plugin busca primeiro na referência local (180+ funções documentadas). Se não encontrar, consulta automaticamente o TDN (TOTVS Developer Network).
 
-### Consultar processos de negocio
+### Consultar processos de negócio
 
-Entenda como funciona uma rotina ou integracao entre modulos:
+Entenda como funciona uma rotina ou integração entre módulos:
 
 ```bash
 /advpl-specialist:process --module FAT --routine MATA461
 ```
 
-O plugin retorna informacoes sobre tabelas envolvidas, parametros MV_*, pontos de entrada disponiveis e integracoes com outros modulos.
+O plugin retorna informações sobre tabelas envolvidas, parâmetros MV_*, pontos de entrada disponíveis e integrações com outros módulos.
 
 ### Diagnosticar erros
 
@@ -70,19 +70,19 @@ Quando encontrar um erro, passe a mensagem diretamente:
 /advpl-specialist:diagnose "Variable does not exist: cCodCli"
 ```
 
-O plugin analisa a mensagem de erro, identifica a causa provavel e sugere a correcao.
+O plugin analisa a mensagem de erro, identifica a causa provável e sugere a correção.
 
-### Explicar codigo para leigos
+### Explicar código para leigos
 
-Precisa explicar uma customizacao para um consultor funcional?
+Precisa explicar uma customização para um consultor funcional?
 
 ```bash
 /advpl-specialist:explain src/MATA461.prw --level funcional
 ```
 
-O plugin gera uma explicacao em linguagem simples, sem termos tecnicos, focada no que o codigo faz do ponto de vista do negocio.
+O plugin gera uma explicação em linguagem simples, sem termos técnicos, focada no que o código faz do ponto de vista do negócio.
 
-### Gerar dicionario SX
+### Gerar dicionário SX
 
 Descreva os campos que precisa em linguagem natural e gere o script:
 
@@ -90,14 +90,14 @@ Descreva os campos que precisa em linguagem natural e gere o script:
 /advpl-specialist:sxgen --type sx3
 ```
 
-O plugin pergunta quais campos voce precisa e gera o script completo de dicionario SX3 com validacoes, pictures, triggers e gatilhos.
+O plugin pergunta quais campos você precisa e gera o script completo de dicionário SX3 com validações, pictures, triggers e gatilhos.
 
 ## Dica: todos os comandos
 
-Para ver a lista completa de comandos disponiveis, consulte a pagina de [Comandos](/docs/comandos).
+Para ver a lista completa de comandos disponíveis, consulte a página de [Comandos](/docs/comandos/generate).
 
-## Proximos passos
+## Próximos passos
 
-- [Comandos](/docs/comandos) — Referencia completa de todos os 12 comandos
-- [Agentes](/docs/agentes) — Como funcionam os 10 agentes especializados
-- [Skills](/docs/skills) — As 14 bases de conhecimento do plugin
+- [Comandos](/docs/comandos/generate) — Referência completa de todos os 16 comandos
+- [Agentes](/docs/agentes/code-generator) — Como funcionam os 10 agentes especializados
+- [Skills](/docs/skills/advpl-code-generation) — As 19 bases de conhecimento do plugin

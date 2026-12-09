@@ -3,7 +3,11 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Script from 'next/script';
 import CustomSearchDialog from '@/components/search-dialog';
+import { getPluginStats } from '@/lib/plugin-stats';
+import { fontBody, fontDisplay, fontMono } from './fonts';
 import './global.css';
+
+const { commands, agents, skills } = getPluginStats();
 
 export const metadata: Metadata = {
   title: {
@@ -17,8 +21,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'advpl-specialist',
-    description:
-      'Plugin para Claude Code especializado em ADVPL e TLPP para desenvolvimento no ecossistema TOTVS Protheus. 16 comandos, 10 agentes, 19 skills.',
+    description: `Plugin para Claude Code especializado em ADVPL e TLPP para desenvolvimento no ecossistema TOTVS Protheus. ${commands} comandos, ${agents} agentes, ${skills} skills.`,
     url: 'https://thalysjuvenal.github.io/advpl-specialist',
     siteName: 'advpl-specialist',
     type: 'website',
@@ -43,7 +46,11 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html
+      lang="pt-BR"
+      className={`${fontDisplay.variable} ${fontBody.variable} ${fontMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-KMBZRYWHNM"
@@ -71,11 +78,11 @@ export default function Layout({ children }: { children: ReactNode }) {
             translations: {
               search: 'Pesquisar',
               searchNoResult: 'Nenhum resultado encontrado',
-              toc: 'Nesta pagina',
-              tocNoHeadings: 'Sem topicos',
-              lastUpdate: 'Ultima atualizacao',
+              toc: 'Nesta página',
+              tocNoHeadings: 'Sem tópicos',
+              lastUpdate: 'Última atualização',
               chooseLanguage: 'Escolher idioma',
-              nextPage: 'Proxima',
+              nextPage: 'Próxima',
               previousPage: 'Anterior',
               chooseTheme: 'Alternar tema',
               editOnGithub: 'Editar no GitHub',

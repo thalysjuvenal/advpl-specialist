@@ -1,37 +1,37 @@
 ---
-title: Validacao
-description: Hook de lint, regras ADV001 a ADV022, .advpl-specialist-ignore, /validate, .protheus-version, conversao de encoding e uso no Windows
+title: Validação
+description: Hook de lint, regras ADV001 a ADV022, .advpl-specialist-ignore, /validate, .protheus-version, conversão de encoding e uso no Windows
 ---
 
-# Validacao automatica
+# Validação automática
 
-O plugin valida o codigo ADVPL/TLPP que a IA grava, sem depender de compilador. Sao tres mecanismos independentes: o **hook de lint**, o **hook de encoding** e o comando `/validate`. Nenhum deles substitui a compilacao e a validacao no TDS / extensao TOTVS do VS Code, que continuam pendentes.
+O plugin valida o código ADVPL/TLPP que a IA grava, sem depender de compilador. São três mecanismos independentes: o **hook de lint**, o **hook de encoding** e o comando `/validate`. Nenhum deles substitui a compilação e a validação no TDS / extensão TOTVS do VS Code, que continuam pendentes.
 
 ## Hook de lint (Claude Code)
 
-Depois de cada `Write`, `Edit` ou `MultiEdit`, o hook PostToolUse roda o motor `skills/advpl-code-review/scripts/advpl-lint.sh` sobre o arquivo gravado. O hook PreToolUse guarda antes um snapshot do arquivo, para que o lint avalie so o que a IA mudou.
+Depois de cada `Write`, `Edit` ou `MultiEdit`, o hook PostToolUse roda o motor `skills/advpl-code-review/scripts/advpl-lint.sh` sobre o arquivo gravado. O hook PreToolUse guarda antes um snapshot do arquivo, para que o lint avalie só o que a IA mudou.
 
-- **Linhas introduzidas:** so sao acusadas as linhas ausentes do conteudo anterior. Codigo legado que ja estava no arquivo nao gera achado.
+- **Linhas introduzidas:** só são acusadas as linhas ausentes do conteúdo anterior. Código legado que já estava no arquivo não gera achado.
 - **Erros bloqueiam:** o hook devolve os achados ao Claude, que corrige as linhas.
-- **Avisos nao bloqueiam:** entram como contexto adicional para a IA avaliar e corrigir quando fizer sentido.
-- **Regras de escopo `file`:** rodam apenas em arquivo novo ou no `/validate`, nunca em edicao de arquivo existente.
-- **Extensoes:** `.prw`, `.prx`, `.tlpp` e `.th`, sem diferenciar caixa.
+- **Avisos não bloqueiam:** entram como contexto adicional para a IA avaliar e corrigir quando fizer sentido.
+- **Regras de escopo `file`:** rodam apenas em arquivo novo ou no `/validate`, nunca em edição de arquivo existente.
+- **Extensões:** `.prw`, `.prx`, `.tlpp` e `.th`, sem diferenciar caixa.
 
 Cada achado sai no formato `ARQUIVO:LINHA: error|warning ID MENSAGEM [REF]`, seguido do resumo `advpl-lint: N error(s), M warning(s), K suppressed`.
 
 ## Regras ADV001 a ADV022
 
-A fonte unica das regras e `skills/advpl-code-review/scripts/advpl-lint.rules`, usada pelos dois motores (bash e PowerShell), que imprimem a mesma saida. A coluna Ref traz o codigo do catalogo SonarQube, quando existe. Regras `error` cobrem padroes sem uso legitimo; padroes heuristicos ou possivelmente legitimos sao `warn`.
+A fonte única das regras é `skills/advpl-code-review/scripts/advpl-lint.rules`, usada pelos dois motores (bash e PowerShell), que imprimem a mesma saída. A coluna Ref traz o código do catálogo SonarQube, quando existe. Regras `error` cobrem padrões sem uso legítimo; padrões heurísticos ou possivelmente legítimos são `warn`.
 
 | ID | Severidade | Escopo | O que detecta | Ref |
 |---|---|---|---|---|
 | ADV001 | error | line | `#include "protheus.ch"` (obsoleto; use `totvs.ch`) | - |
-| ADV002 | error | line | include fora do padrao (diretiva ou nome em maiusculas) | CA3001 |
+| ADV002 | error | line | include fora do padrão (diretiva ou nome em maiúsculas) | CA3001 |
 | ADV003 | error | line | `ConOut()`, `OutErr()` e `?` (use `FWLogMsg()`) | CA1004 |
-| ADV004 | error | line | `StaticCall()` (funcao restrita) | CA2022 |
-| ADV005 | error | line | `PTInternal()` (funcao restrita) | CA2023 |
-| ADV006 | error | line | atribuicao a `__cUserID` (somente leitura) | CA2024 |
-| ADV007 | error | line | atribuicao a `cEmpAnt` (somente leitura) | CA2025 |
+| ADV004 | error | line | `StaticCall()` (função restrita) | CA2022 |
+| ADV005 | error | line | `PTInternal()` (função restrita) | CA2023 |
+| ADV006 | error | line | atribuição a `__cUserID` (somente leitura) | CA2024 |
+| ADV007 | error | line | atribuição a `cEmpAnt` (somente leitura) | CA2025 |
 | ADV008 | error | line | `DbSelectArea` direto em SX*, SM0 ou SIX | CA2000-CA2013 |
 | ADV009 | warn | line | `IIf()` inline | CA4000 |
 | ADV010 | error | line | `DbCreate()` e `MsCreate()` (era ISAM) | CA1000 |
@@ -39,29 +39,29 @@ A fonte unica das regras e `skills/advpl-code-review/scripts/advpl-lint.rules`, 
 | ADV012 | error | line | dica `WITH(NOLOCK)` | - |
 | ADV013 | error | line | `using namespace tlpp.*` (exceto `tlpp.probat`) | - |
 | ADV014 | error | line | caractere U+FFFD (arquivo salvo com encoding errado) | CA0000 |
-| ADV015 | warn | line | possivel concatenacao em SQL (injecao) | CA2050 |
-| ADV016 | error | line | `Local` redeclarando variavel de ambiente (`cEmpAnt`, `cFilAnt`, `dDataBase`...) | - |
-| ADV017 | warn | line | funcao sem suporte TOTVS (lista de funcoes restritas) | - |
-| ADV018 | warn | line | campo ausente de `sx3-common-fields.md` (campos `_X*` sao aceitos) | - |
+| ADV015 | warn | line | possível concatenação em SQL (injeção) | CA2050 |
+| ADV016 | error | line | `Local` redeclarando variável de ambiente (`cEmpAnt`, `cFilAnt`, `dDataBase`...) | - |
+| ADV017 | warn | line | função sem suporte TOTVS (lista de funções restritas) | - |
+| ADV018 | warn | line | campo ausente de `sx3-common-fields.md` (campos `_X*` são aceitos) | - |
 | ADV019 | warn | file | fonte `.tlpp` sem `#include "tlpp-core.th"` | - |
-| ADV020 | warn | file | `RecLock()` sem `MsUnlock()` correspondente na mesma funcao | - |
-| ADV021 | warn | file | variavel atribuida sem declaracao | - |
-| ADV022 | error | line | `EndSQL` que nao comeca na coluna 1 (erro C2001 do TDN) | - |
+| ADV020 | warn | file | `RecLock()` sem `MsUnlock()` correspondente na mesma função | - |
+| ADV021 | warn | file | variável atribuída sem declaração | - |
+| ADV022 | error | line | `EndSQL` que não começa na coluna 1 (erro C2001 do TDN) | - |
 
-As mensagens completas, em portugues, e as expressoes de cada regra estao no arquivo `advpl-lint.rules`.
+As mensagens completas, em português, e as expressões de cada regra estão no arquivo `advpl-lint.rules`.
 
 ## .advpl-specialist-ignore
 
-Para suprimir falsos positivos, crie `.advpl-specialist-ignore` na raiz do projeto. O hook usa o arquivo quando ele existe e e legivel; o `/validate` e o motor tambem o leem a partir do diretorio de execucao. Uma diretiva por linha:
+Para suprimir falsos positivos, crie `.advpl-specialist-ignore` na raiz do projeto. O hook usa o arquivo quando ele existe e é legível; o `/validate` e o motor também o leem a partir do diretório de execução. Uma diretiva por linha:
 
 | Diretiva | Efeito |
 |---|---|
-| `rule ID` | desliga a regra pelo ID (`ADV009`) ou pela referencia (`CA4000`) |
-| `field NOME` | aceita o campo no ADV018 (por exemplo, um campo que voce ja confirmou no SX3) |
-| `function NOME` | aceita a funcao na regra de funcao sem suporte (ADV017) |
+| `rule ID` | desliga a regra pelo ID (`ADV009`) ou pela referência (`CA4000`) |
+| `field NOME` | aceita o campo no ADV018 (por exemplo, um campo que você já confirmou no SX3) |
+| `function NOME` | aceita a função na regra de função sem suporte (ADV017) |
 | `path GLOB` | ignora os arquivos cujo caminho casa com o glob (`legacy/**`) |
 
-Linhas iniciadas por `#` sao comentarios; linhas vazias, espacos nas pontas e CRLF sao tolerados. Uma diretiva desconhecida ou malformada gera um aviso no stderr e a linha e ignorada. Os achados suprimidos aparecem no contador `suppressed` do resumo.
+Linhas iniciadas por `#` são comentários; linhas vazias, espaços nas pontas e CRLF são tolerados. Uma diretiva desconhecida ou malformada gera um aviso no stderr e a linha é ignorada. Os achados suprimidos aparecem no contador `suppressed` do resumo.
 
 ```text
 # Fontes legados que nao serao tocados
@@ -73,55 +73,55 @@ function MinhaFuncaoLegada
 
 ## /validate
 
-O comando `/advpl-specialist:validate <arquivo|glob|diretorio>...` valida fontes sob demanda e nao edita nada. Ele roda o lint sobre o arquivo inteiro (`--scope all`, incluindo as regras de arquivo ADV019 a ADV021 que o hook pula em edicoes), depois faz uma passada semantica (S1 a S6) com as skills de referencia e fecha com um relatorio unico: resumo, erros, avisos, suprimidos pelo `.advpl-specialist-ignore` e achados semanticos. Com `--errors-only`, a secao de avisos e omitida. O relatorio sempre termina lembrando que a compilacao e a validacao no TDS continuam pendentes.
+O comando `/advpl-specialist:validate <arquivo|glob|diretorio>...` valida fontes sob demanda e não edita nada. Ele roda o lint sobre o arquivo inteiro (`--scope all`, incluindo as regras de arquivo ADV019 a ADV021 que o hook pula em edições), depois faz uma passada semântica (S1 a S6) com as skills de referência e fecha com um relatório único: resumo, erros, avisos, suprimidos pelo `.advpl-specialist-ignore` e achados semânticos. Com `--errors-only`, a seção de avisos é omitida. O relatório sempre termina lembrando que a compilação e a validação no TDS continuam pendentes.
 
-Nas outras IAs, o comando e compilado a partir de `ai-commands/src/validate.md` para `.github/prompts/validate.prompt.md`, `.cursor/commands/validate.md` e `.gemini/commands/validate.toml`. Veja [Outras IAs](/docs/outras-ias).
+Nas outras IAs, o comando é compilado a partir de `ai-commands/src/validate.md` para `.github/prompts/validate.prompt.md`, `.cursor/commands/validate.md` e `.gemini/commands/validate.toml`. Veja [Outras IAs](/docs/outras-ias).
 
 ## .protheus-version
 
-Coloque na raiz do projeto um arquivo `.protheus-version` com uma unica release no formato `12.1.N`, por exemplo `12.1.2410`. Os comandos `/generate`, `/migrate` e `/smartx` leem o arquivo e consultam a tabela de `skills/protheus-reference/releases.md` para avisar quando o recurso pedido exige uma release maior (por exemplo, TLPP com MVC ou com `namespace` pedem 12.1.2410). A comparacao usa o terceiro componente como inteiro.
+Coloque na raiz do projeto um arquivo `.protheus-version` com uma única release no formato `12.1.N`, por exemplo `12.1.2410`. Os comandos `/generate`, `/migrate` e `/smartx` leem o arquivo e consultam a tabela de `skills/protheus-reference/releases.md` para avisar quando o recurso pedido exige uma release maior (por exemplo, TLPP com MVC ou com `namespace` pedem 12.1.2410). A comparação usa o terceiro componente como inteiro.
 
-Se o conteudo for invalido (vazio, varias linhas, `12.1` sem numero final, nao numerico), o arquivo e ignorado e a IA avisa o usuario. Sem o arquivo, o fluxo segue normal e o comando sugere criar um.
+Se o conteúdo for inválido (vazio, várias linhas, `12.1` sem número final, não numérico), o arquivo é ignorado e a IA avisa o usuário. Sem o arquivo, o fluxo segue normal e o comando sugere criar um.
 
 ## Hook de encoding
 
-O Protheus compila fontes em Windows-1252, enquanto as IAs gravam UTF-8. No Claude Code, o plugin devolve o fonte para Windows-1252 no **fim do turno**, com `skills/advpl-code-generation/scripts/convert-encoding.sh --translit`. A conversao usa um decodificador proprio, sem `iconv`.
+O Protheus compila fontes em Windows-1252, enquanto as IAs gravam UTF-8. No Claude Code, o plugin devolve o fonte para Windows-1252 no **fim do turno**, com `skills/advpl-code-generation/scripts/convert-encoding.sh --translit`. A conversão usa um decodificador próprio, sem `iconv`.
 
-- Cada `Write`, `Edit` ou `MultiEdit` de um fonte registra o arquivo em uma lista da sessao, faz o lint das linhas introduzidas e avisa na hora sobre caracteres sem equivalente em Windows-1252. O hook `Stop` converte os arquivos da lista; o `SessionEnd` tambem converte.
-- O `Stop` so converte quando nao ha trabalho de agente em segundo plano em andamento. Se houver, ele espera um proximo `Stop` e, quando algum fonte da lista ainda esta em UTF-8, mostra um aviso curto.
-- Um caractere sem equivalente em Windows-1252 (emoji, kanji, setas) vira `?`, e uma nota visivel e nao bloqueante avisa quais arquivos tiveram essa troca. Falhas e transliteracoes tambem aparecem como mensagem do sistema.
-- Se o arquivo ja contem U+FFFD, a conversao e pulada, com aviso, para nao esconder a corrupcao; o ADV014 acusa a linha.
-- Extensoes convertidas: `.prw`, `.tlpp`, `.prx`, `.ch`, `.th`, `.prg`, `.apw`, `.aph` e `.tlh`.
-- O script avulso e **estrito por padrao**: com caractere incompativel, o arquivo falha sem ser alterado, a menos que voce passe `--translit`.
+- Cada `Write`, `Edit` ou `MultiEdit` de um fonte registra o arquivo em uma lista da sessão, faz o lint das linhas introduzidas e avisa na hora sobre caracteres sem equivalente em Windows-1252. O hook `Stop` converte os arquivos da lista; o `SessionEnd` também converte.
+- O `Stop` só converte quando não há trabalho de agente em segundo plano em andamento. Se houver, ele espera um próximo `Stop` e, quando algum fonte da lista ainda está em UTF-8, mostra um aviso curto.
+- Um caractere sem equivalente em Windows-1252 (emoji, kanji, setas) vira `?`, e uma nota visível e não bloqueante avisa quais arquivos tiveram essa troca. Falhas e transliterações também aparecem como mensagem do sistema.
+- Se o arquivo já contém U+FFFD, a conversão é pulada, com aviso, para não esconder a corrupção; o ADV014 acusa a linha.
+- Extensões convertidas: `.prw`, `.tlpp`, `.prx`, `.ch`, `.th`, `.prg`, `.apw`, `.aph` e `.tlh`.
+- O script avulso é **estrito por padrão**: com caractere incompatível, o arquivo falha sem ser alterado, a menos que você passe `--translit`.
 
 ### Editar um fonte legado em CP1252
 
-O Claude Code (2.1.332) recusa `Edit` e `Write` em arquivo que nao e UTF-8, e essa recusa acontece antes de qualquer hook. Um fonte em CP1252 com acento nao pode ser editado direto. O fluxo do plugin:
+O Claude Code (2.1.332) recusa `Edit` e `Write` em arquivo que não é UTF-8, e essa recusa acontece antes de qualquer hook. Um fonte em CP1252 com acento não pode ser editado direto. O fluxo do plugin:
 
-1. Quando o Claude le um fonte `.prw`, `.prx`, `.tlpp` ou `.th` em CP1252, um hook PostToolUse(Read) manda rodar `convert-encoding.sh --to-utf8 <arquivo>` e depois editar, e registra o arquivo.
-2. O Claude roda o conversor e pode editar o arquivo varias vezes. O arquivo fica em UTF-8 durante o turno.
-3. Um hook PostToolUse(Bash) tambem registra os alvos de comandos `--to-utf8`, com analise conservadora do comando.
+1. Quando o Claude lê um fonte `.prw`, `.prx`, `.tlpp` ou `.th` em CP1252, um hook PostToolUse(Read) manda rodar `convert-encoding.sh --to-utf8 <arquivo>` e depois editar, e registra o arquivo.
+2. O Claude roda o conversor e pode editar o arquivo várias vezes. O arquivo fica em UTF-8 durante o turno.
+3. Um hook PostToolUse(Bash) também registra os alvos de comandos `--to-utf8`, com análise conservadora do comando.
 4. No fim do turno, o `Stop` devolve o arquivo para Windows-1252, como descrito acima.
 
-Se o turno terminar de forma anormal (Ctrl+C, erro de API), o arquivo continua em UTF-8 ate o proximo `Stop` ou `SessionEnd` da mesma sessao; a lista deixada por outra sessao nao e retomada, mas o `SessionStart` da sessao seguinte cita os fontes dela, sem converter nada. Nesse caso, rode `convert-encoding.sh <arquivo>` (ou `-r <pasta>`) para devolve-los ao Windows-1252; o `/advpl-specialist:validate` nao converte o encoding. Para desistir da edicao, rode o mesmo conversor sem `--to-utf8`.
+Se o turno terminar de forma anormal (Ctrl+C, erro de API), o arquivo continua em UTF-8 até o próximo `Stop` ou `SessionEnd` da mesma sessão; a lista deixada por outra sessão não é retomada, mas o `SessionStart` da sessão seguinte cita os fontes dela, sem converter nada. Nesse caso, rode `convert-encoding.sh <arquivo>` (ou `-r <pasta>`) para devolvê-los ao Windows-1252; o `/advpl-specialist:validate` não converte o encoding. Para desistir da edição, rode o mesmo conversor sem `--to-utf8`.
 
-Os comandos `/document`, `/refactor` e `/migrate` convertem antes os alvos CP1252 existentes, porque seus agentes nao tem Bash. `/refactor` e `/migrate` fazem isso logo antes das edicoes, depois da aprovacao.
+Os comandos `/document`, `/refactor` e `/migrate` convertem antes os alvos CP1252 existentes, porque seus agentes não têm Bash. `/refactor` e `/migrate` fazem isso logo antes das edições, depois da aprovação.
 
-Rodar o conversor exige permissao de Bash, que pode ser concedida uma vez com uma regra de permissao (confira a sintaxe na documentacao de permissoes do Claude Code). Editar por `sed` ou outro shell pula o lint: rode `/advpl-specialist:validate` depois.
+Rodar o conversor exige permissão de Bash, que pode ser concedida uma vez com uma regra de permissão (confira a sintaxe na documentação de permissões do Claude Code). Editar por `sed` ou outro shell pula o lint: rode `/advpl-specialist:validate` depois.
 
 Limites do `--to-utf8`:
 
-- os 5 bytes indefinidos no CP1252 (0x81, 0x8D, 0x8F, 0x90 e 0x9D) fazem o arquivo falhar, sem alteracao;
-- um arquivo CP1252 cujos bytes altos formam UTF-8 valido e tratado como `already-utf8`;
-- BOM antes de texto CP1252 vira `ï»¿` visivel;
-- arquivos so com ASCII nao sao afetados;
+- os 5 bytes indefinidos no CP1252 (0x81, 0x8D, 0x8F, 0x90 e 0x9D) fazem o arquivo falhar, sem alteração;
+- um arquivo CP1252 cujos bytes altos formam UTF-8 válido é tratado como `already-utf8`;
+- BOM antes de texto CP1252 vira `ï»¿` visível;
+- arquivos só com ASCII não são afetados;
 - a ida e volta preserva os bytes fora das linhas editadas.
 
 ## Windows
 
-Os hooks sao scripts bash e precisam do Git Bash no Windows. O Claude Code executa os hooks pelo Git Bash quando ele esta instalado; sem ele, os hooks rodam no PowerShell e podem nao executar ou exibir um erro nao bloqueante em quase toda chamada de ferramenta, porque ha hooks para Read, Bash, Write e Edit. Apenas o hook PreToolUse declara `onFailure: continue`; PostToolUse e SessionStart nao tem esse campo.
+Os hooks são scripts bash e precisam do Git Bash no Windows. O Claude Code executa os hooks pelo Git Bash quando ele está instalado; sem ele, os hooks rodam no PowerShell e podem não executar ou exibir um erro não bloqueante em quase toda chamada de ferramenta, porque há hooks para Read, Bash, Write e Edit. Apenas o hook PreToolUse declara `onFailure: continue`; PostToolUse e SessionStart não têm esse campo.
 
-Para uso manual sem bash, as skills trazem gemeos em PowerShell, com a mesma saida:
+Para uso manual sem bash, as skills trazem gêmeos em PowerShell, com a mesma saída:
 
 ```powershell
 pwsh -NoProfile -ExecutionPolicy Bypass -File skills/advpl-code-review/scripts/advpl-lint.ps1 --scope all .\src\FATA001.prw
