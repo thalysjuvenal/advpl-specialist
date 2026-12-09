@@ -115,6 +115,7 @@ test('docs não carregam código da home (gsap, lenis) nem pré-carregam a home'
   await page.goto('docs/comandos/validate');
   await page.waitForLoadState('networkidle');
   await page.evaluate(() => new Promise<void>((resolve) => {
+    // dois ciclos ociosos: dão ao Next a chance de disparar o prefetch antes da asserção negativa
     requestIdleCallback(() => requestIdleCallback(() => resolve()));
   }));
   await page.waitForLoadState('networkidle');

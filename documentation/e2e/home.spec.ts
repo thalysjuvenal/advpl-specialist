@@ -13,6 +13,14 @@ const lerEsquema = (page: import('@playwright/test').Page) => page.evaluate(() =
   getComputedStyle(document.body).colorScheme,
 ]);
 
+// Espera a página assentar (hidratação e next-themes) e exige a leitura clara; networkidle antes evita passar no valor pré-hidratação.
+const esperarEsquemaClaro = async (page: import('@playwright/test').Page) => {
+  await page.waitForLoadState('networkidle');
+  await expect(async () => {
+    expect(await lerEsquema(page)).toEqual(['light', 'light']);
+  }).toPass();
+};
+
 test('home ignora o tema escuro salvo', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
   await page.goto('./');
@@ -21,21 +29,21 @@ test('home ignora o tema escuro salvo', async ({ page }) => {
     getComputedStyle(document.querySelector('.home-root')!).backgroundColor,
   ]);
   expect(bg).toEqual(['rgb(242, 239, 231)', 'rgb(242, 239, 231)']);
-  expect(await lerEsquema(page)).toEqual(['light', 'light']);
+  await esperarEsquemaClaro(page);
   await expect(page.getByRole('button', { name: /tema|theme/i })).toHaveCount(0);
 });
 
 test('home mantém color-scheme claro para visitante novo (sem tema salvo)', async ({ page }) => {
   await page.goto('./');
-  await expect.poll(() => lerEsquema(page)).toEqual(['light', 'light']);
+  await esperarEsquemaClaro(page);
 });
 
 test('404 mantém color-scheme claro com e sem tema salvo', async ({ page }) => {
   await page.goto('nao-existe');
-  await expect.poll(() => lerEsquema(page)).toEqual(['light', 'light']);
+  await esperarEsquemaClaro(page);
   await page.evaluate(() => localStorage.setItem('theme', 'dark'));
   await page.goto('nao-existe');
-  await expect.poll(() => lerEsquema(page)).toEqual(['light', 'light']);
+  await esperarEsquemaClaro(page);
 });
 
 test('rodapé tem o aviso legal acentuado', async ({ page }) => {
