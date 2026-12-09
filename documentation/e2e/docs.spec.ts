@@ -114,7 +114,10 @@ test('docs não carregam código da home (gsap, lenis) nem pré-carregam a home'
   page.on('response', (r) => { if (/\.(js|css)(\?|$)/.test(r.url()) || r.url().includes('/advpl-specialist/__next')) urls.push(r.url()); });
   await page.goto('docs/comandos/validate');
   await page.waitForLoadState('networkidle');
-  await page.waitForTimeout(500);
+  await page.evaluate(() => new Promise<void>((resolve) => {
+    requestIdleCallback(() => requestIdleCallback(() => resolve()));
+  }));
+  await page.waitForLoadState('networkidle');
   const bodies = await Promise.all(
     urls.filter((u) => /\.js(\?|$)/.test(u)).map(async (u) => (await (await page.request.get(u)).text())),
   );

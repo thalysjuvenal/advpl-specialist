@@ -27,18 +27,15 @@ test('home ignora o tema escuro salvo', async ({ page }) => {
 
 test('home mantém color-scheme claro para visitante novo (sem tema salvo)', async ({ page }) => {
   await page.goto('./');
-  await page.waitForTimeout(300);
-  expect(await lerEsquema(page)).toEqual(['light', 'light']);
+  await expect.poll(() => lerEsquema(page)).toEqual(['light', 'light']);
 });
 
 test('404 mantém color-scheme claro com e sem tema salvo', async ({ page }) => {
   await page.goto('nao-existe');
-  await page.waitForTimeout(300);
-  expect(await lerEsquema(page)).toEqual(['light', 'light']);
+  await expect.poll(() => lerEsquema(page)).toEqual(['light', 'light']);
   await page.evaluate(() => localStorage.setItem('theme', 'dark'));
   await page.goto('nao-existe');
-  await page.waitForTimeout(300);
-  expect(await lerEsquema(page)).toEqual(['light', 'light']);
+  await expect.poll(() => lerEsquema(page)).toEqual(['light', 'light']);
 });
 
 test('rodapé tem o aviso legal acentuado', async ({ page }) => {
@@ -110,11 +107,9 @@ test.describe('390px', () => {
     await page.goto('./');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.locator('[data-section="how"]').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(300);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.locator('#instalar').scrollIntoViewIfNeeded();
-    await page.waitForTimeout(300);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.locator('[data-section="how"]').scrollIntoViewIfNeeded();
     const tops = await page.locator('[data-section="how"] [data-step]').evaluateAll(els => els.map(e => e.getBoundingClientRect().top + scrollY));
     for (let i = 1; i < tops.length; i++) expect(tops[i]).toBeGreaterThan(tops[i - 1]);
