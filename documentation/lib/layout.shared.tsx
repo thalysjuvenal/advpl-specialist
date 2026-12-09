@@ -37,17 +37,13 @@ export function baseOptions(repo?: RepoStats, version?: string): BaseLayoutProps
       ...(repo
         ? [
             {
-              type: 'custom' as const,
-              children: (
-                <a
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  aria-label={`${repo.stars} estrelas no GitHub`}
-                  className="text-sm text-fd-muted-foreground transition-colors hover:text-fd-accent-foreground"
-                >
-                  {`★ ${repo.stars}`}
-                </a>
+              url: GITHUB_URL,
+              external: true,
+              text: (
+                <>
+                  <span aria-hidden="true">{`★ ${repo.stars}`}</span>
+                  <span className="sr-only">{`${repo.stars} estrelas no GitHub`}</span>
+                </>
               ),
             },
           ]

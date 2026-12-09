@@ -19,7 +19,7 @@ test('cabeçalho das docs mostra logotipo, versão e links no chrome visível', 
   await expect(news).toBeVisible();
   await expect(news).toHaveAttribute('href', '/advpl-specialist/docs/changelog');
 
-  const stars = header.filter({ hasText: /^★ \d+$/ });
+  const stars = header.filter({ has: page.locator('span[aria-hidden="true"]', { hasText: /^★ \d+$/ }) });
   await expect(stars).toBeVisible();
   await expect(stars).toHaveAttribute('href', 'https://github.com/thalysjuvenal/advpl-specialist');
 });
@@ -27,6 +27,16 @@ test('cabeçalho das docs mostra logotipo, versão e links no chrome visível', 
 test('link de estrelas tem nome descritivo', async ({ page }) => {
   await page.goto('docs');
   await expect(page.getByRole('link', { name: /^\d+ estrelas no GitHub$/ }).first()).toBeVisible();
+});
+
+test('link de estrelas no menu do celular tem área de toque de pelo menos 24px', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto('docs');
+  await page.getByRole('button', { name: 'Open Sidebar' }).click();
+  const stars = page.getByRole('link', { name: /^\d+ estrelas no GitHub$/ }).filter({ visible: true }).first();
+  await expect(stars).toBeVisible();
+  const box = await stars.boundingBox();
+  expect(box!.height).toBeGreaterThanOrEqual(24);
 });
 
 test('docs abrem no tema escuro com destaque teal', async ({ page }) => {
@@ -129,7 +139,9 @@ test('docs não carregam código da home (gsap, lenis) nem pré-carregam a home'
 });
 
 test('stats.json traz os mesmos números da og:description', async ({ page, request }) => {
-  const s = await (await request.get('stats.json')).json();
+  const res = await request.get('stats.json');
+  expect(res.ok()).toBe(true);
+  const s = await res.json();
   await page.goto('./');
   const desc = await page.locator('meta[property="og:description"]').getAttribute('content');
   expect(desc).toContain(`${s.commands} comandos, ${s.agents} agentes, ${s.skills} skills`);
