@@ -13,12 +13,16 @@ const lerEsquema = (page: import('@playwright/test').Page) => page.evaluate(() =
   getComputedStyle(document.body).colorScheme,
 ]);
 
-// Espera a página assentar (hidratação e next-themes) e exige a leitura clara; networkidle antes evita passar no valor pré-hidratação.
+// Garante: rede ociosa (networkidle) e duas leituras seguidas, separadas por dois quadros de animação, ambas claras.
 const esperarEsquemaClaro = async (page: import('@playwright/test').Page) => {
   await page.waitForLoadState('networkidle');
   await expect(async () => {
     expect(await lerEsquema(page)).toEqual(['light', 'light']);
-  }).toPass();
+    await page.evaluate(() => new Promise<void>((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
+    }));
+    expect(await lerEsquema(page)).toEqual(['light', 'light']);
+  }).toPass({ timeout: 10_000 });
 };
 
 test('home ignora o tema escuro salvo', async ({ page }) => {
