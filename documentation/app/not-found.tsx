@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Logo } from '@/components/logo';
+import './home-base.css';
 import './not-found.css';
 
 export const metadata: Metadata = { title: 'Página não encontrada' };

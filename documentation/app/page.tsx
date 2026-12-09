@@ -9,6 +9,7 @@ import { SiteHeader } from '@/components/home/site-header';
 import { Statement } from '@/components/home/statement';
 import { getRepoStats } from '@/lib/github-stats';
 import { getPluginStats } from '@/lib/plugin-stats';
+import './home-base.css';
 import './home.css';
 
 export default async function Home() {
