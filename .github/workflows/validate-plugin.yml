@@ -318,5 +318,8 @@ jobs:
       - name: Números do site
         run: bash ../scripts/check-site-stats.sh out
 
+      - name: Links e recursos do site
+        run: npm run check:links
+
       - name: Testes unitários
         run: npm test
