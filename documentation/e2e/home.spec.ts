@@ -137,7 +137,18 @@ test('instalação tem os dois comandos e o botão copia', async ({ page, contex
   await expect(inst).toContainText('npx skills add thalysjuvenal/advpl-specialist');
   await inst.getByRole('button', { name: 'Copiar' }).last().click();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('npx skills add thalysjuvenal/advpl-specialist');
-  await expect(inst.getByRole('button', { name: 'Copiado' })).toBeVisible();
+  await expect(inst.getByRole('status').filter({ hasText: 'Copiado' })).toHaveCount(1);
+});
+
+test('Copiar anuncia o estado num status fora do botão e mantém o nome', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto('./#instalar');
+  const btn = page.locator('[data-section="install"] .home-copy').first();
+  const antes = await btn.getAttribute('aria-label');
+  await btn.click();
+  await expect(page.locator('[data-section="install"] [role="status"]').first()).toHaveText('Copiado');
+  expect(await btn.getAttribute('aria-label')).toBe(antes);
+  expect(await btn.locator('[aria-live]').count()).toBe(0);
 });
 
 test('nenhum texto promete compilação', async ({ page }) => {
@@ -201,6 +212,17 @@ test('hierarquia de títulos sem saltos (h1 → h2 → h3)', async ({ page }) =>
 
 test.describe('desktop 1440x900', () => {
   test.use({ viewport: { width: 1440, height: 900 } });
+  test('etapas futuras da seção presa têm opacidade mínima de 0,5', async ({ page }) => {
+    await page.goto('./');
+    await page.locator('[data-section="how"]').scrollIntoViewIfNeeded();
+    await expect.poll(() => page.evaluate(async () => {
+      const off = document.querySelector('.home-how.is-pinned .home-step:not(.on)');
+      if (!off) return null;
+      // espera a transição de opacidade terminar, senão lê um valor intermediário
+      await Promise.all(off.getAnimations().map((a) => a.finished));
+      return Number(getComputedStyle(off).opacity);
+    })).toBeGreaterThanOrEqual(0.5);
+  });
   test('link direto para /#instalar chega à seção mesmo com a seção presa', async ({ page }) => {
     await page.goto('./#instalar');
     await expect.poll(

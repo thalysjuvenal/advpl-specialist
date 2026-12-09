@@ -30,8 +30,13 @@ export function CopyButton({ text, label, inline = false }: { text: string; labe
   }
 
   return (
-    <button type="button" className={inline ? 'home-copy home-copy--inline' : 'home-copy'} aria-label={estado === 'ocioso' ? label : `${ROTULOS[estado]}: ${label}`} onClick={copiar}>
-      <span aria-live="polite">{ROTULOS[estado]}</span>
-    </button>
+    <>
+      <button type="button" className={inline ? 'home-copy home-copy--inline' : 'home-copy'} aria-label={label} onClick={copiar}>
+        {ROTULOS[estado]}
+      </button>
+      <span role="status" className="sr-only">
+        {estado === 'ocioso' ? '' : ROTULOS[estado]}
+      </span>
+    </>
   );
 }

@@ -289,7 +289,7 @@ body:has(.home-root) {
 .home-how.is-pinned { padding: 0; }
 .home-how.is-pinned .home-how-pin { height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
 .home-how.is-pinned .home-how-track { flex-direction: row; gap: 80px; padding: 60px 40px; width: max-content; will-change: transform; }
-.home-how.is-pinned .home-step { flex: 0 0 min(760px, 80vw); opacity: .3; transition: opacity .4s; }
+.home-how.is-pinned .home-step { flex: 0 0 min(760px, 80vw); opacity: .5; transition: opacity .4s; }
 .home-how.is-pinned .home-step.on { opacity: 1; }
 .home-how.is-pinned .home-step-num { font-size: 200px; }
 .home-how.is-pinned .home-step h3 { font-size: 44px; }
