@@ -127,3 +127,11 @@ test('docs não carregam código da home (gsap, lenis) nem pré-carregam a home'
   expect(css.some((c) => /\.home-hero|\.home-bento|\.lenis/.test(c))).toBe(false);
   expect(urls.some((u) => /advpl-specialist\/__next\.__PAGE__|advpl-specialist\/__next\._(tree|full)/.test(u) && !u.includes('/docs/'))).toBe(false);
 });
+
+test('stats.json traz os mesmos números da og:description', async ({ page, request }) => {
+  const s = await (await request.get('stats.json')).json();
+  await page.goto('./');
+  const desc = await page.locator('meta[property="og:description"]').getAttribute('content');
+  expect(desc).toContain(`${s.commands} comandos, ${s.agents} agentes, ${s.skills} skills`);
+  expect(s.lintRules).toBeGreaterThan(0);
+});
