@@ -2,7 +2,7 @@
 html:has(.home-root),
 body:has(.home-root) {
   background: #F2EFE7;
-  color-scheme: light;
+  color-scheme: light !important;
 }
 
 .home-root {
@@ -27,7 +27,7 @@ body:has(.home-root) {
 
   background: var(--paper);
   color: var(--ink);
-  color-scheme: light;
+  color-scheme: light !important;
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   font-variant-ligatures: none;
   min-height: 100vh;

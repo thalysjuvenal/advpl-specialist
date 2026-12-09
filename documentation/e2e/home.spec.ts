@@ -8,6 +8,11 @@ test('cabeçalho da home', async ({ page }) => {
   await expect(h).toContainText(/★ \d+ no GitHub/);
 });
 
+const lerEsquema = (page: import('@playwright/test').Page) => page.evaluate(() => [
+  getComputedStyle(document.documentElement).colorScheme,
+  getComputedStyle(document.body).colorScheme,
+]);
+
 test('home ignora o tema escuro salvo', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('theme', 'dark'));
   await page.goto('./');
@@ -16,7 +21,24 @@ test('home ignora o tema escuro salvo', async ({ page }) => {
     getComputedStyle(document.querySelector('.home-root')!).backgroundColor,
   ]);
   expect(bg).toEqual(['rgb(242, 239, 231)', 'rgb(242, 239, 231)']);
+  expect(await lerEsquema(page)).toEqual(['light', 'light']);
   await expect(page.getByRole('button', { name: /tema|theme/i })).toHaveCount(0);
+});
+
+test('home mantém color-scheme claro para visitante novo (sem tema salvo)', async ({ page }) => {
+  await page.goto('./');
+  await page.waitForTimeout(300);
+  expect(await lerEsquema(page)).toEqual(['light', 'light']);
+});
+
+test('404 mantém color-scheme claro com e sem tema salvo', async ({ page }) => {
+  await page.goto('nao-existe');
+  await page.waitForTimeout(300);
+  expect(await lerEsquema(page)).toEqual(['light', 'light']);
+  await page.evaluate(() => localStorage.setItem('theme', 'dark'));
+  await page.goto('nao-existe');
+  await page.waitForTimeout(300);
+  expect(await lerEsquema(page)).toEqual(['light', 'light']);
 });
 
 test('rodapé tem o aviso legal acentuado', async ({ page }) => {
@@ -134,11 +156,11 @@ test('tela de entrada só na primeira visita da sessão', async ({ page }) => {
 test('clique em "Ver a documentação" leva às docs com cortina', async ({ page }) => {
   await page.goto('./');
   // a cortina dura ~450 ms; um observador registra que ela apareceu (a navegação é client-side, window persiste)
-  await page.evaluate(() => new MutationObserver(() => { if (document.querySelector('[data-transition]')) (window as any).__cortina = true; }).observe(document.body, { childList: true, subtree: true }));
+  await page.evaluate(() => new MutationObserver(() => { if (document.querySelector('[data-transition]')) (window as unknown as { __cortina?: boolean }).__cortina = true; }).observe(document.body, { childList: true, subtree: true }));
   await page.locator('[data-section="hero"]').getByRole('link', { name: 'Ver a documentação' }).click();
   await expect(page).toHaveURL(/\/advpl-specialist\/docs$/);
   await expect(page.locator('#nd-sidebar')).toBeVisible();
-  expect(await page.evaluate(() => (window as any).__cortina)).toBe(true);
+  expect(await page.evaluate(() => (window as unknown as { __cortina?: boolean }).__cortina)).toBe(true);
   await expect(page.locator('[data-transition]')).toHaveCount(0);
 });
 
