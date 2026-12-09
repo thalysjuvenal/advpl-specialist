@@ -212,3 +212,29 @@ test.describe('desktop 1440x900', () => {
     ).toBe(true);
   });
 });
+
+test('cada botão Copiar tem nome acessível único e copia exatamente uma linha', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __copiados: string[] };
+    w.__copiados = [];
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: async (t: string) => { w.__copiados.push(t); } },
+      configurable: true,
+    });
+  });
+  await page.goto('./');
+  const botoes = page.locator('[data-section="install"] .home-copy');
+  const n = await botoes.count();
+  expect(n).toBe(3);
+  const nomes = await botoes.evaluateAll((els) => els.map((e) => e.getAttribute('aria-label')));
+  expect(new Set(nomes).size).toBe(3);
+  for (const nome of nomes) expect(nome).toBeTruthy();
+  for (let i = 0; i < n; i++) await botoes.nth(i).click();
+  const copiados = await page.evaluate(() => (window as unknown as { __copiados: string[] }).__copiados);
+  expect(copiados).toEqual([
+    '/plugin marketplace add thalysjuvenal/advpl-specialist',
+    '/plugin install advpl-specialist@thalysjuvenal-advpl-specialist',
+    'npx skills add thalysjuvenal/advpl-specialist',
+  ]);
+  for (const c of copiados) expect(c).not.toContain('\n');
+});

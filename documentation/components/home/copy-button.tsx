@@ -10,7 +10,7 @@ const ROTULOS: Record<Estado, string> = {
   falhou: 'Selecione e copie',
 };
 
-export function CopyButton({ text }: { text: string }) {
+export function CopyButton({ text, label, inline = false }: { text: string; label: string; inline?: boolean }) {
   const [estado, setEstado] = useState<Estado>('ocioso');
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -30,7 +30,7 @@ export function CopyButton({ text }: { text: string }) {
   }
 
   return (
-    <button type="button" className="home-copy" onClick={copiar}>
+    <button type="button" className={inline ? 'home-copy home-copy--inline' : 'home-copy'} aria-label={estado === 'ocioso' ? label : `${ROTULOS[estado]}: ${label}`} onClick={copiar}>
       <span aria-live="polite">{ROTULOS[estado]}</span>
     </button>
   );

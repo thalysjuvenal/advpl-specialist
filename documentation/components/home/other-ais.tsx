@@ -3,8 +3,8 @@ import { CopyButton } from './copy-button';
 const AGENTES = ['Claude Code', 'GitHub Copilot', 'Cursor', 'Gemini CLI', 'Codex', '+70 agentes'];
 
 const CLAUDE_CODE_COMANDOS = [
-  '/plugin marketplace add thalysjuvenal/advpl-specialist',
-  '/plugin install advpl-specialist@thalysjuvenal-advpl-specialist',
+  { texto: '/plugin marketplace add thalysjuvenal/advpl-specialist', rotulo: 'Copiar comando para adicionar o marketplace' },
+  { texto: '/plugin install advpl-specialist@thalysjuvenal-advpl-specialist', rotulo: 'Copiar comando para instalar o plugin' },
 ];
 const OUTRAS_IAS_COMANDO = 'npx skills add thalysjuvenal/advpl-specialist';
 
@@ -33,15 +33,17 @@ export function OtherAis() {
       <div className="home-install">
         <div className="home-cmd">
           <div className="home-cmd-h">Claude Code</div>
-          <CopyButton text={CLAUDE_CODE_COMANDOS.join('\n')} />
           <span className="t-dim"># dentro do Claude Code</span>
           {CLAUDE_CODE_COMANDOS.map((c) => (
-            <code key={c}>{c}</code>
+            <div className="home-cmd-line" key={c.texto}>
+              <code>{c.texto}</code>
+              <CopyButton text={c.texto} label={c.rotulo} inline />
+            </div>
           ))}
         </div>
         <div className="home-cmd">
           <div className="home-cmd-h">Outras IAs</div>
-          <CopyButton text={OUTRAS_IAS_COMANDO} />
+          <CopyButton text={OUTRAS_IAS_COMANDO} label="Copiar comando para instalar as skills" />
           <span className="t-dim"># no terminal do projeto</span>
           <code>{OUTRAS_IAS_COMANDO}</code>
         </div>

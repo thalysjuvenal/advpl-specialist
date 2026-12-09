@@ -368,6 +368,9 @@ body:has(.home-root) {
 .home-cmd .t-dim { display: block; color: var(--night-muted); }
 .home-cmd-h { font-family: var(--font-body), sans-serif; font-size: 12px; color: var(--night-muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
 .home-copy { position: absolute; top: 18px; right: 18px; font-family: var(--font-body), sans-serif; font-size: 12px; border: 1px solid var(--night-line); background: var(--night-3); border-radius: 8px; padding: 5px 10px; color: var(--night-text); cursor: pointer; }
+.home-cmd-line { display: flex; align-items: flex-start; gap: 12px; justify-content: space-between; }
+.home-cmd-line code { flex: 1; min-width: 0; }
+.home-copy--inline { position: static; flex: none; margin-top: 4px; }
 .home-copy:hover { border-color: var(--acc-d); }
 .home-copy:focus-visible { outline: 2px solid var(--acc-d); outline-offset: 2px; }
 
